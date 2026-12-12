@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>搜索 · 我是一个社恐的人</title>
+<meta name="description" content="站内搜索：文章、随手记、游戏、文件、友链。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我是一个社恐的人">
+<meta property="og:title" content="搜索 · 我是一个社恐的人">
+<meta property="og:description" content="站内搜索：文章、随手记、游戏、文件、友链。">
+<meta property="og:url" content="https://sunxiaohu.top/search.html">
+<meta property="og:image" content="https://sunxiaohu.top/share.jpg">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=84':'css/app.legacy.css?v=40')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=84"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=84">
+<link rel="manifest" href="manifest.webmanifest?v=84">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/ui2.css?v=84">
+<style>
+.sr-box{position:relative;margin:4px 0 14px}
+.sr-box input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 38px 11px 40px;
+  border:1px solid var(--tw-line,#e2dccb);border-radius:12px;background:var(--tw-surface,#fffdf6);
+  color:var(--tw-ink,#24211a);outline:none;transition:border-color .18s,box-shadow .18s}
+.sr-box input:focus{border-color:var(--tw-accent,#0e9a4e);box-shadow:0 0 0 3px rgba(14,154,78,.14)}
+/* 隐藏原生 search 清除按钮，避免和自定义 × 叠成两个 */
+.sr-box input::-webkit-search-cancel-button,
+.sr-box input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.sr-box input::-ms-clear,.sr-box input::-ms-reveal{display:none}
+.sr-box .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.45;
+  width:17px;height:17px;pointer-events:none}
+.sr-box .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;
+  font-size:17px;line-height:1;color:var(--tw-muted,#8b8371);cursor:pointer;padding:4px 6px;border-radius:6px}
+.sr-box .clr:hover{background:rgba(127,127,127,.12)}
+.sr-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.sr-tab{font-size:12px;padding:4px 12px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--tw-line,#e2dccb);background:var(--tw-surface,#fffdf6);color:var(--tw-ink,#24211a)}
+.sr-tab.on{background:var(--tw-accent,#0e9a4e);border-color:var(--tw-accent,#0e9a4e);color:#fff;font-weight:600}
+.sr-hit{display:block;text-decoration:none;color:inherit}
+.sr-hit .t{font-size:15px;font-weight:600;line-height:1.4}
+.sr-hit .d{font-size:12.5px;color:var(--tw-muted,#8b8371);margin-top:4px;line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-hit .k{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:6px;
+  background:rgba(14,154,78,.12);color:var(--tw-accent-ink,#0a7d3b);margin-right:5px;vertical-align:1px}
+.sr-hit mark{background:rgba(255,214,0,.45);color:inherit;border-radius:3px;padding:0 1px}
+.sr-empty{text-align:center;color:var(--tw-muted,#8b8371);font-size:13px;padding:28px 0;line-height:1.8}
+.sr-stat{font-size:11.5px;color:var(--tw-muted,#8b8371);margin:0 0 10px}
+</style>
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=84"></script>
+<script src="js/common.js?v=84"></script>
+<script src="js/track.js?v=84" defer></script>
+<script src="js/helpers.js?v=84"></script>
+<script src="js/sitenav.js?v=84" defer></script>
+<script src="js/palette.js?v=84" defer></script>
+<script src="js/miniplayer.js?v=84" defer></script>
+<script src="js/vendor/flexsearch/flexsearch.bundle.min.js?v=84" defer></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+<div class="flex items-center gap-2.5 mb-4">
+  <a class="back-btn" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">搜索</h1>
+  <span class="sn-muted" id="srCnt"></span>
+</div>
+
+<div class="sr-box">
+  <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+  <input type="search" id="srInput" placeholder="搜文章、随手记、游戏、文件…" autocomplete="off" enterkeyhint="search">
+  <button class="clr" id="srClr" type="button" aria-label="清空" hidden>×</button>
+</div>
+
+<div class="sr-tabs" id="srTabs">
+  <button class="sr-tab on" data-k="all">全部</button>
+  <button class="sr-tab" data-k="doc">文档 MD</button>
+  <button class="sr-tab" data-k="file">文件</button>
+  <button class="sr-tab" data-k="note">随手记</button>
+  <button class="sr-tab" data-k="game">游戏</button>
+  <button class="sr-tab" data-k="link">友链</button>
+</div>
+
+<p class="sr-stat" id="srStat">正在建立索引…</p>
+<div id="srOut"></div>
+</main>
+
+<script>
+(function(){
+  var KINDS = {
+    /* 文章功能 2026-12-09 已下线，文章页与 api/articles.php 都删了；
+       原「文章」分类换成「文档 MD」—— 指向文件库 doc 库，那是现在放长文的地方。 */
+    doc:{label:'文档 MD', href:function(d){return 'files.html?lib=doc';}},
+    note:{label:'随手记', href:function(){return 'notes.html';}},
+    game:{label:'游戏', href:function(){return 'games.html';}},
+    file:{label:'文件', href:function(d){return 'files.html';}},
+    link:{label:'友链', href:function(d){return d.url||'links.html';}}
+  };
+  var docs = [];
+  var index = null;
+  var curKind = 'all';
+  var SRC = [];
+
+  function esc(s){ return window.esc ? esc2(s) : s; }
+  function esc2(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function push(kind, rec, title, desc){
+    var t = String(title||'').trim();
+    var d = String(desc||'').trim();
+    if(!t && !d) return;
+    docs.push({ id: docs.length, kind: kind, title: t, desc: d, extra: rec });
+  }
+
+  function load(u){
+    return fetch(u, { cache:'no-store' }).then(function(r){ return r.json(); }).catch(function(){ return null; });
+  }
+
+  /* ---- 并行拉取所有可搜索内容 ---- */
+  function buildIndex(){
+    var jobs = [
+      load('api/notes.php?limit=300').then(function(d){
+        if(!d||!d.ok) return;
+        (d.list||[]).forEach(function(it){
+          push('note', it, (it.text||it.body||'').slice(0,40), it.text||it.body||'');
+        });
+      }),
+      load('api/games.php').then(function(d){
+        if(!d||!d.ok) return;
+        (d.list||[]).forEach(function(it){
+          push('game', it, it.name, (it.note||'') + ' ' + (it.value||''));
+        });
+      }),
+      load('api/pub.php?type=files').then(function(d){
+        if(!d||!d.ok) return;
+        (d.list||[]).forEach(function(it){
+          /* lib 字段由 api/pub.php 下发（doc/run/relay/self），有它才能分出「文档 MD」页签 */
+          var k = (it.lib === 'doc') ? 'doc' : 'file';
+          push(k, it, it.n, (it.e||'') + ' ' + (it.s? (it.s/1048576).toFixed(1)+'MB':'') + ' ' + (it.c||''));
+        });
+      }),
+      load('api/pub.php?type=links').then(function(d){
+        if(!d||!d.ok) return;
+        (d.list||[]).forEach(function(it){
+          push('link', it, it.n||it.name||it.title, (it.d||it.desc||'') + ' ' + (it.url||''));
+        });
+      })
+    ];
+    return Promise.all(jobs).then(function(){
+      SRC = docs.slice();
+      var FS = window.FlexSearch;
+      if (FS && FS.Index && FS.Encoder && FS.Charset && FS.Charset.CJK){
+        try{
+          var enc = new FS.Encoder(FS.Charset.CJK);
+          index = new FS.Index({ encoder: enc, tokenize:'forward', resolution:9 });
+          docs.forEach(function(d){
+            /* 把分类名也进索引：这样搜「文件」「游戏」「文章」能按类命中 */
+            var kindLabel = (KINDS[d.kind] && KINDS[d.kind].label) || '';
+            index.add(d.id, (d.title||'') + ' ' + (d.desc||'') + ' ' + kindLabel);
+          });
+        }catch(e){ index = null; }
+      }
+      document.getElementById('srStat').textContent =
+        (index ? '已索引 ' : '已载入 ') + docs.length + ' 条 · 支持中文分词';
+    });
+  }
+
+  /* ---- 检索 ---- */
+  function search(q){
+    q = String(q||'').trim();
+    if(!q){
+      return SRC.filter(function(d){ return curKind==='all' || d.kind===curKind; }).slice(0, 30);
+    }
+    var ids = null;
+    if(index){
+      try{
+        var r = index.search(q, 50);
+        if(Array.isArray(r)) ids = r;
+      }catch(e){ ids = null; }
+    }
+    var hits;
+    if(ids && ids.length){
+      var byId = {};
+      SRC.forEach(function(d){ byId[d.id] = d; });
+      hits = ids.map(function(i){ return byId[i]; }).filter(Boolean);
+    } else {
+      /* 回退：子串匹配（FlexSearch 不可用或没命中时，中文照样能搜） */
+      var lq = q.toLowerCase();
+      hits = SRC.filter(function(d){
+        return (d.title+' '+d.desc).toLowerCase().indexOf(lq) >= 0;
+      });
+    }
+    if(curKind !== 'all'){
+      hits = hits.filter(function(d){ return d.kind===curKind; });
+    }
+    return hits.slice(0, 30);
+  }
+
+  function hl(text, q){
+    var t = esc2(text);
+    q = String(q||'').trim();
+    if(!q) return t;
+    try{
+      var re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+      return t.replace(re, '<mark>$1</mark>');
+    }catch(e){ return t; }
+  }
+
+  function render(q){
+    var out = document.getElementById('srOut');
+    var hits = search(q);
+    if(!hits.length){
+      out.innerHTML = '<div class="sr-empty">没找到相关结果' +
+        (q? '（试试更短的关键词）' : '') + '</div>';
+      return;
+    }
+    var R = window.MD ? null : null;
+    out.innerHTML = hits.map(function(d){
+      var meta = KINDS[d.kind] || {label:'', href:function(){return '#';}};
+      var url = meta.href(d.extra||{});
+      var desc = d.desc ? '<div class="d">'+hl(d.desc, q)+'</div>' : '';
+      return '<a class="sr-hit" href="'+esc2(url)+'"><div class="sn-card">'
+        + '<div class="t"><span class="k">'+esc2(meta.label)+'</span>'+hl(d.title||'', q)+'</div>'
+        + desc + '</div></a>';
+    }).join('');
+  }
+
+  /* ---- 输入防抖 ---- */
+  var timer = null;
+  var input = document.getElementById('srInput');
+  var clr = document.getElementById('srClr');
+  function onChange(){
+    clr.hidden = !input.value;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ render(input.value); }, 120);
+  }
+  input.addEventListener('input', onChange);
+  clr.addEventListener('click', function(){ input.value=''; onChange(); input.focus(); });
+
+  /* ---- 分类切换 ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.sr-tab'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.sr-tab'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      curKind = b.dataset.k || 'all';
+      render(input.value);
+    });
+  });
+
+  /* ---- 初始化 ---- */
+  function boot(){
+    buildIndex().then(function(){
+      /* 支持 ?q= 直达 */
+      var q = new URLSearchParams(location.search).get('q') || '';
+      if(q){ input.value = q; clr.hidden = false; }
+      render(q);
+      document.getElementById('srCnt').textContent = docs.length ? docs.length+' 条' : '';
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else { boot(); }
+})();
+</script>
+</body>
+</html>

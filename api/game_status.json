@@ -1,0 +1,60 @@
+{
+ "ok": false,
+ "generated": "2026-11-16 21:26:19",
+ "providers": {
+  "wzry": {
+   "ok": false,
+   "status": "stale",
+   "label": "王者荣耀",
+   "updated": "2026-11-09 00:27",
+   "note": "心跳已停止（最后上报 11-09 00:27），不是确认离线",
+   "data": {
+    "online": null,
+    "online_text": "未连接",
+    "chips": []
+   }
+  },
+  "delta": {
+   "ok": false,
+   "status": "disabled",
+   "label": "三角洲行动",
+   "data": {}
+  },
+  "comssandroidugcaweme": {
+   "ok": false,
+   "status": "stale",
+   "label": "抖音",
+   "updated": "2026-11-08 17:57",
+   "note": "心跳已停止（最后上报 11-08 17:57），不是确认离线",
+   "data": {
+    "online": null,
+    "online_text": "未连接",
+    "chips": []
+   }
+  },
+  "comlunamusic": {
+   "ok": false,
+   "status": "stale",
+   "label": "汽水音乐",
+   "updated": "2026-11-08 21:22",
+   "note": "心跳已停止（最后上报 11-08 21:22），不是确认离线",
+   "data": {
+    "online": null,
+    "online_text": "未连接",
+    "chips": []
+   }
+  },
+  "hhh": {
+   "ok": false,
+   "status": "stale",
+   "label": "你好",
+   "updated": "2026-11-10 01:02",
+   "note": "心跳已停止（最后上报 11-10 01:02），不是确认离线",
+   "data": {
+    "online": null,
+    "online_text": "未连接",
+    "chips": []
+   }
+  }
+ }
+}

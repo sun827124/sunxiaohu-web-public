@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>一起玩游戏 · 我是一个社恐的人</title>
+<meta name="description" content="和我一起玩游戏：光遇、王者荣耀等，点击链接或复制 ID 加好友。">
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  try{
+    var m = localStorage.getItem('card-theme') || 'auto';
+    var dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.themeMode = m;
+  }catch(e){}
+})();
+</script>
+<!-- 样式分流：认 @layer 的浏览器用新版；不认的（Chrome<99 / Safari<15.4）必须用降级版
+     —— 它们会把 @layer 整块丢弃，新版等于零样式。document.write 在解析期同步注入，
+     老到 IE 都认，且不会出现「先裸奔再上色」的闪烁。 -->
+<script>
+(function(){
+  var ok = false;
+  try {
+    ok = (typeof CSSLayerBlockRule === 'function') ||
+         (!!(window.CSS && CSS.supports) && CSS.supports('@layer a;'));
+  } catch (e) { ok = false; }
+  document.write('<link rel="stylesheet" href="' +
+                 (ok ? 'css/app.css?v=58' : 'css/app.legacy.css?v=40') + '">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=58"></noscript>
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E戏%3C/text%3E%3C/svg%3E">
+<style>/* GS-STATUS 游戏实时状态条 v2 */
+.gs-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;margin:0 0 10px;
+  border:1px solid var(--line,#e5e3da);border-radius:10px;background:var(--surface2,#faf9f5);
+  font-size:13px;line-height:1.4;flex-wrap:wrap}
+.gs-bar.gs-col{flex-direction:column;align-items:stretch}
+.gs-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.gs-row + .gs-row{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line,#e5e3da)}
+.gs-dot{width:8px;height:8px;border-radius:50%;background:#bbb;flex:none}
+.gs-dot.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.gs-dot.off{background:#9ca3af}
+.gs-dot.wait{background:#f59e0b;animation:gs-pulse 1.6s infinite}
+@keyframes gs-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.gs-name{font-weight:600}
+.gs-state{color:var(--muted,#8a877e)}
+.gs-time{margin-left:auto;color:var(--muted,#8a877e);font-size:11px}
+.gs-chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.gs-chip{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--brand50,#e9f7ef);
+  color:var(--brand700,#0a7d3b);border:1px solid var(--brand100,#d0ecd9)}
+</style>
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=58"></script>
+<script src="js/common.js?v=58"></script>
+<script src="js/track.js?v=58" defer></script>
+<script src="js/games-core.js?v=58"></script>
+<script src="js/admin-entry.js?v=58"></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+
+  <div class="flex items-center gap-2.5 mb-1.5">
+    <a class="back-btn" href="index.html" aria-label="返回主页">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </a>
+    <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">一起玩游戏</h1>
+  </div>
+  <p class="text-[13px] text-muted m-0 mb-3 leading-relaxed">
+    和 <b class="text-brand-700" data-cfg="card_name">我是一个社恐的人</b> 一起玩 ——
+    点整张卡片就能加好友或复制 ID。
+  </p>
+
+  <div class="games-tools">
+    <div class="games-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input type="search" id="gameQ" autocomplete="off" placeholder="搜索游戏名 / ID / 说明" aria-label="搜索游戏">
+      <button type="button" id="gameQClear" class="games-qclear" aria-label="清空搜索" hidden>×</button>
+    </div>
+    <div class="games-filter" id="gameFilter" role="group" aria-label="筛选游戏">
+      <button type="button" class="on" data-f="all">全部</button>
+      <button type="button" data-f="link">链接型</button>
+      <button type="button" data-f="id">ID 型</button>
+      <button type="button" data-f="fav">⭐ 常玩</button>
+    </div>
+  </div>
+
+  <!-- GS-STATUS 实时状态占位 v2（数据源 api/game_status.json，抓取器接入后自动点亮） -->
+  <div class="gs-bar gs-col" id="gsBar" hidden></div>
+  <div id="gamesWrap">
+    <p class="games-empty">加载中…</p>
+  </div>
+
+  <footer class="page-mtime">最后更新：<time datetime="2026-10-31T22:50:14+08:00" title="最后更新：2026-10-31 22:50">2026-10-31 22:50</time> · <button type="button" id="adminEntryBtn" class="adm-entry" title="管理后台" aria-label="进入管理后台">管理</button></footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* $ / toast / escapeHtml / copyText / 主题跟随 / 访客打点 / SW 注册
+   均来自 js/common.js（在本脚本之前加载） */
+
+/* 图标：图片 URL / 本地上传路径 → <img alt="">；否则当 emoji 文本 */
+function iconHtml(icon){
+  icon = (icon || '\uD83C\uDFAE').trim();
+  if (/^(https?:\/\/|\/uploads\/|uploads\/)/i.test(icon)) {
+    return '<img src="' + escapeHtml(icon) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.textContent=\'\uD83C\uDFAE\';">';
+  }
+  return '<span>' + escapeHtml(icon) + '</span>';
+}
+
+/* ---------- 列表状态 ---------- */
+/* 接口不可用时的兜底快照：构建时从线上接口拉一份嵌进页面（含 featured 字段），
+   这样即使 PHP/MySQL 出问题，游戏入口也照常展示 */
+var GAMES_FALLBACK = [{"id": 5, "name": "王者荣耀", "icon": "👑", "type": "id", "value": "柒点染", "note": "同一 ID，两个游戏通用", "featured": 0}, {"id": 6, "name": "三角洲行动", "icon": "🎯", "type": "id", "value": "柒点染", "note": "同一 ID，两个游戏通用", "featured": 0}];
+
+var ALL    = [];       /* 全部游戏（接口优先，失败用构建快照） */
+var FILTER = 'all';    /* all / link / id / fav */
+var QUERY  = '';       /* 搜索词 */
+
+function isFav(g){
+  return !!(g && (g.featured === 1 || g.featured === '1' || g.featured === true));
+}
+
+/* 单张游戏卡。
+   链接型 → 整卡是 <a>：原生支持中键、长按、新标签页，不用自己写跳转；
+   ID 型  → 整卡是 div[role=button][tabindex=0]，点哪都能复制（键盘回车/空格
+            由下面的 keydown 兜住 —— <button> 是浏览器白送的，div 得自己补）。
+   两者共用 .game-card 样式，所以长得完全一样。
+
+   卡片里刻意不再放「打开链接 / 点一下复制 ID」的按钮：整张卡本来就能点，
+   再挂个药丸按钮属于重复提示，一张卡上会同时出现三个绿色块，视觉很吵。
+   动作预告改成右侧一个 18px 的小图标（链接 ↗ / 复制 ⧉），平时淡灰、悬停变绿。 */
+var GO_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14V3zM5 5h6V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2v6H5V5z"/></svg>';
+var GO_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>';
+
+function cardHtml(g, i){
+  var isLink = (g.type === 'link');
+  var badge = isLink
+    ? '<span class="game-badge game-badge-link">链接</span>'
+    : '<span class="game-badge game-badge-id">ID</span>';
+  var star = isFav(g) ? '<span class="game-fav" title="常玩">⭐</span>' : '';
+  var note = g.note ? '<div class="game-note">' + escapeHtml(g.note) + '</div>' : '';
+
+  var body =
+    '<div class="game-ico">' + iconHtml(g.icon) + '</div>' +
+    '<div class="flex-1 min-w-0">' +
+      '<div class="game-head">' +
+        '<span class="game-name">' + escapeHtml(g.name) + '</span>' + badge + star +
+      '</div>' +
+      note +
+      (isLink ? '' : '<div class="game-id">' + escapeHtml(g.value) + '</div>') +
+    '</div>' +
+    '<span class="game-go">' + (isLink ? GO_LINK : GO_COPY) + '</span>';
+
+  var inner = isLink
+    ? '<a class="game-card" href="' + escapeHtml(g.value) + '" target="_blank" rel="noopener">' + body + '</a>'
+    : '<div class="game-card" role="button" tabindex="0" data-copy="' + escapeHtml(g.value) + '" title="点一下复制 ID">' + body + '</div>';
+
+  return '<li class="animate-rise" style="animation-delay:' + (i * 0.05) + 's">' + inner + '</li>';
+}
+
+/* 列表 + 分组小标题 */
+function listHtml(items){
+  return '<ul class="game-list">' + items.map(cardHtml).join('') + '</ul>';
+}
+
+/* 当前筛选 / 搜索是否命中 */
+function match(g){
+  if (FILTER === 'link' && g.type !== 'link') return false;
+  if (FILTER === 'id'   && g.type !== 'id')   return false;
+  if (FILTER === 'fav'  && !isFav(g))         return false;
+  if (!QUERY) return true;
+  var hay = (String(g.name || '') + ' ' + String(g.value || '') + ' ' + String(g.note || '')).toLowerCase();
+  return hay.indexOf(QUERY) >= 0;
+}
+
+function renderGames(){
+  var wrap = document.getElementById('gamesWrap');
+  if (!wrap) return;
+
+  if (!ALL.length){
+    wrap.innerHTML = '<p class="games-empty">暂时还没有添加游戏 \uD83E\uDD14</p>';
+    return;
+  }
+
+  var hit       = ALL.filter(match);
+  var filtering = (FILTER !== 'all' || QUERY !== '');
+
+  if (!hit.length){
+    wrap.innerHTML = '<p class="games-empty">没有匹配的游戏<br>' +
+                     '<span class="text-[12px]">换个关键词，或点「全部」看看</span></p>';
+    return;
+  }
+
+  var html = '';
+  if (filtering){
+    /* 搜索 / 筛选状态下不再分组 —— 结果本身就是答案，再分两层反而更难读 */
+    html = '<div class="game-group-t">匹配结果 · ' + hit.length + ' 个</div>' + listHtml(hit);
+  } else {
+    var fav  = hit.filter(isFav);
+    var rest = hit.filter(function(g){ return !isFav(g); });
+    if (fav.length)  html += '<div class="game-group-t">⭐ 常玩</div>' + listHtml(fav);
+    if (rest.length) html += '<div class="game-group-t">' +
+                             (fav.length ? '其他游戏' : '全部游戏') + ' · ' + rest.length + ' 个</div>' +
+                             listHtml(rest);
+  }
+  wrap.innerHTML = html;
+
+  /* 复制按钮统一处理（复用公共绑定，内部带去重标记） */
+  MNCommon.bindCopyButtons(wrap);
+}
+
+/* div[role=button] 的键盘支持：回车 / 空格 = 点击 */
+(function(){
+  var wrap = document.getElementById('gamesWrap');
+  if (!wrap) return;
+  wrap.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target;
+    if (!t || !t.getAttribute || t.getAttribute('role') !== 'button') return;
+    e.preventDefault();
+    t.click();
+  });
+})();
+
+/* ---------- 搜索 / 筛选 ---------- */
+(function(){
+  var q     = document.getElementById('gameQ');
+  var clear = document.getElementById('gameQClear');
+  var bar   = document.getElementById('gameFilter');
+  if (q) q.addEventListener('input', function(){
+    QUERY = this.value.trim();
+    if (clear) clear.hidden = (QUERY === '');
+    renderGames();
+  });
+  if (clear) clear.addEventListener('click', function(){
+    if (q) { q.value = ''; q.focus(); }
+    QUERY = '';
+    this.hidden = true;
+    renderGames();
+  });
+  if (bar){
+    var btns = bar.querySelectorAll('button[data-f]');
+    Array.prototype.forEach.call(btns, function(b){
+      b.addEventListener('click', function(){
+        FILTER = b.getAttribute('data-f') || 'all';
+        Array.prototype.forEach.call(btns, function(x){ x.classList.toggle('on', x === b); });
+        renderGames();
+      });
+    });
+  }
+})();
+
+function loadGames(){
+  function fallback(){
+    /* 接口不可用 → 用构建时快照兜底，仍为空才提示「还没有游戏」 */
+    ALL = (GAMES_FALLBACK && GAMES_FALLBACK.length) ? GAMES_FALLBACK : [];
+    renderGames();
+  }
+  MNStore.games.list().then(function(items){
+    if (items && items.length){ ALL = items; renderGames(); }
+    else { fallback(); }
+  }).catch(fallback);
+}
+loadGames();
+
+/* 主题跟随 / 访客打点 / Service Worker 注册 已由 js/common.js 统一处理 */
+})();
+
+/* GAME-TAB 状态在线 v4：链接型支持一次性领取 + 求加表单 */
+
+/* 游戏状态公共逻辑已抽到 js/games-core.js（MNGames） */
+
+MNGames.bootstrap({ listId: 'gsBar' });
+setInterval(function(){ MNGames.gsLoad(); }, 15000);
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden) MNGames.gsLoad();
+});
+
+</script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<script src="js/miniplayer.js?v=58" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+ "dataset": "ds_multi2",
+ "n_samples": 113,
+ "n_classes": 3,
+ "n_groups": 6,
+ "k_folds": 6,
+ "epochs": 25,
+ "strict_cv_acc": 1.0,
+ "random_baseline": 0.3333,
+ "train_acc": 1.0,
+ "confusion_matrix": [
+  [
+   39,
+   0,
+   0
+  ],
+  [
+   0,
+   38,
+   0
+  ],
+  [
+   0,
+   0,
+   36
+  ]
+ ],
+ "states": [
+  "battle",
+  "lobby",
+  "mode5v5"
+ ],
+ "threshold_scan": [
+  {
+   "threshold": 0.4,
+   "coverage": 1.0,
+   "selective_acc": 1.0,
+   "n": 113
+  },
+  {
+   "threshold": 0.5,
+   "coverage": 1.0,
+   "selective_acc": 1.0,
+   "n": 113
+  },
+  {
+   "threshold": 0.6,
+   "coverage": 1.0,
+   "selective_acc": 1.0,
+   "n": 113
+  },
+  {
+   "threshold": 0.7,
+   "coverage": 1.0,
+   "selective_acc": 1.0,
+   "n": 113
+  },
+  {
+   "threshold": 0.8,
+   "coverage": 1.0,
+   "selective_acc": 1.0,
+   "n": 113
+  },
+  {
+   "threshold": 0.9,
+   "coverage": 1.0,
+   "selective_acc": 1.0,
+   "n": 113
+  }
+ ],
+ "seconds": 80.0,
+ "note": "真实截图界面分类器；仅用于菜单导航，不代表会打 5V5。"
+}

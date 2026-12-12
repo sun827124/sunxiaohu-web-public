@@ -1,0 +1,34 @@
+# 名片站 .htaccess（若服务器为 nginx 则本文件被忽略，无副作用）
+
+# ---- 字符集 ----
+AddDefaultCharset UTF-8
+
+# ---- 压缩 ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# ---- 缓存策略：HTML 短缓存，其它长缓存 ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType application/manifest+json "access plus 1 day"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresDefault "access plus 7 days"
+</IfModule>
+
+# ---- 安全响应头 ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ---- 默认文档 ----
+DirectoryIndex index.html
+
+# ---- 目录保护：禁止列出文件 ----
+Options -Indexes

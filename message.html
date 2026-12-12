@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>留言板 · 我是一个社恐的人</title>
+<meta name="description" content="给「我是一个社恐的人」留言。">
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  try{
+    var m = localStorage.getItem('card-theme') || 'auto';
+    var dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.themeMode = m;
+  }catch(e){}
+})();
+</script>
+<!-- 样式分流：认 @layer 的浏览器用新版；不认的（Chrome<99 / Safari<15.4）必须用降级版
+     —— 它们会把 @layer 整块丢弃，新版等于零样式。document.write 在解析期同步注入，
+     老到 IE 都认，且不会出现「先裸奔再上色」的闪烁。 -->
+<script>
+(function(){
+  var ok = false;
+  try {
+    ok = (typeof CSSLayerBlockRule === 'function') ||
+         (!!(window.CSS && CSS.supports) && CSS.supports('@layer a;'));
+  } catch (e) { ok = false; }
+  document.write('<link rel="stylesheet" href="' +
+                 (ok ? 'css/app.css?v=58' : 'css/app.legacy.css?v=40') + '">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=58"></noscript>
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E言%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=58"></script>
+<script src="js/common.js?v=58"></script>
+<script src="js/track.js?v=58" defer></script>
+<script src="js/admin-entry.js?v=58"></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+
+  <div class="flex items-center gap-2.5 mb-4">
+    <a class="back-btn" href="index.html" aria-label="返回主页">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </a>
+    <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">留言板</h1>
+    <span class="text-[13px] text-muted" id="commentCount">(0)</span>
+  </div>
+
+  <form id="cmtForm" autocomplete="off" class="flex flex-col gap-2 mb-4">
+    <input class="cmt-input" id="cmtNick" maxlength="16" placeholder="你的昵称（选填）">
+    <input class="cmt-input" id="cmtMail" type="email" maxlength="120" inputmode="email"
+      placeholder="邮箱（选填）— 号主回复时通知你，不会公开">
+    <div id="cmtReplyTo" style="display:none;font-size:12px;color:#0a7d3b;background:rgba(7,193,96,.08);padding:5px 9px;border-radius:7px"><button type="button" id="cmtReplyX" style="float:right;background:none;border:0;color:inherit;cursor:pointer">×</button><span id="cmtReplyTxt"></span></div>
+    <textarea class="cmt-textarea" id="cmtText" maxlength="500" required rows="3"
+      placeholder="说点什么吧…（最多 500 字）"></textarea>
+    <div class="flex items-center justify-between">
+      <span class="text-[11.5px] text-muted tabular-nums" id="cmtCount">0/500</span>
+      <button type="submit" id="cmtSubmit"
+              class="btn-primary px-5" style="height:38px;font-size:13.5px;">发送留言</button>
+    </div>
+  </form>
+<div style="font-size:12px;opacity:.6;margin:2px 2px 12px">急事可直接发邮件 <a href="mailto:<REDACTED-EMAIL>" style="color:inherit;text-decoration:underline"><REDACTED-EMAIL></a>（不必等留言被看到）</div>
+
+  <ul id="cmtList" class="list-none p-0 m-0 cmt-timeline">
+    <li class="text-center text-muted text-[13px] py-6">加载中…</li>
+  </ul>
+
+  <div id="cmtMoreWrap" class="mt-2" hidden>
+    <button type="button" id="cmtMore" class="cmt-more">加载更多留言</button>
+  </div>
+
+  <footer class="page-mtime">最后更新：<time datetime="2026-10-22T22:54:48+08:00" title="最后更新：2026-10-22 22:54">2026-10-22 22:54</time> · <button type="button" id="adminEntryBtn" class="adm-entry" title="管理后台" aria-label="进入管理后台">管理</button></footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* $ / toast / escapeHtml / copyText / 主题跟随 / 访客打点 / SW 注册
+   均来自 js/common.js（在本脚本之前加载） */
+
+var PAGE = 20;                                        /* 每页条数 */
+var st = { cursor: 0, shown: 0, hasMore: false, total: 0, busy: false, seen: {} };
+
+/* ---------- 点赞：本地记住点过哪些留言 ----------
+   只存 id 数组，超过 300 条丢弃最早的，避免 localStorage 无限增长。
+   服务端没有做「一人一次」的去重（就一个心情表达，不值得再建一张表），
+   所以换浏览器/清缓存还能再点一次 —— 这是有意接受的取舍。 */
+var LIKED_KEY = 'mn-liked';
+function likedArr(){
+  try {
+    var a = JSON.parse(localStorage.getItem(LIKED_KEY) || '[]');
+    return (a && a.length) ? a : [];
+  } catch (e) { return []; }
+}
+function likedHas(id){
+  var a = likedArr();
+  for (var i = 0; i < a.length; i++) if (String(a[i]) === String(id)) return true;
+  return false;
+}
+function likedPush(id){
+  var a = likedArr();
+  a.push(String(id));
+  if (a.length > 300) a = a.slice(a.length - 300);
+  try { localStorage.setItem(LIKED_KEY, JSON.stringify(a)); } catch (e) {}
+}
+
+function itemHtml(c, i){
+  var initial = escapeHtml((c.nick || '匿').charAt(0));
+  var replyHtml = '';
+  if (c.reply){
+    var rp = escapeHtml(c.reply);
+    var rt = c.reply_at ? escapeHtml(c.reply_at).replace(/-/g,'/').replace('T',' ') : '';
+    replyHtml =
+      '<div class="cmt-reply">' +
+        '<div class="cmt-reply-head">💬 主人回复' + (rt ? '<span class="cmt-time">' + rt + '</span>' : '') + '</div>' +
+        '<div class="whitespace-pre-wrap">' + rp + '</div>' +
+      '</div>';
+  }
+  var lid = c.id ? escapeHtml(String(c.id)) : '';
+  var lk  = parseInt(c.likes, 10) || 0;
+  var on  = lid ? likedHas(lid) : false;
+  /* 「已点赞」用 disabled 表达，不往 class 里拼三元 —— 构建时的类名检查是照
+     class 属性原文扫的，拼串会把引号一起吞进去，认成一堆不存在的类名。 */
+  var likeHtml = lid
+    ? '<div class="cmt-foot"><button type="button" class="cmt-like" data-like="' + lid + '"' +
+      (on ? ' disabled aria-pressed="true"' : '') +
+      '>👍<span class="n">' + lk + '</span></button></div>'
+    : '';
+
+  return '<div class="cmt-avatar">' + initial + '</div>' +
+         '<div class="flex-1 min-w-0">' +
+           '<div class="flex items-center justify-between mb-0.5"><span class="cmt-nick">' + escapeHtml(c.nick) + '</span>' +
+           '<span class="cmt-time">' + escapeHtml(c.time) + '</span></div>' +
+           (Number(c.parent_id||0) > 0 ? '<div class="text-[11.5px] text-muted">回复 #' + c.parent_id + '</div>' : '') +
+           '<div class="whitespace-pre-wrap">' + escapeHtml(c.text) + '</div>' +
+           (c.id ? '<div style="margin-top:3px"><button type="button" class="cmt-reply-btn" data-rp="' + escapeHtml(String(c.id)) + '" data-nick="' + escapeHtml(c.nick || '匿名') + '" style="font-size:12px;background:none;border:0;color:#07C160;cursor:pointer;padding:0">回复</button></div>' : '') +
+           replyHtml + likeHtml +
+         '</div>';
+}
+
+/* append=true 时把新一页追加到列表尾部（「加载更多」）
+   按 id 去重：游标分页本身不会重复，这层是防「提交后整页重载」与
+   「加载更多」交叠时的重复渲染 */
+function render(items, append){
+  var list = $('#cmtList');
+  if (!append) list.innerHTML = '';
+  if (!append && !items.length){
+    list.innerHTML = '<li class="text-center text-muted text-[13px] py-6">还没有留言，来抢沙发 ✍️</li>';
+    return 0;
+  }
+  var base = append ? list.children.length : 0;
+  var added = 0;
+  items.forEach(function(c){
+    var key = String(c.id);
+    if (st.seen[key]) return;
+    st.seen[key] = 1;
+    var li = document.createElement('li');
+    li.className = 'cmt-item';
+    li.style.animationDelay = ((base + added) * 0.05) + 's';
+    li.innerHTML = itemHtml(c, base + added);
+    list.appendChild(li);
+    added++;
+  });
+  return added;
+}
+
+function updateMore(){
+  var wrap = $('#cmtMoreWrap');
+  var btn  = $('#cmtMore');
+  if (!wrap || !btn) return;
+  if (st.hasMore){
+    wrap.hidden = false;
+    btn.disabled = false;
+    btn.textContent = '加载更多留言（已显示 ' + st.shown + ' / ' + (st.total || '?') + ' 条）';
+  } else {
+    wrap.hidden = true;
+  }
+}
+
+function loadComments(reset){
+  if (st.busy) return;
+  st.busy = true;
+  var list = $('#cmtList');
+  if (reset){
+    st.cursor = 0;
+    st.shown = 0;
+    st.hasMore = false;
+    st.seen = {};
+    updateMore();
+    list.innerHTML = '<li class="text-center text-muted text-[13px] py-6">加载中…</li>';
+  } else {
+    var btn = $('#cmtMore');
+    if (btn){ btn.disabled = true; btn.textContent = '加载中…'; }
+  }
+  /* list(每页条数, 游标) —— 游标取上一页最后一条的 id，翻页期间有新留言也不会重/漏 */
+  MNStore.comments.list(PAGE, reset ? 0 : st.cursor).then(function(res){
+    st.busy = false;
+    if (!res){ throw new Error('空响应'); }
+    var items = res.list || [];
+    st.cursor  = res.cursor || 0;
+    st.hasMore = !!res.hasMore;
+    if (typeof res.total === 'number') st.total = res.total;
+    st.shown += render(items, !reset);       /* 实际显示条数（去重后） */
+    $('#commentCount').textContent = '(' + (st.total || st.shown) + ')';
+    if (!items.length && reset){
+      list.innerHTML = '<li class="text-center text-muted text-[13px] py-6">还没有留言，来抢沙发 ✍️</li>';
+    }
+    updateMore();
+  }).catch(function(){
+    st.busy = false;
+    if (reset){
+      /* 首屏失败时给一个明确的重试入口，而不是只留一行死文字 */
+      list.innerHTML = '<li class="text-center py-6">' +
+        '<p class="text-muted text-[13px] m-0 mb-2.5">留言加载失败</p>' +
+        '<button type="button" class="cmt-more cmt-retry" id="cmtRetry">重新加载</button>' +
+        '</li>';
+      var rb = $('#cmtRetry');
+      if (rb) rb.addEventListener('click', function(){ loadComments(true); });
+    } else {
+      toast('加载失败，请稍后再试');
+      updateMore();
+    }
+  });
+}
+
+$('#cmtMore').addEventListener('click', function(){ loadComments(false); });
+
+
+$('#cmtText').addEventListener('input', function(){
+  var n = this.value.length;
+  $('#cmtCount').textContent = n + '/500';
+  $('#cmtCount').classList.toggle('cmt-count-warn', n > 480);
+});
+
+$('#cmtForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nick = $('#cmtNick').value.trim();
+  var text = $('#cmtText').value.trim();
+  if (!text){ toast('留言内容不能为空'); return; }
+  /* 客户端 15 秒冷却：服务端是同 IP 一分钟 3 条的硬限制，
+     这里只是为了少发几次注定被拒的请求 */
+  try{
+    var lastAt = parseInt(localStorage.getItem('mn_cmt_at') || '0', 10);
+    if (Date.now() - lastAt < 15000){ toast('留言太频繁，请稍后再试'); return; }
+  }catch(e){}
+  var btn = $('#cmtSubmit');
+  btn.disabled = true;
+  btn.textContent = '发送中…';
+  var mail = ($('#cmtMail') && $('#cmtMail').value || '').trim();
+  var pid = window.__cmtReply || 0;
+  MNStore.comments.add(nick || '匿名', text, mail, pid).then(function(){
+    try{ localStorage.setItem('mn_cmt_at', String(Date.now())); }catch(e){}
+    toast('留言已发送 ✓');
+    window.__cmtReply = 0;
+    var _rt = document.getElementById('cmtReplyTo'); if (_rt) _rt.style.display = 'none';
+    $('#cmtText').value = '';
+    if ($('#cmtMail')) $('#cmtMail').value = '';
+    $('#cmtCount').textContent = '0/500';
+    $('#cmtCount').classList.remove('cmt-count-warn');
+    loadComments(true);
+    var list = $('#cmtList');
+    list.scrollIntoView({ behavior:'smooth', block:'start' });
+  }).catch(function(err){
+    toast((err && err.message) || '提交失败');
+  }).then(function(){
+    btn.disabled = false;
+    btn.textContent = '发送留言';
+  });
+});
+
+/* 回复：事件委托（与点赞同一列表，翻页/重渲染不用重绑） */
+$('#cmtList').addEventListener('click', function(ev){
+  var el = ev.target;
+  while (el && el !== this && !(el.className && String(el.className).indexOf('cmt-reply-btn') > -1)) {
+    el = el.parentNode;
+  }
+  if (!el || el === this || !el.getAttribute) return;
+  window.__cmtReply = parseInt(el.getAttribute('data-rp'), 10) || 0;
+  var box = document.getElementById('cmtReplyTo'), txt = document.getElementById('cmtReplyTxt');
+  if (box && txt) {
+    txt.textContent = '回复 @' + (el.getAttribute('data-nick') || '匿名');
+    box.style.display = 'block';
+  }
+  var ta = document.getElementById('cmtText');
+  if (ta) { ta.focus(); ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+});
+(function(){
+  var x = document.getElementById('cmtReplyX');
+  if (x) x.addEventListener('click', function(){
+    window.__cmtReply = 0;
+    var b = document.getElementById('cmtReplyTo'); if (b) b.style.display = 'none';
+  });
+})();
+
+/* 点赞：事件委托到列表上，翻页 / 重新渲染都不用重绑 */
+$('#cmtList').addEventListener('click', function(ev){
+  var el = ev.target;
+  /* 手动往上找按钮：不依赖 Element.closest（老浏览器没有） */
+  while (el && el !== this && !(el.className && String(el.className).indexOf('cmt-like') > -1)) {
+    el = el.parentNode;
+  }
+  if (!el || el === this || !el.getAttribute) return;
+  if (el.classList.contains('on') || el.disabled) return;
+
+  var id = el.getAttribute('data-like');
+  var nEl = el.querySelector('.n');
+  var before = nEl ? (parseInt(nEl.textContent, 10) || 0) : 0;
+
+  el.disabled = true;
+  if (nEl) nEl.textContent = String(before + 1);      /* 先乐观 +1，失败再退回来 */
+
+  MNStore.comments.like(id).then(function(n){
+    if (typeof n !== 'number') throw new Error('fail');
+    if (nEl) nEl.textContent = String(n);
+    el.classList.add('on');
+    el.setAttribute('aria-pressed', 'true');
+    likedPush(id);
+  }).catch(function(){
+    if (nEl) nEl.textContent = String(before);
+    el.disabled = false;
+    toast('点赞失败，稍后再试');
+  });
+});
+
+loadComments(true);
+
+/* 主题跟随 / 访客打点 / Service Worker 注册 已由 js/common.js 统一处理 */
+
+  /* RT-FE-POLL 实时：新留言自动出现（用户点过「加载更多」就不动列表，免得顶掉他正在看的位置） */
+  setInterval(function(){
+    if (document.hidden) { return; }
+    var a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) { return; }
+    if (st && st.shown > PAGE) { return; }   /* 翻过页就不整段刷新，别顶掉他正在看的位置 */
+    loadComments(true);
+  }, 25000);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !(st && st.shown > PAGE)) { loadComments(true); }
+  });
+})();</script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<script src="js/miniplayer.js?v=58" defer></script>
+</body>
+</html>

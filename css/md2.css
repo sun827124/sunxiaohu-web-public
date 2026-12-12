@@ -1,0 +1,177 @@
+/* md2.css —— Markdown 渲染升级层配套样式（2026-11-17）
+ *
+ * 配合 js/md2.js 使用：表格横向滚动、代码块复制按钮、
+ * 与站点「信笺·夜读」主题联动的代码配色。
+ * 只在需要渲染 Markdown 的页面引入。
+ */
+
+/* ---------- 表格：外层横向滚动，移动端不撑破布局 ---------- */
+.md-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 10px;
+  border: 1px solid var(--tw-line, #e2dccb);
+}
+.md-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+  margin: 0;
+}
+.md-table-wrap th,
+.md-table-wrap td {
+  border-bottom: 1px solid var(--tw-line, #e2dccb);
+  padding: 8px 12px;
+  text-align: left;
+}
+.md-table-wrap th {
+  background: var(--tw-bg, #f3efe4);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.md-table-wrap tr:last-child td { border-bottom: 0; }
+.md-table-wrap tbody tr:hover td { background: rgba(14, 154, 78, .05); }
+
+/* ---------- 代码块：纸感底 + 复制按钮 ---------- */
+pre.hljs {
+  position: relative;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font: 12.5px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background: #f6f8fa;
+  border: 1px solid var(--tw-line, #e2dccb);
+}
+pre.hljs code {
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  white-space: pre;
+}
+
+/* 行内代码 */
+.md-inline-code,
+.article-body code:not(pre code) {
+  background: rgba(127, 127, 127, .14);
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  font-size: .92em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* 复制按钮 */
+.md-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  font: 11.5px/1 -apple-system, "PingFang SC", sans-serif;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(127, 127, 127, .28);
+  background: rgba(255, 255, 255, .92);
+  color: #444;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .18s ease, background .18s ease, color .18s ease;
+}
+pre.hljs:hover .md-copy-btn { opacity: 1; }
+.md-copy-btn:hover { background: #fff; color: #0a7d3b; border-color: #0e9a4e; }
+.md-copy-btn:active { transform: scale(.96); }
+/* 触屏设备没有 hover，直接常显 */
+@media (hover: none) { .md-copy-btn { opacity: .85; } }
+
+/* ---------- 列表：恢复被 app.css 全局重置掉的样式 ----------
+   站点 app.css 里有 `ol,ul,menu{list-style:none}` 的 Tailwind 重置，
+   会把 Markdown 渲染出的列表变成无项目符号、无缩进的平铺文本。
+   这里只针对 Markdown 正文容器恢复，不影响导航/菜单等 UI 列表。 */
+#mdBody ul,
+#mdBody ol,
+.md-body ul,
+.md-body ol {
+  padding-left: 1.55em;
+  margin: 10px 0;
+}
+#mdBody ul,
+.md-body ul { list-style: disc outside; }
+#mdBody ul ul,
+.md-body ul ul { list-style: circle outside; }
+#mdBody ul ul ul,
+.md-body ul ul ul { list-style: square outside; }
+#mdBody ol,
+.md-body ol { list-style: decimal outside; }
+#mdBody li,
+.md-body li { margin: 4px 0; }
+#mdBody li > ul,
+#mdBody li > ol,
+.md-body li > ul,
+.md-body li > ol { margin: 4px 0; }
+/* 正文段落间距（旧 md.js 是内联 style，新引擎没有，需补） */
+#mdBody p,
+.md-body p { margin: 0 0 13px; line-height: 1.85; }
+#mdBody h1, #mdBody h2, #mdBody h3, #mdBody h4,
+.md-body h1, .md-body h2, .md-body h3, .md-body h4 {
+  margin: 20px 0 10px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+#mdBody h1, .md-body h1 { font-size: 1.42em; }
+#mdBody h2, .md-body h2 { font-size: 1.24em; }
+#mdBody h3, .md-body h3 { font-size: 1.1em; }
+#mdBody blockquote,
+.md-body blockquote {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--tw-accent, #0e9a4e);
+  background: rgba(14, 154, 78, .05);
+  border-radius: 0 8px 8px 0;
+  color: var(--tw-muted, #8b8371);
+}
+#mdBody hr,
+.md-body hr {
+  border: 0;
+  border-top: 1px solid var(--tw-line, #e2dccb);
+  margin: 20px 0;
+}
+#mdBody a,
+.md-body a { color: var(--tw-accent-ink, #0a7d3b); text-decoration: underline; text-underline-offset: 2px; }
+#mdBody img,
+.md-body img { max-width: 100%; height: auto; border-radius: 8px; }
+#mdBody s, #mdBody del,
+.md-body s, .md-body del { opacity: .62; }
+
+/* ---------- 深色（夜读）联动 ---------- */
+html[data-theme="dark"] pre.hljs {
+  background: #161b22;
+  border-color: #2b323b;
+}
+html[data-theme="dark"] .md-table-wrap {
+  border-color: #2b323b;
+}
+html[data-theme="dark"] .md-table-wrap th {
+  background: #1d2229;
+}
+html[data-theme="dark"] .md-table-wrap th,
+html[data-theme="dark"] .md-table-wrap td {
+  border-bottom-color: #2b323b;
+}
+html[data-theme="dark"] .md-copy-btn {
+  background: rgba(40, 46, 54, .94);
+  border-color: #3a434e;
+  color: #cfc9ba;
+}
+html[data-theme="dark"] .md-copy-btn:hover {
+  background: #2b323b;
+  color: #43cf82;
+  border-color: #43cf82;
+}
+
+/* ---------- 打印：代码块不裁切 ---------- */
+@media print {
+  pre.hljs { white-space: pre-wrap; word-break: break-word; }
+  .md-copy-btn { display: none; }
+  .md-table-wrap { overflow: visible; }
+}

@@ -1,0 +1,163 @@
+{
+ "dataset": "ds_train",
+ "n_samples": 288,
+ "n_classes": 9,
+ "n_groups": 41,
+ "k_folds": 3,
+ "epochs": 25,
+ "strict_cv_acc": 0.6354,
+ "random_baseline": 0.1111,
+ "train_acc": 0.8715,
+ "confusion_matrix": [
+  [
+   15,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   15,
+   0
+  ],
+  [
+   0,
+   49,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   10,
+   1
+  ],
+  [
+   0,
+   1,
+   4,
+   0,
+   10,
+   0,
+   5,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   68,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   3,
+   0,
+   0
+  ],
+  [
+   0,
+   5,
+   0,
+   0,
+   0,
+   0,
+   51,
+   0,
+   0
+  ],
+  [
+   15,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   6,
+   3,
+   0,
+   5,
+   0,
+   0,
+   1,
+   5,
+   0
+  ]
+ ],
+ "states": [
+  "aimode",
+  "battle",
+  "dialog",
+  "ingame",
+  "lobby",
+  "login",
+  "mode5v5",
+  "result",
+  "room"
+ ],
+ "threshold_scan": [
+  {
+   "threshold": 0.4,
+   "coverage": 0.67,
+   "selective_acc": 0.87,
+   "n": 193
+  },
+  {
+   "threshold": 0.5,
+   "coverage": 0.632,
+   "selective_acc": 0.885,
+   "n": 182
+  },
+  {
+   "threshold": 0.6,
+   "coverage": 0.5,
+   "selective_acc": 0.882,
+   "n": 144
+  },
+  {
+   "threshold": 0.7,
+   "coverage": 0.399,
+   "selective_acc": 0.904,
+   "n": 115
+  },
+  {
+   "threshold": 0.8,
+   "coverage": 0.257,
+   "selective_acc": 0.919,
+   "n": 74
+  },
+  {
+   "threshold": 0.9,
+   "coverage": 0.24,
+   "selective_acc": 0.942,
+   "n": 69
+  }
+ ],
+ "seconds": 126.8,
+ "note": "真实截图界面分类器；仅用于菜单导航，不代表会打 5V5。"
+}

@@ -1,0 +1,545 @@
+/* ============================================================
+   theme2.css —— 后台设计升级层 v1（2026-11-17）
+
+   问题：admin.css (2026-11-08 设计系统 v2) 用自己的 --bg:#f7f6f2 灰，
+        与前台的「信笺·夜读」米纸色 --tw-bg:#f3efe4 完全脱节；
+        且它的 :root 覆盖了 app.css 的 --tw-* ，导致深色模式彻底失效
+        （实测：设 data-theme=dark 后 body 仍是 rgb(247,246,242)）。
+
+   做法：把前台 ui2.css 的色彩/质地/字体语言延伸到后台，
+        同时修好深色模式，并给卡片/按钮/表格加视觉层次。
+
+   纪律（继承 ui2.css）：只动 颜色·字体·质地·光影·圆角·间距微调，
+        绝不改布局结构、不改 display/position/宽高 —— 守住 0 溢出铁律。
+   加载顺序：admin.css 之后（同特异性覆盖）。
+   ============================================================ */
+
+/* ===== 1. 色彩令牌：对齐前台信笺，并修好深色 ===== */
+:root{
+  /* 日读 = 米纸信笺（对齐前台 --tw-*） */
+  --bg:#f3efe4;
+  --s:#fffdf6;
+  --s2:#faf7ee;
+  --l:#e2dccb;
+  --lin:#efeade;
+  --ink:#24211a;
+  --ink2:#41403a;
+  --m:#8b8371;
+
+  /* 印章绿 */
+  --b:#0e9a4e;
+  --bd:#0a7d3b;
+  --b50:#e8f3ec;
+  --b100:#d2e8da;
+
+  /* 语义色：保留后台需要的区分度，但降饱和融入纸感 */
+  --warn:#96601b;   --warn50:#faf1e2; --warn100:#eeddc0;
+  --bad:#a8342a;    --bad50:#fbeeec;  --bad100:#eed6d2;
+  --info:#3f5f8f;   --info50:#eef2f7;
+  --ok:#0a7d3b;
+
+  /* 圆角与阴影：更柔和，贴近前台纸片感 */
+  --r:14px;
+  --r-sm:10px;
+  --sh:0 1px 2px rgba(60,50,30,.045), 0 10px 26px -20px rgba(60,50,30,.28);
+  --sh-sm:0 1px 2px rgba(60,50,30,.05);
+
+  /* 报头衬线（与前台同族，系统自带零下载） */
+  --font-display:Georgia,"Times New Roman","Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+}
+
+/* 夜读 = 深蓝黑纸（对齐前台 data-theme=dark） */
+html[data-theme="dark"]:root{
+  --bg:#101318;
+  --s:#181c22;
+  --s2:#1d2229;
+  --l:#2b323b;
+  --lin:#232930;
+  --ink:#e8e2d2;
+  --ink2:#cfc9ba;
+  --m:#948d7b;
+
+  --b:#43cf82;
+  --bd:#43cf82;
+  --b50:#152420;
+  --b100:#1e3329;
+
+  --warn:#e0b062;   --warn50:#241d10; --warn100:#3a2e18;
+  --bad:#f07d74;    --bad50:#2a1512;  --bad100:#3d1e1a;
+  --info:#8fb4e0;   --info50:#151d28;
+  --ok:#43cf82;
+
+  --sh:0 1px 2px rgba(0,0,0,.35), 0 12px 30px -22px rgba(0,0,0,.7);
+  --sh-sm:0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ===== 2. 纸纹肌理（与前台同款 3px 微点，极低透明度） ===== */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(110,90,50,.05) .5px, transparent .6px),
+    radial-gradient(rgba(110,90,50,.035) .5px, transparent .6px);
+  background-size:3px 3px, 4px 4px;
+  background-position:0 0, 1px 2px;
+  background-attachment:fixed;
+  color:var(--ink);
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(rgba(255,244,214,.028) .5px, transparent .6px),
+    radial-gradient(rgba(255,244,214,.02) .5px, transparent .6px);
+}
+
+/* ===== 3. 报头：衬线大标题 + 印章绿抬头线 ===== */
+body .adm-title,
+body h1:not(.adm-card-n){
+  font-family:var(--font-display);
+  letter-spacing:-.005em;
+  font-weight:700;
+}
+/* 抬头线：墨色为主、末端一枚印章绿（信笺的"分类条"） */
+body > .wrap > h1:first-child,
+.adm-shell > h1:first-child,
+.adm-title{
+  position:relative;
+  padding-bottom:11px;
+}
+body > .wrap > h1:first-child::after,
+.adm-shell > h1:first-child::after,
+.adm-title::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg, var(--ink) 0 66%, var(--b) 66% 100%);
+  opacity:.85;
+}
+
+/* 分区标题：小号衬线 + 左侧印章绿竖条 */
+body .sec > h2,
+body .adm-sec > h2,
+body .card > h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+body .adm-sec > h2{
+  position:relative;
+  padding-left:11px;
+}
+body .adm-sec > h2::before{
+  content:"";
+  position:absolute;
+  left:0; top:50%;
+  transform:translateY(-50%);
+  width:3px; height:15px;
+  border-radius:2px;
+  background:var(--b);
+}
+
+/* ===== 4. 卡片 / 区块：纸片感（圆角+柔和阴影+悬停微抬） ===== */
+.card,.sec,.adm-sec,.kpi{
+  background:var(--s);
+  border:1px solid var(--l);
+  border-radius:var(--r);
+  box-shadow:var(--sh);
+  transition:box-shadow .22s ease, border-color .22s ease, transform .18s ease;
+}
+.sec:hover,.adm-sec:hover,.card:hover{
+  border-color:color-mix(in srgb, var(--b) 26%, var(--l));
+  box-shadow:0 2px 4px rgba(60,50,30,.05), 0 16px 34px -24px rgba(60,50,30,.34);
+}
+html[data-theme="dark"] .sec:hover,
+html[data-theme="dark"] .adm-sec:hover,
+html[data-theme="dark"] .card:hover{
+  box-shadow:0 2px 6px rgba(0,0,0,.4), 0 18px 38px -26px rgba(0,0,0,.8);
+}
+
+/* 数字卡：数字用报头衬线，更有分量 */
+.adm-card-n,.kpi .v{
+  font-family:var(--font-display);
+  letter-spacing:-.02em;
+}
+.adm-card{
+  background:var(--s);
+  border:1px solid var(--l);
+  border-radius:var(--r);
+  box-shadow:var(--sh);
+}
+/* hero 卡：印章绿渐变，与前台 grad-brand 一致 */
+.adm-card.hero{
+  background-image:linear-gradient(135deg,#12a854 0%,#0a7d3b 100%);
+  box-shadow:0 10px 26px -14px rgba(10,125,59,.55);
+}
+.adm-card.hero:hover{
+  box-shadow:0 16px 34px -16px rgba(10,125,59,.62);
+}
+html[data-theme="dark"] .adm-card.hero{
+  background-image:linear-gradient(135deg,#2fae66 0%,#1f8a4d 100%);
+}
+
+/* ===== 5. 按钮：印章绿主色 + 纸白次色 + 柔和过渡 ===== */
+button,.adm-btn{
+  border-radius:var(--r-sm);
+  font-weight:600;
+  letter-spacing:.01em;
+  transition:filter .16s ease, transform .1s ease, box-shadow .2s ease,
+             background-color .16s ease, border-color .16s ease;
+}
+/* 主按钮：加一点落地阴影，hover 微抬 */
+button:not(.gray):not(.ghost):not(.danger):not(.red):not(.bi):not(.sm):not(.small):not(.adm-mv):not(.adm-star):not(.adm-theme),
+.adm-btn:not(.gray):not(.ghost):not(.red):not(.blue):not(.mini){
+  box-shadow:0 2px 8px -3px rgba(10,125,59,.4);
+}
+button:not(.gray):not(.ghost):not(.danger):not(.red):not(.bi):not(.sm):not(.small):not(.adm-mv):not(.adm-star):not(.adm-theme):hover,
+.adm-btn:not(.gray):not(.ghost):not(.red):not(.blue):not(.mini):hover{
+  box-shadow:0 6px 16px -6px rgba(10,125,59,.5);
+  transform:translateY(-1px);
+}
+/* 次级按钮：纸白 + 描边 */
+button.gray,button.ghost,.adm-btn.gray,.adm-btn.ghost{
+  background:var(--s);
+  border-color:var(--l);
+  color:var(--ink2);
+  box-shadow:var(--sh-sm);
+}
+button.gray:hover,button.ghost:hover,.adm-btn.gray:hover,.adm-btn.ghost:hover{
+  background:var(--s2);
+  border-color:var(--b);
+  color:var(--bd);
+}
+
+/* ===== 6. 表单：纸白输入 + 印章绿聚焦环 ===== */
+input,textarea,select,.adm-input{
+  background:var(--s);
+  border-color:var(--l);
+  border-radius:var(--r-sm);
+  transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+input:focus,textarea:focus,select:focus,.adm-input:focus{
+  border-color:var(--b);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--b) 16%, transparent);
+  background:var(--s);
+}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb, var(--m) 62%, transparent)}
+
+/* ===== 7. 表格：更清晰的层次 ===== */
+.adm-table th{background:var(--s2);color:var(--m);font-weight:600}
+.adm-table tbody tr:hover td{background:color-mix(in srgb, var(--b) 6%, transparent)}
+.adm-table td{border-bottom-color:var(--lin)}
+.adm-table th{border-bottom-color:var(--l)}
+table:not(.adm-table) th{background:var(--s2)}
+
+/* ===== 8. 导航条：纸片胶囊，当前项印章绿 ===== */
+body nav a,
+.adm-navp a{
+  border-radius:999px;
+  transition:background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+
+/* ===== 9. 分段/标签/胶囊 ===== */
+.adm-pill,.adm-seg,.adm-batch{background:var(--s2)}
+.adm-seg a.on{background-image:linear-gradient(135deg,#12a854,#0a7d3b);box-shadow:0 3px 10px -4px rgba(10,125,59,.5)}
+.adm-pager a.cur{background-image:linear-gradient(135deg,#12a854,#0a7d3b)}
+
+/* ===== 10. 提示条：纸感底色 ===== */
+.adm-notice,.warn,.msg{
+  border-radius:var(--r-sm);
+  backdrop-filter:saturate(1.1);
+}
+
+/* ===== 11. 代码/行内码 ===== */
+code,.adm-code,.inl{
+  border-radius:6px;
+}
+
+/* ===== 12. 滚动条：细、贴合纸感 ===== */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--m) 42%, transparent) transparent}
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb, var(--m) 34%, transparent);
+  border-radius:99px;
+  border:2px solid transparent;
+  background-clip:padding-box;
+}
+*::-webkit-scrollbar-thumb:hover{
+  background:color-mix(in srgb, var(--m) 52%, transparent);
+  background-clip:padding-box;
+}
+
+/* ===== 13. 主题切换按钮：跟上新配色 ===== */
+.adm-theme{
+  background:var(--s);
+  border-color:var(--l);
+  color:var(--ink2);
+  box-shadow:var(--sh-sm);
+}
+.adm-theme:hover{
+  background:var(--b50);
+  border-color:var(--b);
+  color:var(--bd);
+}
+
+/* ===== 14. 选中态 ==== */
+::selection{
+  background:color-mix(in srgb, var(--b) 24%, transparent);
+  color:inherit;
+}
+
+/* ===== 15. 深色模式兜底：修掉 admin.css 里 !important 硬编码的浅色 =====
+   根因（2026-11-17 诊断）：admin.css 第 284-295 行有一整段 !important 铁锁：
+     .adm-nav, #rtBar, .rtbar { background:#f1efe8 !important; border:...transparent !important }
+     .adm-card                { background:#fff !important; border:#e8e6dd !important }
+     .adm-card-n              { color:#22211c !important }
+   它们把深色模式彻底锁死。本段用更高特异性 + !important 反压（天秤：2 个 id/属性级 > 1 个类）。
+   —— 不改 admin.css 原文，保持可回滚。 */
+
+/* 导航条 / 刷新条 / 卡片：暗色化 */
+html[data-theme="dark"] body .adm-nav,
+html[data-theme="dark"] body #rtBar,
+html[data-theme="dark"] body .rtbar{
+  background:var(--s2) !important;
+  border-color:var(--l) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] body .adm-nav a:hover{background:color-mix(in srgb, var(--b) 14%, transparent) !important}
+html[data-theme="dark"] body .rtbar select,
+html[data-theme="dark"] body .rtbar button,
+html[data-theme="dark"] body .rtbar input{
+  background:var(--s) !important;
+  border-color:var(--l) !important;
+  color:var(--ink) !important;
+}
+html[data-theme="dark"] body .adm-card{
+  background:var(--s) !important;
+  border-color:var(--l) !important;
+  box-shadow:var(--sh) !important;
+}
+/* KPI 数字：暗色下用米色字，hero 保留绿 */
+html[data-theme="dark"] body .adm-card-n{color:var(--ink) !important}
+html[data-theme="dark"] body .adm-card.hero .adm-card-n{color:#fff !important}
+html[data-theme="dark"] body .adm-card-n.blue,
+html[data-theme="dark"] body .adm-card-n.warn,
+html[data-theme="dark"] body .adm-card-n.bad{color:var(--ink) !important}
+
+/* 亮色模式下也统一成纸感（原来是 #f1efe8 灰、#fff 纯白） */
+body .adm-nav,
+body #rtBar,
+body .rtbar{
+  background:var(--s2) !important;
+  border-color:var(--l) !important;
+  box-shadow:var(--sh-sm) !important;
+}
+body .adm-card{
+  background:var(--s) !important;
+  border-color:var(--l) !important;
+  box-shadow:var(--sh) !important;
+}
+
+/* --- 以下为次级兜底（不含 !important 冲突的部分） --- */
+html[data-theme="dark"] .adm-tabs,
+html[data-theme="dark"] .adm-bar,
+html[data-theme="dark"] .adm-seg,
+html[data-theme="dark"] .adm-batch{
+  background:var(--s2) !important;
+  border-color:var(--l) !important;
+}
+/* 表格：暗色下压掉白底 */
+html[data-theme="dark"] .adm-table th{background:var(--s2) !important}
+html[data-theme="dark"] .adm-table tr:nth-child(even) td{background:color-mix(in srgb, var(--s2) 60%, transparent)}
+html[data-theme="dark"] .adm-table tbody tr:hover td{background:color-mix(in srgb, var(--b) 9%, transparent) !important}
+/* 输入框 / 下拉 */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .adm-input,
+html[data-theme="dark"] .adm-select{
+  background:var(--s2) !important;
+  color:var(--ink) !important;
+  border-color:var(--l) !important;
+}
+/* 次级按钮 */
+html[data-theme="dark"] button.gray,
+html[data-theme="dark"] button.ghost,
+html[data-theme="dark"] .adm-btn.gray,
+html[data-theme="dark"] .adm-btn.ghost,
+html[data-theme="dark"] .adm-mv,
+html[data-theme="dark"] .adm-batch .bi,
+html[data-theme="dark"] td button,
+html[data-theme="dark"] td .adm-btn,
+html[data-theme="dark"] td .bi{
+  background:var(--s2) !important;
+  color:var(--ink2) !important;
+  border-color:var(--l) !important;
+}
+/* 危险按钮 */
+html[data-theme="dark"] button.danger,
+html[data-theme="dark"] button.red,
+html[data-theme="dark"] .adm-btn.red,
+html[data-theme="dark"] .adm-batch .bi.danger{
+  background:var(--bad50) !important;
+  color:var(--bad) !important;
+  border-color:color-mix(in srgb, var(--bad) 45%, var(--l)) !important;
+}
+/* 提示条 */
+html[data-theme="dark"] .adm-notice,
+html[data-theme="dark"] .warn,
+html[data-theme="dark"] .msg{
+  background:var(--warn50) !important;
+  border-color:var(--warn100) !important;
+  color:var(--warn) !important;
+}
+html[data-theme="dark"] .adm-notice.danger{
+  background:var(--bad50) !important;
+  border-color:var(--bad100) !important;
+  color:var(--bad) !important;
+}
+/* 行内码 / 代码块 */
+html[data-theme="dark"] code,
+html[data-theme="dark"] .adm-code,
+html[data-theme="dark"] .inl,
+html[data-theme="dark"] pre{
+  background:var(--s2) !important;
+  color:var(--ink2) !important;
+}
+/* 分页 / 胶囊 */
+html[data-theme="dark"] .adm-pill,
+html[data-theme="dark"] .adm-pager a,
+html[data-theme="dark"] .adm-pager .pg{
+  background:var(--s2) !important;
+  border-color:var(--l) !important;
+  color:var(--ink2) !important;
+}
+/* 主题按钮 */
+html[data-theme="dark"] .adm-theme{
+  background:var(--s2) !important;
+  border-color:var(--l) !important;
+  color:var(--ink2) !important;
+}
+
+/* ===== 15b. 深色模式：标签 / 折叠面板 / 语义色微调 =====
+   honeypot 页实测：span.adm-tag ×133、details ×15 在暗色下仍是浅底。
+   adm-tag 是"高危/中危/bot/mobile"这类分类标签，保留色相但压暗背景；
+   details/summary 是折叠面板，改纸感底。 */
+html[data-theme="dark"] .adm-tag{
+  filter:brightness(.55) saturate(1.15);
+  color:#f5f3ea !important;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] details,
+html[data-theme="dark"] summary{
+  background:var(--s2) !important;
+  border-color:var(--l) !important;
+  color:var(--ink2) !important;
+}
+html[data-theme="dark"] details[open],
+html[data-theme="dark"] .sec details{
+  background:var(--s2) !important;
+}
+/* 语义胶囊（红/黄/绿警示标签）：暗色下压暗底、提亮字，保持可辨识 */
+html[data-theme="dark"] span[style*="background:#fef2f2"],
+html[data-theme="dark"] span[style*="background:#fee2e2"]{
+  background:var(--bad50) !important;
+  color:var(--bad) !important;
+}
+html[data-theme="dark"] span[style*="background:#fef3c7"],
+html[data-theme="dark"] span[style*="background:#fffbeb"]{
+  background:var(--warn50) !important;
+  color:var(--warn) !important;
+}
+html[data-theme="dark"] span[style*="background:#dcfce7"],
+html[data-theme="dark"] span[style*="background:#f0fdf4"]{
+  background:var(--b50) !important;
+  color:var(--ok) !important;
+}
+html[data-theme="dark"] span[style*="background:#eff6ff"],
+html[data-theme="dark"] span[style*="background:#dbeafe"]{
+  background:var(--info50) !important;
+  color:var(--info) !important;
+}
+/* 其它浅色语义胶囊：暗色下一律压到深纸底 + 提亮字，保留边线色相做区分 */
+html[data-theme="dark"] span[style*="background:#ede9fe"],
+html[data-theme="dark"] span[style*="background:#e0e7ff"],
+html[data-theme="dark"] span[style*="background:#f3e8ff"]{
+  background:#2a2440 !important;
+  color:#c4b5fd !important;
+}
+html[data-theme="dark"] span[style*="background:#f3f4f6"],
+html[data-theme="dark"] span[style*="background:#f9fafb"],
+html[data-theme="dark"] span[style*="background:#eef"],
+html[data-theme="dark"] div[style*="background:#eef"]{
+  background:var(--s2) !important;
+  color:var(--ink2) !important;
+}
+html[data-theme="dark"] div[style*="background:#fef2f2"]{
+  background:var(--bad50) !important;
+  color:var(--bad) !important;
+}
+/* 白底浮层（提示气泡/toggle） */
+html[data-theme="dark"] .simple-toggle,
+html[data-theme="dark"] [style*="rgba(255, 255, 255, 0.97)"],
+html[data-theme="dark"] [style*="rgba(255,255,255,.97)"]{
+  background:var(--s) !important;
+  color:var(--ink) !important;
+  border-color:var(--l) !important;
+}
+/* 警告条 .warn：暗色下必须是深琥珀底 + 亮字（原来是亮黄底配深字，刺眼）
+   honeypot 页的 .warn 由 adm_style_honeypot() 内联注入在 admin.css 之前，
+   用 html[data-theme] body 三段特异性 + !important 确保压过。 */
+html[data-theme="dark"] body .warn,
+html[data-theme="dark"] body .flash,
+html[data-theme="dark"] body div.warn{
+  background:var(--warn50) !important;
+  border-color:var(--warn100) !important;
+  color:var(--warn) !important;
+}
+html[data-theme="dark"] body .flash{
+  background:var(--b50) !important;
+  border-color:var(--b100) !important;
+  color:var(--ok) !important;
+}
+html[data-theme="dark"] body .warn b,
+html[data-theme="dark"] body .warn strong{
+  color:#f0c072 !important;
+}
+/* .ai 卡片内部（honeypot）暗色兜底 */
+html[data-theme="dark"] .ai{
+  background:linear-gradient(180deg,var(--s),var(--s2)) !important;
+  border-color:var(--l) !important;
+}
+html[data-theme="dark"] .ai .body{color:var(--ink2) !important}
+html[data-theme="dark"] .ai .meta{color:var(--m) !important;border-top-color:var(--l) !important}
+/* .tag / .pill 语义标签暗色 */
+html[data-theme="dark"] .tag.on{background:var(--b50) !important;color:var(--ok) !important}
+html[data-theme="dark"] .tag.off{background:var(--bad50) !important;color:var(--bad) !important}
+html[data-theme="dark"] .tag.am{background:var(--warn50) !important;color:var(--warn) !important}
+
+/* ===== 15c. 横向溢出兜底（0 溢出铁律） =====
+   实测 cockpit.php 里有个 1179px 宽的表格把页面撑出 1280 视口。
+   给表格容器加横向滚动，而不是让整页横滚（那会破坏移动端体验）。
+   只加 overflow 与 max-width，不改任何布局尺寸。 */
+body table{
+  max-width:100%;
+}
+body .sec:has(> table),
+body .card:has(> table),
+body .adm-sec:has(> table){
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+/* 兜底：任何裸表格父级也可能需要 */
+body > .wrap > table,
+body > .adm-shell > table{
+  display:block;
+  overflow-x:auto;
+}
+
+/* ===== 16. 无障碍：尊重减弱动效偏好 ===== */@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}

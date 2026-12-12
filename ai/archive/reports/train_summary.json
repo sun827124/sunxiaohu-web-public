@@ -1,0 +1,516 @@
+{
+ "random": {
+  "R": -5.094999999999971,
+  "win": 0.0,
+  "cs": 17.7,
+  "deaths": 0.6,
+  "kills": 1.1666666666666667
+ },
+ "expert": {
+  "R": 8.706333333333374,
+  "cs": 21.733333333333334,
+  "deaths": 0.03333333333333333
+ },
+ "bc": {
+  "R": 9.673000000000043,
+  "win": 0.0,
+  "cs": 23.1,
+  "deaths": 0.0,
+  "kills": 0.0
+ },
+ "final": {
+  "R": 9.673000000000043,
+  "win": 0.0,
+  "cs": 23.1,
+  "deaths": 0.0,
+  "kills": 0.0
+ },
+ "best_eval": 9.673000000000043,
+ "metrics": [
+  {
+   "iter": 0,
+   "train_return": 9.95,
+   "loss": 0.1246,
+   "eval_return": 9.434,
+   "cs": 22.93,
+   "deaths": 0.03,
+   "kills": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 1,
+   "train_return": 9.81,
+   "loss": 0.1036
+  },
+  {
+   "iter": 2,
+   "train_return": 9.002,
+   "loss": 0.1611
+  },
+  {
+   "iter": 3,
+   "train_return": 9.148,
+   "loss": 0.0502
+  },
+  {
+   "iter": 4,
+   "train_return": 8.549,
+   "loss": 0.1269
+  },
+  {
+   "iter": 5,
+   "train_return": 8.345,
+   "loss": 0.1073,
+   "eval_return": 8.2,
+   "cs": 21.6,
+   "deaths": 0.07,
+   "kills": 0.07,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 6,
+   "train_return": 8.559,
+   "loss": 0.0415
+  },
+  {
+   "iter": 7,
+   "train_return": 8.025,
+   "loss": 0.2353
+  },
+  {
+   "iter": 8,
+   "train_return": 8.104,
+   "loss": 0.0327
+  },
+  {
+   "iter": 9,
+   "train_return": 8.089,
+   "loss": 0.0341
+  },
+  {
+   "iter": 10,
+   "train_return": 8.186,
+   "loss": 0.0945,
+   "eval_return": 8.299,
+   "cs": 21.93,
+   "deaths": 0.1,
+   "kills": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 11,
+   "train_return": 7.916,
+   "loss": 0.0621
+  },
+  {
+   "iter": 12,
+   "train_return": 7.762,
+   "loss": 0.0912
+  },
+  {
+   "iter": 13,
+   "train_return": 7.378,
+   "loss": 0.0811
+  },
+  {
+   "iter": 14,
+   "train_return": 6.692,
+   "loss": 0.0965
+  },
+  {
+   "iter": 15,
+   "train_return": 6.771,
+   "loss": 0.0459,
+   "eval_return": 7.872,
+   "cs": 21.97,
+   "deaths": 0.07,
+   "kills": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 16,
+   "train_return": 6.55,
+   "loss": 0.0723
+  },
+  {
+   "iter": 17,
+   "train_return": 6.448,
+   "loss": 0.0474
+  },
+  {
+   "iter": 18,
+   "train_return": 7.184,
+   "loss": 0.0561
+  },
+  {
+   "iter": 19,
+   "train_return": 6.968,
+   "loss": 0.0419
+  },
+  {
+   "iter": 20,
+   "train_return": 7.145,
+   "loss": 0.0307,
+   "eval_return": 8.937,
+   "cs": 22.8,
+   "deaths": 0.07,
+   "kills": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 21,
+   "train_return": 7.132,
+   "loss": 0.0913
+  },
+  {
+   "iter": 22,
+   "train_return": 6.582,
+   "loss": 0.0387
+  },
+  {
+   "iter": 23,
+   "train_return": 7.374,
+   "loss": 0.0647
+  },
+  {
+   "iter": 24,
+   "train_return": 7.557,
+   "loss": 0.0432
+  },
+  {
+   "iter": 25,
+   "train_return": 7.057,
+   "loss": 0.0301,
+   "eval_return": 6.168,
+   "cs": 20.7,
+   "deaths": 0.23,
+   "kills": 0.03,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 26,
+   "train_return": 6.802,
+   "loss": 0.0311
+  },
+  {
+   "iter": 27,
+   "train_return": 6.96,
+   "loss": 0.0275
+  },
+  {
+   "iter": 28,
+   "train_return": 7.768,
+   "loss": 0.1816
+  },
+  {
+   "iter": 29,
+   "train_return": 7.003,
+   "loss": 0.3485
+  },
+  {
+   "iter": 30,
+   "train_return": 6.016,
+   "loss": 0.2202,
+   "eval_return": 6.249,
+   "cs": 19.53,
+   "deaths": 0.17,
+   "kills": 0.03,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 31,
+   "train_return": 6.013,
+   "loss": 0.0858
+  },
+  {
+   "iter": 32,
+   "train_return": 6.079,
+   "loss": 0.2914
+  },
+  {
+   "iter": 33,
+   "train_return": 6.293,
+   "loss": 0.0295
+  },
+  {
+   "iter": 34,
+   "train_return": 6.086,
+   "loss": 0.1487
+  },
+  {
+   "iter": 35,
+   "train_return": 6.302,
+   "loss": 0.083,
+   "eval_return": 9.46,
+   "cs": 22.67,
+   "deaths": 0.03,
+   "kills": 0.03,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 36,
+   "train_return": 6.696,
+   "loss": 0.1016
+  },
+  {
+   "iter": 37,
+   "train_return": 6.756,
+   "loss": 0.0343
+  },
+  {
+   "iter": 38,
+   "train_return": 7.81,
+   "loss": 0.0252
+  },
+  {
+   "iter": 39,
+   "train_return": 7.853,
+   "loss": 0.029
+  },
+  {
+   "iter": 40,
+   "train_return": 7.733,
+   "loss": 0.0328,
+   "eval_return": 9.261,
+   "cs": 23.03,
+   "deaths": 0.0,
+   "kills": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 41,
+   "train_return": 7.26,
+   "loss": 0.0705
+  },
+  {
+   "iter": 42,
+   "train_return": 7.561,
+   "loss": 0.0257
+  },
+  {
+   "iter": 43,
+   "train_return": 8.144,
+   "loss": 0.0302
+  },
+  {
+   "iter": 44,
+   "train_return": 8.262,
+   "loss": 0.0499
+  },
+  {
+   "iter": 45,
+   "train_return": 8.158,
+   "loss": 0.0351,
+   "eval_return": 8.419,
+   "cs": 20.97,
+   "deaths": 0.1,
+   "kills": 0.1,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 46,
+   "train_return": 7.434,
+   "loss": 0.3445
+  },
+  {
+   "iter": 47,
+   "train_return": 7.453,
+   "loss": 0.0221
+  },
+  {
+   "iter": 48,
+   "train_return": 7.684,
+   "loss": 0.0371
+  },
+  {
+   "iter": 49,
+   "train_return": 8.013,
+   "loss": 0.0267
+  },
+  {
+   "iter": 50,
+   "train_return": 8.406,
+   "loss": 0.0245,
+   "eval_return": 8.406,
+   "cs": 22.4,
+   "deaths": 0.03,
+   "kills": 0.03,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 51,
+   "train_return": 7.73,
+   "loss": 0.0267
+  },
+  {
+   "iter": 52,
+   "train_return": 7.51,
+   "loss": 0.0748
+  },
+  {
+   "iter": 53,
+   "train_return": 8.136,
+   "loss": 0.0295
+  },
+  {
+   "iter": 54,
+   "train_return": 8.337,
+   "loss": 0.0382
+  },
+  {
+   "iter": 55,
+   "train_return": 8.588,
+   "loss": 0.0391,
+   "eval_return": 9.014,
+   "cs": 22.03,
+   "deaths": 0.03,
+   "kills": 0.03,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 56,
+   "train_return": 8.206,
+   "loss": 0.0298
+  },
+  {
+   "iter": 57,
+   "train_return": 7.927,
+   "loss": 0.2093
+  },
+  {
+   "iter": 58,
+   "train_return": 6.539,
+   "loss": 0.3203
+  },
+  {
+   "iter": 59,
+   "train_return": 7.381,
+   "loss": 0.3297
+  },
+  {
+   "iter": 60,
+   "train_return": 6.554,
+   "loss": 0.1444,
+   "eval_return": 3.044,
+   "cs": 16.53,
+   "deaths": 0.5,
+   "kills": 0.37,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 61,
+   "train_return": 4.596,
+   "loss": 0.4201
+  },
+  {
+   "iter": 62,
+   "train_return": 4.068,
+   "loss": 0.1775
+  },
+  {
+   "iter": 63,
+   "train_return": 4.391,
+   "loss": 0.0379
+  },
+  {
+   "iter": 64,
+   "train_return": 5.973,
+   "loss": 0.0924
+  },
+  {
+   "iter": 65,
+   "train_return": 5.22,
+   "loss": 0.0467,
+   "eval_return": 7.97,
+   "cs": 20.77,
+   "deaths": 0.1,
+   "kills": 0.1,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 66,
+   "train_return": 5.938,
+   "loss": 0.0904
+  },
+  {
+   "iter": 67,
+   "train_return": 6.411,
+   "loss": 0.1595
+  },
+  {
+   "iter": 68,
+   "train_return": 6.884,
+   "loss": 0.0366
+  },
+  {
+   "iter": 69,
+   "train_return": 6.783,
+   "loss": 0.1762
+  },
+  {
+   "iter": 70,
+   "train_return": 7.057,
+   "loss": 0.0384,
+   "eval_return": 8.666,
+   "cs": 22.3,
+   "deaths": 0.0,
+   "kills": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 71,
+   "train_return": 7.698,
+   "loss": 0.0333
+  },
+  {
+   "iter": 72,
+   "train_return": 7.736,
+   "loss": 0.0372
+  },
+  {
+   "iter": 73,
+   "train_return": 7.944,
+   "loss": 0.0842
+  },
+  {
+   "iter": 74,
+   "train_return": 8.553,
+   "loss": 0.0675
+  },
+  {
+   "iter": 75,
+   "train_return": 8.503,
+   "loss": 0.0269,
+   "eval_return": 9.405,
+   "cs": 22.07,
+   "deaths": 0.03,
+   "kills": 0.03,
+   "win_rate": 0.0
+  },
+  {
+   "iter": 76,
+   "train_return": 9.209,
+   "loss": 0.0282
+  },
+  {
+   "iter": 77,
+   "train_return": 9.081,
+   "loss": 0.0294
+  },
+  {
+   "iter": 78,
+   "train_return": 8.961,
+   "loss": 0.0244
+  },
+  {
+   "iter": 79,
+   "train_return": 9.241,
+   "loss": 0.0357,
+   "eval_return": 8.463,
+   "cs": 20.63,
+   "deaths": 0.1,
+   "kills": 0.1,
+   "win_rate": 0.0
+  }
+ ]
+}

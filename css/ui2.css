@@ -1,0 +1,124 @@
+/* ============================================================
+   ui2.css v3 —— 「信笺 · 夜读」设计层（2026-11-08 重构）
+
+   概念：这不是一堆网页，是一个社恐的人寄出去又收回来的信。
+     · 日读 = 米纸信笺：暖纸、松烟墨、衬线报头、一枚印章绿
+     · 夜读 = 灯下看信：深蓝黑纸、米色字、同一套编排
+   记忆点：信笺抬头线 / 邮票式二维码 / 衬线报头 / 纸纹肌理
+
+   纪律：只动 颜色·字体·质地·光影，不动任何布局尺寸（0 溢出铁律）
+   边界：后台 admin.css 与蜜罐假页面不引用本文件，互不影响
+   ============================================================ */
+
+:root{
+  /* —— 纸与墨（日读）—— */
+  --tw-bg:#f3efe4;
+  --tw-surface:#fffdf6;
+  --tw-line:#e2dccb;
+  --tw-ink:#24211a;
+  --tw-muted:#8b8371;
+  --tw-accent:#0e9a4e;
+  --tw-accent-ink:#0a7d3b;
+
+  /* —— 报头字体：系统自带衬线，零下载 —— */
+  --font-display:Georgia,"Times New Roman","Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+}
+
+/* 自带变量体系的页面（analytics 等）同步调色；html:root 提特异性压内联 */
+html:root{
+  --bg:#f3efe4; --surface:#fffdf6; --surface2:#faf7ee; --line:#e2dccb;
+  --ink:#24211a; --muted:#8b8371;
+  --brand:#0e9a4e; --brand7:#0a7d3b; --brand50:#e8f3ec; --brand100:#d2e8da;
+}
+
+html[data-theme="dark"]:root{
+  /* —— 夜读：深蓝黑纸 —— */
+  --tw-bg:#101318; --tw-surface:#181c22; --tw-line:#2b323b;
+  --tw-ink:#e8e2d2; --tw-muted:#948d7b;
+  --tw-accent:#43cf82; --tw-accent-ink:#43cf82;
+  --bg:#101318; --surface:#181c22; --surface2:#1d2229; --line:#2b323b;
+  --ink:#e8e2d2; --muted:#948d7b;
+  --brand:#43cf82; --brand7:#43cf82; --brand50:#152420; --brand100:#1e3329;
+}
+
+/* ---------- 纸纹肌理：3px 微点，透明度 ~5% ---------- */
+body{
+  background-image:
+    radial-gradient(rgba(110,90,50,.05) .5px, transparent .6px),
+    radial-gradient(rgba(110,90,50,.035) .5px, transparent .6px);
+  background-size:3px 3px, 4px 4px;
+  background-position:0 0, 1px 2px;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(rgba(255,244,214,.028) .5px, transparent .6px),
+    radial-gradient(rgba(255,244,214,.02) .5px, transparent .6px);
+}
+
+/* ---------- 信笺本体 ---------- */
+main{
+  position:relative;
+  border:1px solid var(--tw-line);
+  box-shadow:0 1px 2px rgba(60,50,30,.05), 0 24px 48px -32px rgba(60,50,30,.22);
+}
+html[data-theme="dark"] main{
+  box-shadow:0 1px 2px rgba(0,0,0,.35), 0 24px 48px -30px rgba(0,0,0,.6);
+}
+
+/* 抬头线：墨色为主、末端一枚印章绿（信笺的"分类条"） */
+main::before{
+  content:"";
+  position:absolute; top:0; left:16px; right:16px; height:3px;
+  background:linear-gradient(90deg, var(--tw-ink) 0 68%, var(--tw-accent) 68% 100%);
+  border-radius:0 0 3px 3px;
+  opacity:.88;
+}
+
+/* ---------- 报头：衬线 ---------- */
+main h1{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+
+/* 文章正文小标题：editorial 短线引导 */
+#mdBody h2{font-family:var(--font-display)}
+#mdBody h2::before{
+  content:""; display:inline-block; width:14px; height:2px;
+  background:var(--tw-accent); margin-right:8px; vertical-align:4px;
+}
+
+/* ---------- 邮票式二维码（border/outline 不占布局，零溢出风险）---------- */
+.qr-native{
+  border:1px solid var(--tw-line);
+  outline:1px solid var(--tw-ink);
+  outline-offset:4px;
+  border-radius:2px;
+  box-shadow:0 14px 30px -20px rgba(40,35,20,.45);
+}
+html[data-theme="dark"] .qr-native{outline-color:#3a434e}
+
+/* ---------- 组件统一进印章绿 ---------- */
+.sn-btn2{background:linear-gradient(135deg, var(--tw-accent), var(--tw-accent-ink));
+  box-shadow:0 2px 10px -3px rgba(14,154,78,.45)}
+.sn-btn3.on{background:var(--tw-accent);color:#fff;border-color:transparent}
+.sn-card{border-color:var(--tw-line)}
+.sn-tag{color:var(--tw-accent-ink);border-color:rgba(14,154,78,.32);background:rgba(14,154,78,.08)}
+html[data-theme="dark"] .sn-tag{color:var(--tw-accent);border-color:rgba(67,207,130,.35);background:rgba(67,207,130,.10)}
+.back-btn{border-color:var(--tw-line)}
+.back-btn:hover{border-color:var(--tw-accent)}
+
+/* ---------- 焦点与选中 ---------- */
+:focus-visible{outline:2px solid var(--tw-accent);outline-offset:2px;border-radius:6px}
+::selection{background:rgba(14,154,78,.18)}
+html[data-theme="dark"] ::selection{background:rgba(67,207,130,.28)}
+
+/* ---------- 载入编排：一次"展开信纸"，不闪不跳 ---------- */
+@media (prefers-reduced-motion:no-preference){
+  main{animation:letter-in .5s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes letter-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  main{animation:none}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

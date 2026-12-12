@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>链接池 · 我是一个社恐的人</title>
+<meta name="description" content="一次性邀请链接与友链申请。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我是一个社恐的人">
+<meta property="og:title" content="链接池 · 我是一个社恐的人">
+<meta property="og:description" content="一次性邀请链接与友链申请。">
+<meta property="og:url" content="https://sunxiaohu.top/links.html">
+<meta property="og:image" content="https://sunxiaohu.top/share.jpg">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=58':'css/app.legacy.css?v=40')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=58"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=58">
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=58"></script>
+<script src="js/common.js?v=58"></script>
+<script src="js/track.js?v=58" defer></script>
+<script src="js/helpers.js?v=58"></script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+<div class="flex items-center gap-2.5 mb-4">
+  <a class="back-btn" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">链接池</h1>
+  <span class="sn-muted" id="cnt"></span>
+</div>
+
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600;margin-bottom:4px">光遇 · 一次性邀请链接</div>
+  <div class="sn-muted" id="poolInfo">加载中…</div>
+  <div style="margin-top:10px"><button class="sn-btn2" id="claimBtn">领取一条</button></div>
+  <div class="sn-muted" id="claimMsg" style="margin-top:8px"></div>
+</div>
+<div id="list"></div>
+
+<div class="sn-card" style="margin-top:14px">
+  <div style="font-size:14px;font-weight:600;margin-bottom:6px">友链申请</div>
+  <div class="sn-muted" style="margin-bottom:8px">想交换链接？填一下，审核通过后会出现在上面。</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <input class="sn-in" id="lrName" placeholder="站点名称" maxlength="40">
+    <input class="sn-in" id="lrUrl" placeholder="https://你的站点" maxlength="250" inputmode="url">
+    <input class="sn-in" id="lrDesc" placeholder="一句话介绍（可选）" maxlength="120">
+    <input class="sn-in" id="lrMail" placeholder="邮箱（可选，通过后通知你）" maxlength="120" inputmode="email">
+    <button class="sn-btn2" id="lrBtn" style="align-self:flex-start">提交申请</button>
+  </div>
+  <div class="sn-muted" id="lrMsg" style="margin-top:8px"></div>
+</div>
+<style>.sn-in{font:inherit;font-size:13.5px;padding:8px 11px;border:1px solid rgba(0,0,0,.12);border-radius:9px;background:transparent;color:inherit;width:100%}
+html[data-theme="dark"] .sn-in{border-color:rgba(255,255,255,.16)}</style>
+<script>
+(function(){
+  var listEl=document.getElementById('list'), poolInfo=document.getElementById('poolInfo'),
+      btn=document.getElementById('claimBtn'), msg=document.getElementById('claimMsg');
+  var cnt=document.getElementById('cnt');
+  /* esc → js/helpers.js */
+
+  function load(){
+    fetch('api/pub.php?type=links',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      var list=(d&&d.list)||[], left=(d&&d.left)||0;
+      cnt.textContent=list.length+' 条';
+      poolInfo.textContent='共 '+list.length+' 条，剩余可用 '+left+' 条';
+      if(!list.length){ listEl.innerHTML='<div class="sn-empty">暂无链接</div>'; return; }
+      listEl.innerHTML=list.map(function(it){
+        var used=it.used?'已使用':'可用';
+        var color=it.used?'#9ca3af':'#07C160';
+        return '<div class="sn-card"><div style="display:flex;align-items:center;gap:8px">'
+          +'<span style="font-size:12px;color:'+color+';border:1px solid '+color+';border-radius:6px;padding:1px 7px">'+used+'</span>'
+          +'<span style="font-size:14px">'+esc(it.name)+'</span></div>'
+          +(it.used?'':'<div style="margin-top:8px"><a class="sn-btn3" href="'+esc(it.url)+'" target="_blank" rel="noopener">打开链接</a></div>')
+          +'<div class="sn-muted" style="margin-top:6px">'+esc(it.at)+'</div></div>';
+      }).join('');
+    }).catch(function(){ listEl.innerHTML='<div class="sn-empty">加载失败</div>'; });
+  }
+
+  btn.addEventListener('click',function(){
+    btn.disabled=true; msg.textContent='领取中…';
+    fetch('api/friend.php',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'claim',game:'光遇'})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        btn.disabled=false;
+        if(d&&d.ok&&d.url){ msg.innerHTML='领取成功：<a href="'+esc(d.url)+'" target="_blank" rel="noopener">点这里打开</a>'; load(); }
+        else { msg.textContent=(d&&(d.error||d.msg))||'领取失败，可能已被领完'; }
+      })
+      .catch(function(){ btn.disabled=false; msg.textContent='网络错误'; });
+  });
+
+  document.getElementById('lrBtn').addEventListener('click',function(){
+    var name=document.getElementById('lrName').value.trim();
+    var url=document.getElementById('lrUrl').value.trim();
+    if(!name){ document.getElementById('lrMsg').textContent='请填写站点名称'; return; }
+    if(!/^https?:\/\//i.test(url)){ document.getElementById('lrMsg').textContent='网址需以 http:// 或 https:// 开头'; return; }
+    var b=this; b.disabled=true;
+    fetch('api/linkreq.php',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,url:url,
+        descr:document.getElementById('lrDesc').value.trim(),
+        email:document.getElementById('lrMail').value.trim()})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        b.disabled=false;
+        document.getElementById('lrMsg').textContent=(j&&j.ok)?(j.msg||'已提交'):((j&&j.error)||'提交失败');
+        if(j&&j.ok){ ['lrName','lrUrl','lrDesc','lrMail'].forEach(function(id){document.getElementById(id).value='';}); }
+      })
+      .catch(function(){ b.disabled=false; document.getElementById('lrMsg').textContent='网络错误'; });
+  });
+
+  load();
+})();
+</script>
+
+</main>
+<script src="js/miniplayer.js?v=58" defer></script>
+</body>
+</html>

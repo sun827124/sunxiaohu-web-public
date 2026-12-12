@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>建站日志 · 我是一个社恐的人</title>
+<meta name="description" content="这个站点改过什么。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我是一个社恐的人">
+<meta property="og:title" content="建站日志 · 我是一个社恐的人">
+<meta property="og:description" content="这个站点改过什么。">
+<meta property="og:url" content="https://sunxiaohu.top/changelog.html">
+<meta property="og:image" content="https://sunxiaohu.top/share.jpg">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=58':'css/app.legacy.css?v=40')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=58"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=58">
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=58"></script>
+<script src="js/common.js?v=58"></script>
+<script src="js/track.js?v=58" defer></script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+<div class="flex items-center gap-2.5 mb-4">
+  <a class="back-btn" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">建站日志</h1>
+  <span class="sn-muted" id="cnt"></span>
+</div>
+
+<div class="sn-card">
+  <div class="sn-muted" style="margin-bottom:6px">这个站点一直在改。下面是看得见的那些。</div>
+</div>
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600">2026-11-04 · 主站补页面</div>
+  <div class="sn-muted" style="margin-top:6px;line-height:1.7">
+    音乐、随手记、链接池、相册、文件库、这份日志——都是把后端早就具备的能力开成页面。<br>
+    另加：统一导航（右下角按钮）、RSS 订阅、游戏在线历史。
+  </div>
+</div>
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600">2026-11-04 · 蜜罐 v9：互链与联动</div>
+  <div class="sn-muted" style="margin-top:6px;line-height:1.7">
+    诱饵之间互相指向，形成线索链；假配置文件里放 SSH 凭据，把线上探测引到 SSH 蜜罐。<br>
+    跨层分析：同一 IP 先读配置再去登录 SSH，就是"他真的按线索走了"。
+  </div>
+</div>
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600">2026-11-04 · 蜜罐 v8：让攻击者"用起来"</div>
+  <div class="sn-muted" style="margin-top:6px;line-height:1.7">
+    假数据库面板能登录、列库、跑 SQL（他查什么表就暴露什么意图）；
+    WordPress 后台有状态，发的文章真的留在页面上；内网拓扑诱饵。<br>
+    路径画像：secret → repo → secret 是最常见的走法。
+  </div>
+</div>
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600">2026-11-04 · 蜜罐 v6–v7：铺开攻击面</div>
+  <div class="sn-muted" style="margin-top:6px;line-height:1.7">
+    新增 8 个诱饵家族（API 文档、容器配置、包锁、日志、文件管理器、监控、云元数据、JNDI）；
+    WordPress 登录后能进后台，主题编辑器里提交的代码会被原样记下来。
+  </div>
+</div>
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600">2026-11-03 · 蜜罐 v5：专属诱饵</div>
+  <div class="sn-muted" style="margin-top:6px;line-height:1.7">
+    假 webshell 全家桶、真格式 .git 响应、WordPress 行为仿真、金丝雀信标。
+  </div>
+</div>
+<div class="sn-card">
+  <div style="font-size:14px;font-weight:600">更早</div>
+  <div class="sn-muted" style="margin-top:6px;line-height:1.7">
+    数字名片、留言板、游戏开黑、访客统计与地理分布。
+  </div>
+</div>
+
+</main>
+<script src="js/miniplayer.js?v=58" defer></script>
+</body>
+</html>

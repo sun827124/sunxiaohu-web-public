@@ -1,0 +1,716 @@
+{
+ "generated_at": "2026-12-11 03:13:12",
+ "count": 142,
+ "files": {
+  "code/adbkit.py": {
+   "sha256": "a28720366be369fa327f9974eb65bb942fa4e284127e5c7b678fd445abe58d25",
+   "size": 4131,
+   "mtime": "2026-11-25 13:08:46"
+  },
+  "code/agent.py": {
+   "sha256": "4a3c785ad244bc8830ccc4433fa7cceaa3939510bb0442b17ef27e56eb813fd3",
+   "size": 6526,
+   "mtime": "2026-11-25 16:13:35"
+  },
+  "code/agent_rt.py": {
+   "sha256": "0c14c82e480b1397bdcfa508bcbf9f12adeedd58772a1a0839dc4bce6a1a3584",
+   "size": 4454,
+   "mtime": "2026-11-25 17:00:27"
+  },
+  "code/ai_worker.py": {
+   "sha256": "2b3d9b3ca89a6c113455d3956c9b7275758dfb1e848006cc6a90d37eb9f27a4b",
+   "size": 5612,
+   "mtime": "2026-12-08 00:45:13"
+  },
+  "code/autopilot.py": {
+   "sha256": "c19447865df9e9ea9205c77be60592b555b4c6ace17b0d0fb64d0bd5796951fd",
+   "size": 26715,
+   "mtime": "2026-12-07 22:48:57"
+  },
+  "code/battery_guard.py": {
+   "sha256": "00fe0e1cff9fe569ee9c59ff65afb069e2711c21e7ff46467975688e80e6dd51",
+   "size": 9969,
+   "mtime": "2026-12-11 00:32:20"
+  },
+  "logs/battery_log.txt": {
+   "sha256": "139f664c858db78780ea64e90fa992c844ab14c35f0ea5ccdf6979aefd733fdd",
+   "size": 97163,
+   "mtime": "2026-12-06 23:55:15"
+  },
+  "code/battery_watch.py": {
+   "sha256": "efa318a62d4456e87417255f6311b19c92959b485ae8ba859a783a039ac7f8ca",
+   "size": 5352,
+   "mtime": "2026-12-01 02:34:22"
+  },
+  "code/bench_input.py": {
+   "sha256": "3fdd21d243c5ef137c9bf2f1210a243e9949098dd9b4016ec01b180cd9bbe0d1",
+   "size": 1968,
+   "mtime": "2026-11-25 13:22:02"
+  },
+  "code/bot_base.py": {
+   "sha256": "04babee464d68572040b8ac4a5d0fd14bf0999eafee716849399fdaddc2da37e",
+   "size": 6685,
+   "mtime": "2026-12-01 02:21:11"
+  },
+  "code/build_ds.py": {
+   "sha256": "c51e738a055bbd9755fc41bd5018d1afcc12ff1f4783cc26057243cbc5a7dac3",
+   "size": 2965,
+   "mtime": "2026-11-25 14:52:49"
+  },
+  "code/build_final.py": {
+   "sha256": "fd96cb2184e90e71893b2882b3c0fbac8817017f4c2eb2a630d1c9f10e81a59e",
+   "size": 2456,
+   "mtime": "2026-11-25 18:22:28"
+  },
+  "code/build_train.py": {
+   "sha256": "b4e245d1bfbe0cfc541bd354bf8eca4ede6a8aa96b37735ea1d5638bbd85e758",
+   "size": 5603,
+   "mtime": "2026-11-26 18:08:33"
+  },
+  "code/burst_pilot.py": {
+   "sha256": "00ff54feabcf6aed02a235371e0665a02c35191c1187643e990a4f592331994e",
+   "size": 2708,
+   "mtime": "2026-12-07 22:49:12"
+  },
+  "code/calibrate.py": {
+   "sha256": "164b924a7c0a189066694f11b2486948f6564489552645bf9a813d912662aee9",
+   "size": 2662,
+   "mtime": "2026-11-25 18:14:10"
+  },
+  "code/capture.py": {
+   "sha256": "017de1a7fc85c94d598c25ad33256b86448b7d8c34fa6668072461ec9d69dbaa",
+   "size": 4529,
+   "mtime": "2026-11-25 13:09:19"
+  },
+  "code/check_module_names.py": {
+   "sha256": "5daa20102d064c289eddc5ec4244f33f8b0a1c93940ef90aae38f8f985274446",
+   "size": 8329,
+   "mtime": "2026-11-29 15:11:20"
+  },
+  "code/clean_and_verify.py": {
+   "sha256": "60c89c8e8a1218c617c57292c474bc9cb3258e9bd23942988b6de1ee600ac938",
+   "size": 4774,
+   "mtime": "2026-11-28 17:43:43"
+  },
+  "code/clean_index.py": {
+   "sha256": "f80c56c35604da5cb8dedc7704db08325ef2998c6cdd6c123e21a4843812aec3",
+   "size": 2376,
+   "mtime": "2026-11-27 02:56:19"
+  },
+  "code/collect.py": {
+   "sha256": "603aaddef2d2e0c0635b2a87e5d0e3e9cbe764eff9b70ed6b0577c35e9b7e2a6",
+   "size": 2228,
+   "mtime": "2026-11-25 13:38:01"
+  },
+  "code/collect2.py": {
+   "sha256": "a26c0cc1f9bde69ac0668b46ea64288899cff31b4091a85160f28ad32b6e3e11",
+   "size": 5568,
+   "mtime": "2026-11-25 14:20:39"
+  },
+  "code/collect_burst.py": {
+   "sha256": "385adf33c8bf3fa8562272300a635faf7c8c1b8729c8ce02b249e6b3416dfad7",
+   "size": 3651,
+   "mtime": "2026-11-25 15:03:02"
+  },
+  "code/collect_fast.py": {
+   "sha256": "ae851e4813984eeb3265fde236ffaafe2dbeaec4728cc392186851b6fbf8dc9e",
+   "size": 2729,
+   "mtime": "2026-11-25 14:10:21"
+  },
+  "code/collect_multi.py": {
+   "sha256": "4327f33618e941e7c062da948b159a19995c5361df2e9768bd95113845be2753",
+   "size": 4553,
+   "mtime": "2026-11-25 18:48:45"
+  },
+  "code/collect_safe.py": {
+   "sha256": "79cce65d2ff7d81a00046f4d7e027ca9cc014d260a2be72c69d58ba1f1c3901f",
+   "size": 4430,
+   "mtime": "2026-11-25 18:59:23"
+  },
+  "code/collect_v2.py": {
+   "sha256": "3a9e419359045fb24a37056ed5113368c439dea0d9cfcf7b5323b4048ecd11c8",
+   "size": 3501,
+   "mtime": "2026-11-25 17:22:30"
+  },
+  "code/collect_v3.py": {
+   "sha256": "6db6ed4acf8ad890fcb3c504285a8922ff26d98c92cd4af182b0658c9cd20529",
+   "size": 7999,
+   "mtime": "2026-11-25 18:04:20"
+  },
+  "code/collect_v4.py": {
+   "sha256": "eb0211e589f1e04df9244e41053342960469c7c8d40b4f217062e7c5cd4c9fb4",
+   "size": 3756,
+   "mtime": "2026-11-25 18:17:57"
+  },
+  "code/device_profile.json": {
+   "sha256": "cd03959ab12e13ae964554e2010394773d9fcc5971bcbd0fa661841a2c43c33f",
+   "size": 83,
+   "mtime": "2026-11-26 12:51:51"
+  },
+  "code/device_profile.py": {
+   "sha256": "f67f2c3f16599ddd6d4203d0502691cc3f7d957b4e9656c69aba60e72652a406",
+   "size": 4473,
+   "mtime": "2026-11-26 12:50:04"
+  },
+  "code/diagnose_rl.py": {
+   "sha256": "541bd2c357463f75d0dd29e971cf8d9a844cb69e73d7ce80172924fcc10d0acf",
+   "size": 5363,
+   "mtime": "2026-11-26 22:00:46"
+  },
+  "code/emu_touch.py": {
+   "sha256": "b0afecfe6963955f2dd645f93945e9b7f017ef83f4013f6138c526ad6356af17",
+   "size": 3777,
+   "mtime": "2026-11-25 21:44:53"
+  },
+  "code/enter.py": {
+   "sha256": "3b2acab5e8680e559b5d441ca85af467a2ded7056685e3c164a32db16b98c2ec",
+   "size": 1654,
+   "mtime": "2026-11-25 16:18:23"
+  },
+  "code/enter_ai.py": {
+   "sha256": "a97411b3e12596f823e061ada40a88f8a65aca93490ccdd0c2397cfb632e1289",
+   "size": 2968,
+   "mtime": "2026-11-25 13:48:22"
+  },
+  "code/enter_match.py": {
+   "sha256": "b868afa564bc31c9868876e3857851a76418b1d72d676ba01e1d85cf527c44ee",
+   "size": 5827,
+   "mtime": "2026-11-25 16:23:15"
+  },
+  "code/enter_train.py": {
+   "sha256": "952fa28ee442ed1b3c86fc3d9de69ef0d848908bc19dc4e59a68ec6ef6200c62",
+   "size": 1127,
+   "mtime": "2026-11-25 14:06:39"
+  },
+  "code/eval_scene_rules.py": {
+   "sha256": "329dbe990dae61e1e9d5ed806e16951df37401f90a878d3efef8a2e2eed37eef",
+   "size": 3290,
+   "mtime": "2026-11-28 02:20:59"
+  },
+  "code/eval_strict.py": {
+   "sha256": "8802fda2bd44b3f45c19d7d971fd99d07484d1dc31fd073356c4bd36decf9a24",
+   "size": 5653,
+   "mtime": "2026-11-25 18:41:47"
+  },
+  "code/evtouch.py": {
+   "sha256": "56f88539503eb941b61760e6950eb96dd30a1310a35427ba43ba9c5e1873b062",
+   "size": 5481,
+   "mtime": "2026-11-25 13:20:35"
+  },
+  "code/evwriter.py": {
+   "sha256": "6335a714ab2e35086ff6bf2a9ca88094bde62e64323ef061b7cd7f784ee8c751",
+   "size": 5738,
+   "mtime": "2026-11-25 13:21:13"
+  },
+  "code/export_web.py": {
+   "sha256": "761dd09a9d96c7722532967e0db0dfc1445c9d8d278fc0f0f1ab322d0386a5d0",
+   "size": 6437,
+   "mtime": "2026-11-26 21:51:29"
+  },
+  "code/fastgrab.py": {
+   "sha256": "92a6f9ef3a2d313f9bae1d8497e2b99f3a98542dbe9f6300b6a14e33445acbd4",
+   "size": 3670,
+   "mtime": "2026-11-27 02:07:14"
+  },
+  "code/fast_scan.py": {
+   "sha256": "855a120de216879b44d99a4d9b8779cb41c74066e8cf4111a379feddcb960f0a",
+   "size": 2918,
+   "mtime": "2026-11-26 23:54:33"
+  },
+  "code/find_adb.py": {
+   "sha256": "1e0899fe0896ebe8d83c9c26eb530d383a6afd1453435bcd8a4bff1ff3e31bdd",
+   "size": 4050,
+   "mtime": "2026-11-26 23:57:49"
+  },
+  "code/go_match.py": {
+   "sha256": "aa480b2007b703db62715475f0d8f5b109480c8414115d5c13685b52cd8c42d7",
+   "size": 1924,
+   "mtime": "2026-11-25 14:37:56"
+  },
+  "code/ingame.py": {
+   "sha256": "14604274058df98e064b179db1ee94fa184669ca0452c09131171143be7f6a35",
+   "size": 5410,
+   "mtime": "2026-11-25 17:10:51"
+  },
+  "code/install_offline.bat": {
+   "sha256": "2cb34b0f889e7e3bf48450fc3059f72006134466dae78aa7a4e4f4e897ce7b63",
+   "size": 2062,
+   "mtime": "2026-11-25 19:44:41"
+  },
+  "code/link_bench.py": {
+   "sha256": "4a70e314e4815478c41c014a5502bdcde088ada4018329c3a671e1c79d8495fb",
+   "size": 7014,
+   "mtime": "2026-12-01 02:23:52"
+  },
+  "models/live_best.pt": {
+   "sha256": "38406413068063b81c3539dc88971bfeaa276d67d3721de77b4da4dd3034eae0",
+   "size": 52003,
+   "mtime": "2026-11-26 23:31:44"
+  },
+  "code/live_episode.json": {
+   "sha256": "d5f5f03fa968985071b0dbcbf03d9815d79a42a60b52d68c3a6aa3f146bb1702",
+   "size": 1061,
+   "mtime": "2026-11-27 00:25:44"
+  },
+  "code/live_server.py": {
+   "sha256": "c6b8a984be7bdd174206e10b746c7003823ba23218cd05956cbd0e61070f06df",
+   "size": 9955,
+   "mtime": "2026-11-26 23:37:15"
+  },
+  "code/live_status.json": {
+   "sha256": "7b40964a302de33ce29c554c4c5f50e0bf91a242f0ff522093bc4b554eee817c",
+   "size": 151,
+   "mtime": "2026-11-26 23:35:27"
+  },
+  "code/live_train.py": {
+   "sha256": "4f4cd8378fe7127030c1be29b8c7cbf12f194826ba4c1b97c2855ca7f775e8b4",
+   "size": 9095,
+   "mtime": "2026-11-26 22:05:53"
+  },
+  "code/live_watch.py": {
+   "sha256": "d12ecfd05e11f776326257fa0ec0d1112196bd9497c9f608253d6167fde81444",
+   "size": 6506,
+   "mtime": "2026-11-26 23:33:53"
+  },
+  "code/maatouch_touch.py": {
+   "sha256": "07a17eb16fbd303312bf020ab129917609e811a034d26b90d991565c4fb6de4c",
+   "size": 6903,
+   "mtime": "2026-11-28 13:31:37"
+  },
+  "code/manual_p0.py": {
+   "sha256": "bb169d1e7a5533984138b948ada64fc7e83d282c788ddf7937ea16c14b56c0f1",
+   "size": 3018,
+   "mtime": "2026-11-27 02:31:06"
+  },
+  "code/moba_env.py": {
+   "sha256": "25e5a194489eafbe8ee4d3426fd5cd77d704e72ebddb5750f4f8090c2dca8092",
+   "size": 11978,
+   "mtime": "2026-11-26 21:17:38"
+  },
+  "code/moba_env_v2.py": {
+   "sha256": "1c827613f7765d05b0da31bf4f01bc7b402563ecdc909f3bc3f2806670c62d06",
+   "size": 12362,
+   "mtime": "2026-11-26 21:27:42"
+  },
+  "models/moba_policy.pt": {
+   "sha256": "4bc9a375fcdf160905520ac8c7b7f3d475975294f1d42a557b23994a9ee35bdb",
+   "size": 25989,
+   "mtime": "2026-11-26 21:53:21"
+  },
+  "models/moba_policy_bc.pt": {
+   "sha256": "3e3c2cfb819c62700325ed52230f02190f59c68582cc7db521e4a9ec544b1ab4",
+   "size": 52093,
+   "mtime": "2026-11-27 03:09:13"
+  },
+  "code/moba_viz.py": {
+   "sha256": "5c0230430a35bf70e1363181068b807932dbca6a2c9bf96094a68349e866e91c",
+   "size": 7140,
+   "mtime": "2026-11-26 21:35:41"
+  },
+  "code/moba_viz_v2.py": {
+   "sha256": "6c0349813e4746de9cd2a47bfe05d6eea973b9abf2ada2fc2bf434cd04eb20b3",
+   "size": 13714,
+   "mtime": "2026-11-26 21:38:34"
+  },
+  "code/moba_viz_v3.py": {
+   "sha256": "3c2f6564fdca25c80389700eda04e0e1fc131b25bde2f2d18dd74e1b0e7b1d95",
+   "size": 14405,
+   "mtime": "2026-11-26 21:48:35"
+  },
+  "code/model.py": {
+   "sha256": "b98087681d191ef47fad173644b124f063a9bca15b19514ede8de9c254d9ce0c",
+   "size": 3383,
+   "mtime": "2026-11-25 15:55:22"
+  },
+  "code/offline_audit.py": {
+   "sha256": "bac68bf86441b4ec265102132552f5aadb86b5ebfaad999b03770d2a685d3d30",
+   "size": 4497,
+   "mtime": "2026-11-25 19:34:04"
+  },
+  "code/oneclick.py": {
+   "sha256": "b7a23a949037a525e5cebb27873a3a300b330200da55f818ef24b5bd0c47accf",
+   "size": 3965,
+   "mtime": "2026-11-25 16:44:26"
+  },
+  "code/percept.py": {
+   "sha256": "20d7c729e959ff30bf22d7bd430bbb79b5015b30610b46cd3116c049e85d417c",
+   "size": 2794,
+   "mtime": "2026-11-25 13:23:03"
+  },
+  "code/phone_agent.py": {
+   "sha256": "48f8694eed147fd5047bc6e8cd84cccbc8ac9bc0132b461ba0cc9824f15e058e",
+   "size": 6664,
+   "mtime": "2026-12-10 22:41:19"
+  },
+  "code/phone_server.py": {
+   "sha256": "7e89838717cb0d871f87c5975302e55255ec2163c6deacb20948a76856bdc929",
+   "size": 43714,
+   "mtime": "2026-12-01 04:07:16"
+  },
+  "code/phone_server_err.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "mtime": "2026-11-27 16:05:19"
+  },
+  "code/phone_server_log.txt": {
+   "sha256": "abf554bbc4fe5e3355f70f39ff494c43ecc1de9b400e2191f54e6f9f61d189fe",
+   "size": 342,
+   "mtime": "2026-11-27 16:05:23"
+  },
+  "code/phone_touch.py": {
+   "sha256": "17c6fab92b8589442cb2d212d99dec3c27c74f3633164161fa5d3fd36183b345",
+   "size": 4631,
+   "mtime": "2026-11-27 02:07:22"
+  },
+  "code/pkg_guard.py": {
+   "sha256": "b30e72ed00dbd0d5a6b4b32e559d097e34dc4c36788494529b7937540ed81299",
+   "size": 5842,
+   "mtime": "2026-11-27 02:07:44"
+  },
+  "code/play.py": {
+   "sha256": "771984468066a644a04119860e22e0984b7a3a63dda397d5baa0147e3d0dca80",
+   "size": 6370,
+   "mtime": "2026-11-25 16:50:39"
+  },
+  "models/policy.pt": {
+   "sha256": "32c15db7c31be59421c507dde309ac4a75a62c1446907ba7bb4883ffc5586545",
+   "size": 411413,
+   "mtime": "2026-11-25 16:05:29"
+  },
+  "models/policy_final.pt": {
+   "sha256": "4ea90c1b066beba46189dec54e17839bb5a43d6dfd25f6449fc8eb9b674f3ba2",
+   "size": 405541,
+   "mtime": "2026-11-25 19:15:22"
+  },
+  "models/policy_menu3.pt": {
+   "sha256": "e41335be7a2ce0df7f60f807c98045c12b596374f60b71fb6f16c4be0b029c62",
+   "size": 405285,
+   "mtime": "2026-11-27 02:54:09"
+  },
+  "models/policy_menu9_clean.pt": {
+   "sha256": "6ebc2dfe50819fe78530b164a6c8882edfc306838f757b66787925a6a9d09562",
+   "size": 419573,
+   "mtime": "2026-11-27 03:10:15"
+  },
+  "models/policy_menu_quick.pt": {
+   "sha256": "29bbcbe9b4d173c048dd7a7f8622246c8352ed210034ed093f7469492cb4d437",
+   "size": 419549,
+   "mtime": "2026-11-27 02:51:35"
+  },
+  "models/policy_v2.pt": {
+   "sha256": "888023472973ca017ec5001b9b83acb586f07ce025002c3d608b6292d2ce07b8",
+   "size": 410141,
+   "mtime": "2026-11-25 18:39:26"
+  },
+  "code/popups.py": {
+   "sha256": "5050b161e84db64d03894639f30e2f620b2b33a5898d4769f77fb907a48352ad",
+   "size": 3253,
+   "mtime": "2026-11-25 14:32:50"
+  },
+  "code/popup_guard.py": {
+   "sha256": "2a7fb6423d5642ecdb1da9dd882fe2b10663143e6c2a4026254ef7a22a7b1a64",
+   "size": 7081,
+   "mtime": "2026-11-26 12:11:08"
+  },
+  "code/probe_stream_freshness.py": {
+   "sha256": "ca44909d279682bbd6adfcea903c7e3b26026c0cd5a03bb8e4559c495e7e27da",
+   "size": 2534,
+   "mtime": "2026-11-28 17:26:35"
+  },
+  "code/real_stream.py": {
+   "sha256": "27842b4bd56b1af710fbae499a28f7596d66b55be6327dc5f0804da25ecc6b76",
+   "size": 13965,
+   "mtime": "2026-12-07 00:15:34"
+  },
+  "code/rebuild_live.py": {
+   "sha256": "011c19354402c74b93d9b8ea87c66d211fece50a9b453dcc8dd98d067418f79b",
+   "size": 9190,
+   "mtime": "2026-11-26 23:42:38"
+  },
+  "code/recorder.py": {
+   "sha256": "7448661dcc8529d35e2575cb620bba0f24753339b117e4b0e81c7f62d702c0a1",
+   "size": 7610,
+   "mtime": "2026-11-25 13:29:00"
+  },
+  "code/report.py": {
+   "sha256": "b1262296d86b0ef49c9bf2a9e3694a4e0d9e432a85ccade5f963690d2484d8a8",
+   "size": 1995,
+   "mtime": "2026-11-25 19:19:16"
+  },
+  "code/run_and_collect.py": {
+   "sha256": "99e5242b40ff119f1895eb6a42e7b289bda2b48a07124ed37cebadd91678a1f5",
+   "size": 3372,
+   "mtime": "2026-11-25 14:27:56"
+  },
+  "code/run_offline.bat": {
+   "sha256": "e31c0d88ead3620293f70de73cd06ec43cfdf1f9611e56819b5b613879780a14",
+   "size": 1698,
+   "mtime": "2026-11-25 19:44:41"
+  },
+  "code/scene_probe.py": {
+   "sha256": "c09920b1a769c0525a024848329febe610574a0e18fc8d11a068676f1ed4139d",
+   "size": 1823,
+   "mtime": "2026-12-08 19:02:28"
+  },
+  "code/scene_rules.py": {
+   "sha256": "386c286c9265af4e39c0040f0dde0eae2a209aeacf885375201555d5ec0a5b58",
+   "size": 5675,
+   "mtime": "2026-11-28 02:19:20"
+  },
+  "code/selfcheck.py": {
+   "sha256": "09dff22069634cabd30d61ea634834b34db8a18f48b5260f93cb7e6656215249",
+   "size": 6464,
+   "mtime": "2026-11-25 19:48:12"
+  },
+  "code/selfcheck_startup.py": {
+   "sha256": "eadf5e372440ffa4682692a6a1652dc48035198dd008684cd278bfa6eab9b33b",
+   "size": 2172,
+   "mtime": "2026-11-29 03:05:55"
+  },
+  "code/server_err.txt": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0,
+   "mtime": "2026-11-26 23:45:33"
+  },
+  "code/server_log.txt": {
+   "sha256": "9145b24f8358ad3932d9ae01a59556fdfab30f34c514575cfde1106c0fccb5ce",
+   "size": 428,
+   "mtime": "2026-11-26 23:45:34"
+  },
+  "code/session.py": {
+   "sha256": "0df2b24a4cba80a97f4933ff6ac6ff7264d981bcf88e42a7b1f58698f46529d9",
+   "size": 1765,
+   "mtime": "2026-11-25 13:24:03"
+  },
+  "code/stable_adb.py": {
+   "sha256": "8582ae2280415c14188b36ad64f5da8255ef23cccc7d80157ee8ff7bf296d6db",
+   "size": 12483,
+   "mtime": "2026-11-27 02:06:57"
+  },
+  "code/stable_bot.py": {
+   "sha256": "50541bc2e740b35a90facc8853d16f0985a5e5eac6c0ad6702424b0c2f6a68a1",
+   "size": 7168,
+   "mtime": "2026-11-26 12:11:59"
+  },
+  "code/start_all.ps1": {
+   "sha256": "6a2721228015f9310ef62d3946edadd6f0f1faf039147bb99d8481eed761c727",
+   "size": 6821,
+   "mtime": "2026-12-08 00:47:40"
+  },
+  "code/start_all_ai.ps1": {
+   "sha256": "fefc295aa1be1ba174165c4897f4f12731770060154b850f057430f5e6cdee5b",
+   "size": 625,
+   "mtime": "2026-12-08 00:47:21"
+  },
+  "code/states.py": {
+   "sha256": "a19649fad7a87c93a3bb17d8c6a3d5a4ecba439959f0c8da4b813357e1dc11e1",
+   "size": 2783,
+   "mtime": "2026-11-25 14:25:15"
+  },
+  "code/states_v3.py": {
+   "sha256": "8a439c0cedafc6fc6b87575f4f4926c90e08f625ea4a7c13fa91c5de43225c95",
+   "size": 4853,
+   "mtime": "2026-11-27 02:07:18"
+  },
+  "code/stick_wireless.py": {
+   "sha256": "f4a7dd63af1468ed3ca846d03bbbc9b41cb36ce3e3d8ab23ce9211f2aa8a32be",
+   "size": 7509,
+   "mtime": "2026-11-26 23:50:27"
+  },
+  "code/stop_all_ai.ps1": {
+   "sha256": "e546ad9983c87648dd7d7fdb420cd5c59ac924886601b33e6a78cf6761e98b0e",
+   "size": 292,
+   "mtime": "2026-12-08 00:47:21"
+  },
+  "code/synced_page.py": {
+   "sha256": "8997419792140deeaae5e1cbc2359bc51d098fa90b99805b0680bd3c7f405ad5",
+   "size": 1873,
+   "mtime": "2026-11-28 15:30:41"
+  },
+  "code/termux_scene.py": {
+   "sha256": "62ff7768807a0258409da78d200e1437c8ae4b1a22e60c7cd43f1e942cae7ba7",
+   "size": 3167,
+   "mtime": "2026-12-10 22:36:50"
+  },
+  "code/test_contention.py": {
+   "sha256": "aed923f95fd56573fbcebd71dbd7800d60cd5fd9dae096f2404d68efd1ae52ab",
+   "size": 3822,
+   "mtime": "2026-11-28 17:31:26"
+  },
+  "code/test_ingame.py": {
+   "sha256": "c8018449cf3fc503e5888ff82f786d563b9901b5d8b2bcc82ab8f59ee4ff04ff",
+   "size": 4916,
+   "mtime": "2026-11-25 17:05:50"
+  },
+  "code/test_keepalive.py": {
+   "sha256": "cc53cc4df593016d83500eb26e5e6e21a9739df9a71f6472348027095b9381cd",
+   "size": 2417,
+   "mtime": "2026-11-29 23:06:31"
+  },
+  "code/test_remote.py": {
+   "sha256": "45be27439f89bdefb815d8c334ba52007665d2815bc43fa4b4ba3e3c9cf7b01c",
+   "size": 5157,
+   "mtime": "2026-11-28 17:23:22"
+  },
+  "code/test_remote_real.py": {
+   "sha256": "64093cff1b78529395e2c681847eab6fb6987182af150a4a7dc75ead205e337a",
+   "size": 5136,
+   "mtime": "2026-11-28 17:45:30"
+  },
+  "code/test_rotation_detect.py": {
+   "sha256": "0ae923770b107475a784d5c6a896f08148352a43c159645a92bd84fa35aac81d",
+   "size": 2996,
+   "mtime": "2026-12-01 03:10:09"
+  },
+  "code/touch.py": {
+   "sha256": "72e4881426d8cbffb76bcc4d894b951ce00d62c849081f73e273e1dbbd0a5dd7",
+   "size": 3236,
+   "mtime": "2026-11-25 13:17:02"
+  },
+  "code/train.py": {
+   "sha256": "3af9801e15ca0226a199f346e071446d56e3a39919b34496538fd0b4181e3dcd",
+   "size": 5299,
+   "mtime": "2026-11-25 14:54:38"
+  },
+  "code/train2.py": {
+   "sha256": "630ddc9ff71919eb4cd9ea0902ac72783a2203a78f0e8a740a35fac16221e710",
+   "size": 5964,
+   "mtime": "2026-11-25 15:22:02"
+  },
+  "code/train3.py": {
+   "sha256": "a9a05b2c5ec72ba0e47c39005dc82636993468a0702d1806a716a0328fd96461",
+   "size": 6277,
+   "mtime": "2026-11-25 15:39:07"
+  },
+  "code/train_bc_ppo.py": {
+   "sha256": "848163c838602652b9d11c1eb63b8006c74a33cbe25f4f2799248b68ae941022",
+   "size": 15082,
+   "mtime": "2026-11-28 13:25:51"
+  },
+  "code/train_final.py": {
+   "sha256": "609f736e699429c162c05c8ff870284b1db373a55e45bc67f1905ab83c161501",
+   "size": 6175,
+   "mtime": "2026-11-25 15:56:28"
+  },
+  "code/train_final2.py": {
+   "sha256": "ae4eb0471aa66b61705654cd53f62f4a2845018755f9c9e2e1f83a2c9904ace8",
+   "size": 5562,
+   "mtime": "2026-11-25 18:26:16"
+  },
+  "code/train_menu.py": {
+   "sha256": "78c05192f3d9648c5cfc7bc145a4bfd28738b356866290f283129589da07eb6e",
+   "size": 10307,
+   "mtime": "2026-11-27 02:57:23"
+  },
+  "reports/train_menu3_report.json": {
+   "sha256": "03cde46edbec109f055774fa7c973c1c2d355dff54e897883a73d7f45f49944f",
+   "size": 1063,
+   "mtime": "2026-11-27 02:54:09"
+  },
+  "reports/train_menu9_clean_report.json": {
+   "sha256": "c75388ad1a8eada1d05f1350533b104bee26728a9085cb7264b8ef23eb34d699",
+   "size": 1744,
+   "mtime": "2026-11-27 03:10:15"
+  },
+  "reports/train_menu_quick.json": {
+   "sha256": "aba0b5b3148950ce94d1788716e3a8db8ec5d2c623fd1506cca57d651757c0f0",
+   "size": 1731,
+   "mtime": "2026-11-27 02:51:35"
+  },
+  "code/train_moba.py": {
+   "sha256": "487faf34c1861c97261df3e46a4e916384cbfd4fa3003cc5a1d649214234016d",
+   "size": 7808,
+   "mtime": "2026-11-26 21:20:37"
+  },
+  "code/train_quality.py": {
+   "sha256": "0d191f610380db2e54cf10892835673b4e3c8f36429a7ef11c7ca154a9ff7054",
+   "size": 3974,
+   "mtime": "2026-11-28 13:24:54"
+  },
+  "code/train_strict.py": {
+   "sha256": "984455baf8d7c6ea745724c26c6ee36fa21420e9d044ace82b8d1265493531cf",
+   "size": 5555,
+   "mtime": "2026-11-25 19:04:16"
+  },
+  "reports/train_summary.json": {
+   "sha256": "ec8412c096eac83efec718ba96bc3adcb4b67e354f17d7a67afa886b71962a16",
+   "size": 8050,
+   "mtime": "2026-11-27 03:09:13"
+  },
+  "code/train_v2.py": {
+   "sha256": "50a75968375d8c9149001f9e8673cb3164f597f114b2a66865c29d6031c640c5",
+   "size": 5412,
+   "mtime": "2026-11-25 17:26:15"
+  },
+  "code/train_v3.py": {
+   "sha256": "0b9463e6245cd03d522e75c24420792422cbd1e54b6cafaf7a21a6fa5d6cd0ef",
+   "size": 6381,
+   "mtime": "2026-11-26 18:13:42"
+  },
+  "code/train_viz.py": {
+   "sha256": "7813dde7d46447448cbd96a5c4fe0661d37ffa3952c21839523b666823994f29",
+   "size": 4279,
+   "mtime": "2026-11-26 21:22:35"
+  },
+  "code/truth_input.py": {
+   "sha256": "4e007d1deb4a54557b192dd952dda1867e895a045cd99c17c5686b0f52ac8e83",
+   "size": 3685,
+   "mtime": "2026-11-28 17:27:48"
+  },
+  "code/uidump.py": {
+   "sha256": "662b4825c65c3833064dc5d2688d87bdd3d1bfd2a1ecb784540792f4fdd11787",
+   "size": 1530,
+   "mtime": "2026-11-25 13:32:33"
+  },
+  "code/usb_probe.py": {
+   "sha256": "2c12b0d0bcd4e950b977a799a24005d9c5c494f61c1194f5040c8e96ed96dab5",
+   "size": 2358,
+   "mtime": "2026-11-28 02:01:40"
+  },
+  "code/verify_agent.py": {
+   "sha256": "10793527d0db0bfc5ee09147cc7cb1b8ca5bb05221893f4702f7b2d630b494c8",
+   "size": 3063,
+   "mtime": "2026-11-25 19:16:28"
+  },
+  "code/wifi_adb.py": {
+   "sha256": "c26df83e28f2f3dd9226dd0940422c774d7936cf350b50cf1b6ab48c070f74fd",
+   "size": 7046,
+   "mtime": "2026-11-25 22:12:57"
+  },
+  "code/wireless_manager.py": {
+   "sha256": "0540710edb53d08bf169ba875a680a2de465f5cf8bf0f00459d540dd590290d6",
+   "size": 7516,
+   "mtime": "2026-11-27 00:22:28"
+  },
+  "code/wireless_watchdog.py": {
+   "sha256": "57045ce5ec0567fd620a90446aaec3325a6bdd6c9df7f04f297ec27996a1793b",
+   "size": 7421,
+   "mtime": "2026-11-26 23:02:26"
+  },
+  "models/final.pt": {
+   "sha256": "b806204260cf54f19464b9e9ea05eb274b83d223242440806ddb27e701e39cb7",
+   "size": 24945,
+   "mtime": "2026-11-26 21:23:56"
+  },
+  "models/it0000.pt": {
+   "sha256": "f1f626b6d746898c5b45c326ef1702d0191f8d285b00d39969d635c87a83095b",
+   "size": 24959,
+   "mtime": "2026-11-26 21:23:43"
+  },
+  "models/it0010.pt": {
+   "sha256": "eea2c3e1be2ee13e994e7c42c4942443f269967f5898dd8d166ffde00967acde",
+   "size": 24959,
+   "mtime": "2026-11-26 21:23:49"
+  },
+  "models/it0019.pt": {
+   "sha256": "2e57e22be88b62b7ee165aaedec29260f309807f426eccd1fac437f2349cadd4",
+   "size": 24959,
+   "mtime": "2026-11-26 21:23:56"
+  },
+  "docs/服务器能力规划方案.md": {
+   "sha256": "55cf851fb7717e618532fcbecf441b533023634821b1e12cf7b0ce5721e8bac9",
+   "size": 25308,
+   "mtime": "2026-11-28 15:14:20"
+  }
+ }
+}

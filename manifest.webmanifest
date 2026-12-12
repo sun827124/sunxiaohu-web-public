@@ -1,0 +1,70 @@
+{
+  "name": "我是一个社恐的人 · 数字名片",
+  "short_name": "名片",
+  "description": "微信 / QQ 联系名片",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3efe4",
+  "theme_color": "#0e9a4e",
+  "icons": [
+    {
+      "src": "avatar-192.jpg?v=74",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "avatar-512.jpg?v=74",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "avatar-512.jpg?v=74",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "打开文件库",
+      "short_name": "文件库",
+      "url": "/files.html",
+      "icons": [
+        {
+          "src": "avatar-192.jpg?v=74",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "写留言",
+      "short_name": "留言",
+      "url": "/message.html",
+      "icons": [
+        {
+          "src": "avatar-192.jpg?v=74",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "随手记",
+      "short_name": "随手记",
+      "url": "/notes.html",
+      "icons": [
+        {
+          "src": "avatar-192.jpg?v=74",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+/* 后台设计系统 v2（2026-11-08 UI 重做）
+   覆盖全部 18 个后台页（都加载本文件，且晚于 app.css → 同等特异性即生效）
+   原则：低饱和、层级清晰、去噪音、无大面积高饱和色块 */
+
+:root{
+  --bg:#f7f6f2; --s:#fff; --s2:#fbfaf6; --l:#e8e6dd; --lin:#f1efe8;
+  --ink:#22211c; --ink2:#41403a; --m:#8b887f;
+  --b:#12a150; --bd:#0a7d3b; --b50:#eaf6ef; --b100:#d5ecdd;
+  --warn:#a15c07; --warn50:#fdf4e8; --warn100:#f2e0c4;
+  --bad:#b42318; --bad50:#fdf1ef; --bad100:#f2d8d3;
+  --info:#3f5f8f; --info50:#eef2f7;
+  --r:12px; --r-sm:8px;
+  --sh:0 1px 2px rgba(0,0,0,.04), 0 8px 22px -18px rgba(0,0,0,.14);
+  --sh-sm:0 1px 2px rgba(0,0,0,.045);
+}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.62 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 72px}
+.adm-shell{max-width:1080px;margin:0 auto}
+
+a{color:var(--info)}
+a.back{color:var(--m);text-decoration:none;font-size:12.5px}
+a.back:hover{color:var(--bd)}
+
+h1{font-size:18px;font-weight:650;margin:14px 0 14px;letter-spacing:-.011em}
+.adm-title{font-size:18px;font-weight:650;letter-spacing:-.011em;margin:0;color:var(--ink)}
+.adm-sub{color:var(--m);font-size:12.5px;margin-top:5px;line-height:1.7}
+h2{font-size:14.5px;font-weight:600;margin:0 0 10px}
+.adm-lb{display:block;font-size:11.5px;color:var(--m);margin:14px 0 6px;letter-spacing:.02em}
+.adm-lb-err{display:block;font-size:12px;color:var(--bad);margin:6px 0 0;min-height:16px}
+.adm-lb-acts{display:flex;gap:8px;margin-top:6px}
+
+/* ---------- 卡片 / 区块 ---------- */
+.card,.sec,.adm-sec{background:var(--s);border:1px solid var(--l);border-radius:var(--r);
+  padding:15px 17px;margin-bottom:12px;box-shadow:var(--sh)}
+
+/* ---------- 表单 ---------- */
+input,textarea,select,.adm-input{font:inherit;font-size:13.5px;padding:8px 11px;
+  border:1px solid var(--l);border-radius:var(--r-sm);background:var(--s);color:var(--ink);width:100%;
+  transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#b5b2a9}
+textarea{min-height:88px;line-height:1.7;resize:vertical;font-family:inherit}
+input:focus,textarea:focus,select:focus,.adm-input:focus{outline:none;border-color:var(--b);
+  box-shadow:0 0 0 3px rgba(18,161,80,.13)}
+
+/* ---------- 按钮：三级层次 ---------- */
+button,.adm-btn{font:inherit;font-size:13px;padding:7px 15px;border-radius:var(--r-sm);cursor:pointer;
+  border:1px solid var(--bd);background:var(--b);color:#fff;font-weight:600;
+  transition:filter .15s,transform .1s,background .15s}
+button:hover,.adm-btn:hover{filter:brightness(.97)}
+button:active,.adm-btn:active{transform:scale(.98)}
+button:disabled,.adm-btn:disabled{opacity:.45;cursor:default;transform:none;filter:none}
+
+/* 次级：白底描边（表格内默认用它） */
+button.gray,button.ghost,.adm-btn.gray,.adm-btn.ghost{background:var(--s);color:var(--ink2);
+  border-color:var(--l);font-weight:450}
+button.gray:hover,button.ghost:hover{background:var(--s2);border-color:#dbd8cd}
+
+/* 危险：默认浅描边红字，避免满屏红色块 */
+button.danger,button.red,.adm-btn.danger{background:var(--s);color:var(--bad);
+  border-color:var(--bad100);font-weight:500}
+button.danger:hover,button.red:hover{background:var(--bad50);border-color:#e6c3bd}
+
+/* 小号 */
+button.sm,.adm-btn.sm,button.small{padding:3px 10px;font-size:12px;font-weight:450;border-radius:6px}
+
+/* ---------- 表格 ---------- */
+table,.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--m);font-weight:500;padding:7px 8px;
+  border-bottom:1px solid var(--l);font-size:11.5px;letter-spacing:.02em;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid var(--lin);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--s2)}
+.adm-scroll{-webkit-overflow-scrolling:touch;overflow-x:auto}
+
+/* ---------- 文本 ---------- */
+.muted,.mut,.m{color:var(--m);font-size:12px}
+.mono,.adm-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.adm-code{background:var(--s2);border:1px solid var(--l);border-radius:6px;padding:2px 6px;
+  word-break:break-all}
+.row,.adm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row{margin-top:8px}
+.adm-bar{margin-bottom:12px}
+.adm-hint,.sub{font-size:12px;color:var(--m);line-height:1.75;margin-top:8px}
+.adm-danger{color:var(--bad);font-weight:600}
+
+/* ---------- 徽标 ---------- */
+.pill,.tag,.adm-tag,.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;
+  border:1px solid var(--l);background:var(--s2);color:var(--m);white-space:nowrap;
+  vertical-align:middle}
+.pill.on,.tag.on,.badge.on,.adm-tag.on{background:var(--b50);border-color:var(--b100);color:var(--bd)}
+.pill.ok,.badge.ok{background:var(--b50);border-color:var(--b100);color:var(--bd)}
+.pill.stale,.badge.warn,.pill.warn{background:var(--warn50);border-color:var(--warn100);color:var(--warn)}
+.pill.bad,.badge.bad,.pill.err{background:var(--bad50);border-color:var(--bad100);color:var(--bad)}
+.pill.api,.badge.info{background:var(--info50);border-color:#d8e1ec;color:var(--info)}
+
+/* ---------- KPI：统一白卡，去掉纯绿大块 ---------- */
+.adm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:12px;margin-bottom:18px}
+.adm-card{background:var(--s);border:1px solid var(--l);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--sh-sm)}
+.adm-card-n{font-size:26px;font-weight:700;line-height:1.15;color:var(--ink);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.adm-card-l{font-size:12px;color:var(--m);margin-top:3px}
+.adm-card-d{font-size:11.5px;color:var(--m);margin-top:6px}
+/* hero：只做轻微强调，不再是整块绿 */
+.adm-card.hero{border-color:var(--b100);background:linear-gradient(180deg,#fff,#f5faf7)}
+.adm-card.hero .adm-card-n{color:var(--bd)}
+.adm-card.hero .adm-card-l{color:#5f7a6b}
+.adm-card-n.blue{color:var(--info)}
+.adm-card-n.warn{color:var(--warn)}
+.adm-card-n.bad{color:var(--bad)}
+.kpi,.kpi-card{background:var(--s);border:1px solid var(--l);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--sh-sm)}
+.kpi .n,.kpi-num{font-size:26px;font-weight:700;color:var(--ink);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.kpi .l,.kpi-label{font-size:12px;color:var(--m);margin-top:3px}
+
+/* ---------- 提示 ---------- */
+.adm-notice{background:var(--warn50);border:1px solid var(--warn100);color:var(--warn);
+  border-radius:var(--r-sm);padding:10px 13px;font-size:12.5px;margin-bottom:12px;line-height:1.6}
+.flash{background:var(--b50);border:1px solid var(--b100);color:var(--bd);
+  border-radius:var(--r-sm);padding:9px 13px;font-size:12.5px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);
+  background:#22211c;color:#fff;padding:9px 17px;border-radius:99px;font-size:12.5px;
+  opacity:0;transition:.25s;pointer-events:none;z-index:9;box-shadow:0 8px 22px -8px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty,.adm-empty{color:var(--m);text-align:center;padding:18px;font-size:13px}
+
+/* ---------- 其它既有元素 ---------- */
+.drop{border:1.5px dashed var(--l);border-radius:var(--r);padding:20px 16px;text-align:center;
+  color:var(--m);cursor:pointer;background:var(--s2);transition:.15s}
+.drop:hover{border-color:var(--b100);background:#f7fbf8}
+.mini,.adm-icon-thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;
+  border:1px solid var(--l);vertical-align:middle}
+.adm-icon-thumb{width:28px;height:28px;border-radius:8px}
+.adm-icon-input{display:flex;align-items:center;gap:6px;min-width:200px;flex:1}
+.grid{display:grid;gap:12px}
+.kv dt{color:var(--m);font-size:11.5px;margin-top:8px}
+.kv dd{margin:2px 0 0;font-size:13px}
+.prog{height:6px;border-radius:99px;background:var(--l);overflow:hidden}
+.prog i,.prog>span{display:block;height:100%;background:var(--b);border-radius:99px}
+.inl{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- 图表：降饱和 ---------- */
+.adm-chart-wrap{background:var(--s2);border:1px solid var(--l);border-radius:var(--r-sm);padding:10px 12px}
+.adm-chart-title{font-size:11.5px;color:var(--m);margin-bottom:6px}
+.adm-chart-cell{display:flex;align-items:flex-end;gap:2px;height:56px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:64px}
+.chart i{background:var(--b100);border-radius:2px 2px 0 0;transition:background .15s}
+.chart i:hover{background:var(--b)}
+
+/* ---------- 顶部导航：一行紧凑标签（配合 nav.php 的类名） ---------- */
+.adm-nav{margin:0 0 16px;padding:8px 10px;border-radius:var(--r);
+  background:var(--s);border:1px solid var(--l);box-shadow:var(--sh-sm);
+  display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.adm-grp{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;
+  padding-right:10px;margin-right:4px;border-right:1px solid var(--lin)}
+.adm-grp:last-of-type{border-right:0}
+.adm-glb{font-size:10.5px;color:#b5b2a9;letter-spacing:.03em;margin-right:2px}
+.adm-nav a{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:7px;
+  font-size:12.5px;text-decoration:none;border:1px solid transparent;
+  background:transparent;color:var(--ink2);opacity:.88;transition:.15s}
+.adm-nav a:hover{background:var(--s2);opacity:1}
+.adm-nav a.on{background:var(--b50);border-color:var(--b100);color:var(--bd);
+  font-weight:600;opacity:1}
+.adm-nav a.out{color:var(--m)}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:720px){
+  .wrap{padding:14px 12px 60px}
+  .adm-cards{grid-template-columns:repeat(2,1fr);gap:9px}
+  .adm-card{padding:11px 13px}
+  .adm-card-n{font-size:21px}
+  .card,.sec,.adm-sec{padding:13px 14px;border-radius:11px}
+  .adm-nav{padding:7px 8px}
+  .adm-grp{border-right:0;padding-right:0;width:100%}
+  table{font-size:12.5px}
+  th,td{padding:7px 6px}
+}
+
+::selection{background:rgba(18,161,80,.18)}
+*{scrollbar-width:thin;scrollbar-color:rgba(140,140,140,.35) transparent}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px;border-radius:6px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ===== 按钮覆盖层（2026-11-08 UI 重做收尾）=====
+   app.css 里 .adm-btn.blue/.red 是高饱和渐变块，压在米色体系上很跳。
+   本文件晚于 app.css 加载 → 同等特异性即生效。 */
+.adm-btn.blue, .adm-btn.red {background-image:none;box-shadow:none}
+.adm-btn.blue{background:var(--s);color:var(--ink2);border-color:var(--l);font-weight:450}
+.adm-btn.blue:hover{background:var(--s2);border-color:#dbd8cd}
+.adm-btn.red{background:var(--s);color:var(--bad);border-color:var(--bad100);font-weight:500}
+.adm-btn.red:hover{background:var(--bad50);border-color:#e6c3bd}
+.adm-btn.ghost{background:var(--s);color:var(--ink2);border-color:var(--l)}
+.adm-btn.ghost:hover{background:var(--s2);border-color:#dbd8cd}
+
+/* 表格里的主按钮也降一档，避免整列绿块 */
+.adm-btn:not(.ghost):not(.red):not(.blue){padding:6px 14px;font-size:12.5px}
+
+/* .bi 系列（留言批量按钮） */
+.bi{font:inherit;font-size:12px;padding:4px 11px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--l);background:var(--s);color:var(--ink2);font-weight:450;
+  transition:background .15s,border-color .15s}
+.bi:hover{background:var(--s2);border-color:#dbd8cd}
+.bi.danger{color:var(--bad);border-color:var(--bad100);background:var(--s)}
+.bi.danger:hover{background:var(--bad50)}
+
+/* 星标 / 主题切换 / 刷新确认 */
+.adm-star{cursor:pointer;color:#c2beb2;background:0 0;border:0;border-radius:6px;
+  padding:2px 5px;font-size:15px;line-height:1;transition:color .18s,transform .12s}
+.adm-star:hover{color:#a89f8c}
+.adm-star.on{color:#d99a2b;text-shadow:none}
+.adm-theme{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:var(--r-sm);
+  border:1px solid var(--l);background:var(--s);color:var(--ink2);cursor:pointer}
+.adm-rf-ok{font:inherit;font-size:12.5px;padding:6px 14px;border-radius:var(--r-sm);cursor:pointer;
+  border:1px solid var(--bd);background:var(--b);color:#fff;font-weight:600}
+.adm-rf-cancel{font:inherit;font-size:12.5px;padding:6px 14px;border-radius:var(--r-sm);cursor:pointer;
+  border:1px solid var(--l);background:var(--s);color:var(--ink2);font-weight:450}
+
+/* ===== 刷新条（rt.php 已改类名，这里给样式）===== */
+.rtbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 12px;
+  padding:8px 12px;border:1px solid var(--l);border-radius:var(--r);
+  background:var(--s);font-size:12px;color:var(--ink2);box-shadow:var(--sh-sm)}
+.rtbar .rtdot{width:7px;height:7px;border-radius:50%;background:#cfcbc0;flex:none;transition:.2s}
+.rtbar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;margin:0}
+.rtbar input[type=checkbox]{width:auto;margin:0;accent-color:var(--b)}
+.rtbar select{width:auto;font-size:12px;padding:3px 8px}
+.rtbar .rttip{color:var(--m);min-width:78px}
+.rtbar .rtnote{color:var(--m)}
+.rtbar button{font-size:12px;padding:4px 11px;border-radius:7px;
+  border:1px solid var(--l);background:var(--s2);color:var(--ink2);font-weight:450}
+.rtbar button:hover{background:var(--s);border-color:#dbd8cd}
+
+/* ===== 对比度修复层（2026-11-08 实测驱动）=====
+   上一版把"低饱和"执行成了"低对比"，按钮糊进背景。这里只补对比、不动结构。
+   用 !important 是因为 app.css（Tailwind @layer）里有更高特异性的透明底规则。 */
+
+/* 次级按钮：给可见的浅底，不再是纯白 */
+.bi, button.gray, button.ghost, .adm-btn.ghost, .adm-btn.blue {
+  background:#f2f0e9 !important;
+  color:#3a3832 !important;
+  border:1px solid #dedbcf !important;
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.03) !important;
+}
+.bi:hover, button.gray:hover, button.ghost:hover,
+.adm-btn.ghost:hover, .adm-btn.blue:hover {
+  background:#eae7de !important;
+  border-color:#d2cec0 !important;
+}
+
+/* 危险按钮：浅红底 + 红边 + 红字（有边界，不再像禁用） */
+.adm-btn.red, .bi.danger, button.danger, button.red {
+  background:#fceceb !important;
+  color:#b42318 !important;
+  border:1px solid #f0c4be !important;
+}
+.adm-btn.red:hover, .bi.danger:hover, button.danger:hover, button.red:hover {
+  background:#f9dcd9 !important;
+  border-color:#e6a9a1 !important;
+}
+
+/* 主按钮：保持实心绿（实测本来就 OK），只统一尺寸 */
+.adm-btn:not(.ghost):not(.red):not(.blue),
+button:not(.gray):not(.ghost):not(.danger):not(.red):not(.bi):not(.sm):not(.small):not(.adm-mv):not(.adm-star):not(.adm-theme) {
+  background:#12a150 !important;
+  color:#fff !important;
+  border:1px solid #0a7d3b !important;
+}
+
+/* 表格内小按钮：加高一点，别像文字 */
+td button, td .adm-btn, td .bi {padding:5px 12px !important;font-size:12.5px !important}
+
+/* ===== 层级：去掉叠框，只保留内容卡片的边框 ===== */
+.adm-nav, #rtBar, .rtbar {
+  border:1px solid transparent !important;
+  background:#f1efe8 !important;
+  box-shadow:none !important;
+}
+.adm-nav a:hover {background:#e7e4da !important}
+.rtbar select, .rtbar button {background:#fff !important;border-color:#dedbcf !important}
+
+/* KPI：数字统一墨色，只有 hero 用品牌绿（不再绿/蓝/灰混色） */
+.adm-card-n {color:#22211c !important}
+.adm-card.hero .adm-card-n {color:#0a7d3b !important}
+.adm-card-n.blue, .adm-card-n.warn, .adm-card-n.bad {color:#22211c !important}
+.adm-card {background:#fff !important;border:1px solid #e8e6dd !important;box-shadow:none !important}
+.adm-card.hero {background:linear-gradient(180deg,#fff,#f4f9f5) !important;border-color:#cfe6d8 !important}
+
+/* 内容卡片保留唯一一层阴影，其它都平 */
+.card, .sec, .adm-sec {box-shadow:0 1px 2px rgba(0,0,0,.04) !important}
+
+/* ===== 图标类按钮（↑↓ ★ 🌙）：浅底小方块，不是主按钮 ===== */
+.adm-mv, .adm-star, .adm-theme {
+  background:#f2f0e9 !important;
+  color:#57544c !important;
+  border:1px solid #dedbcf !important;
+  box-shadow:none !important;
+  padding:4px 9px !important;
+  font-size:12.5px !important;
+  line-height:1.4 !important;
+  border-radius:7px !important;
+  font-weight:400 !important;
+}
+.adm-mv:hover, .adm-theme:hover {background:#e7e4da !important;border-color:#d2cec0 !important}
+.adm-mv:disabled {background:#f6f4ef !important;color:#cfcbc0 !important;border-color:#e8e6dd !important}
+.adm-star {background:transparent !important;border-color:transparent !important;
+  color:#c2beb2 !important;font-size:15px !important;padding:2px 6px !important}
+.adm-star:hover {background:#f2f0e9 !important;color:#8a8578 !important}
+.adm-star.on {background:transparent !important;border-color:transparent !important;
+  color:#d99a2b !important}
+.adm-theme {font-size:14px !important;padding:5px 11px !important}

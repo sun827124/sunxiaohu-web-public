@@ -1,0 +1,10 @@
+第三方库来源与版本（2026-11-17 引入，本地托管不走 CDN）
+================================================================
+highlight.min.js      highlight.js 11.11.1   MIT    https://github.com/highlightjs/highlight.js
+highlight-light.css   highlight.js 11.11.1   MIT    (github 主题)
+highlight-dark.css    highlight.js 11.11.1   MIT    (github-dark 主题)
+markdown-it.min.js    markdown-it 14.1.0     MIT    https://github.com/markdown-it/markdown-it
+purify.min.js         DOMPurify 3.2.4        Apache-2.0/MPL-2.0  https://github.com/cure53/DOMPurify
+
+全部为 MIT/宽松许可，可自由内嵌分发。已本地托管，无外部 CDN 依赖。
+升级方式：从 jsdelivr 下载同名文件覆盖即可，无需改代码。

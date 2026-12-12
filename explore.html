@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>全站索引 · 我是一个社恐的人</title>
+<meta name="description" content="全部页面、归档与标签。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我是一个社恐的人">
+<meta property="og:title" content="随手记 · 我是一个社恐的人">
+<meta property="og:description" content="全部页面、归档与标签。">
+<meta property="og:url" content="https://sunxiaohu.top/notes.html">
+<meta property="og:image" content="https://sunxiaohu.top/share.jpg">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=84':'css/app.legacy.css?v=40')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=84"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=84">
+<link rel="manifest" href="manifest.webmanifest?v=84">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="css/ui2.css?v=84">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=84"></script>
+<script src="js/common.js?v=84"></script>
+<script src="js/track.js?v=84" defer></script>
+<script src="js/helpers.js?v=84"></script>
+<script src="js/sitenav.js?v=84" defer></script>
+<script src="js/palette.js?v=84" defer></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+<div class="flex items-center gap-2.5 mb-4">
+  <a class="back-btn" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">全站索引</h1>
+  <span class="sn-muted" id="cnt"></span>
+</div>
+
+<div id="tabs" style="display:flex;gap:6px;margin-bottom:10px">
+  <button class="sn-btn3 on" data-tab="pages">页面</button>
+  <button class="sn-btn3" data-tab="files">文件库</button>
+</div>
+
+<div id="pane-pages"></div>
+<div id="pane-files" style="display:none"></div>
+
+<script>
+(function(){
+  var cnt=document.getElementById('cnt');
+  var cache={};
+  /* esc → js/helpers.js */
+  function j(u){ return fetch(u,{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return {};}); }
+
+  /* ---- 页面 ---- */
+  var GROUPS=[
+    ['文件库',[['files.html?lib=self','自传'],['files.html?lib=relay','中转'],
+               ['files.html?lib=run','可预览'],['files.html?lib=doc','文档 MD']]],
+    ['内容',[['notes.html','随手记'],['music.html','音乐'],
+             ['gallery.html','相册']]],
+    ['互动',[['message.html','留言板'],['games.html','一起玩'],['links.html','链接池'],['/ai/','AI 看板']]],
+    ['关于',[['stats.html','关于我'],['analytics.html','访客足迹'],
+             ['status.html','站点状态'],['changelog.html','建站日志'],['explore.html','全站索引']]]
+  ];
+  function renderPages(){
+    var h='';
+    GROUPS.forEach(function(g){
+      h+='<div class="sn-card"><div style="font-weight:600;font-size:13.5px;margin-bottom:8px">'+g[0]+'</div>'
+       +'<div style="display:flex;flex-wrap:wrap;gap:8px">'
+       + g[1].map(function(it){ var ext=it[0].charAt(0)==='/';
+           return '<a class="sn-btn3" href="'+it[0]+'"'+(ext?' target="_blank" rel="noopener" title="需要密码（浏览器会弹出登录框）"':'')+'>'+it[1]+'</a>'; }).join('')
+       + '</div></div>';
+    });
+    h+='<div class="sn-card"><div style="font-weight:600;font-size:13.5px;margin-bottom:8px">订阅</div>'
+     + '<div class="sn-muted" style="line-height:1.9">RSS：<a href="feed.php">/feed.php</a><br>'
+     + '站点地图：<a href="sitemap.xml">/sitemap.xml</a></div></div>';
+    document.getElementById('pane-pages').innerHTML=h;
+  }
+
+  /* ---- 文件库：四库各一行，带条目数 ---- */
+  function renderFiles(d){
+    var LIB=[['doc','文档 MD','📜'],['run','可预览','⚙️'],['relay','中转','🛰'],['self','自传','📤']];
+    var cnts=(d&&d.counts)||{};
+    var total=0;
+    var h='';
+    LIB.forEach(function(x){
+      var n=cnts[x[0]]||0; total+=n;
+      h+='<div class="sn-card" style="display:flex;align-items:center;gap:10px">'
+       + '<span style="font-size:20px">'+x[2]+'</span>'
+       + '<div style="flex:1"><div style="font-size:13.5px">'+x[1]+'</div>'
+       + '<div class="sn-muted" style="font-size:11.5px">'+n+' 个</div></div>'
+       + '<a class="sn-btn3" href="files.html?lib='+x[0]+'">进入</a></div>';
+    });
+    h+='<div class="sn-muted" style="text-align:center;font-size:11.5px">'
+     + (total>0 ? ('共 '+total+' 个公开条目')
+                : '暂无可公开浏览的条目（私有条目不在此列出）') + '</div>';
+    document.getElementById('pane-files').innerHTML=h;
+    cnt.textContent=total+' 个';
+  }
+
+  function show(tab){
+    ['pages','files'].forEach(function(k){
+      document.getElementById('pane-'+k).style.display = (k===tab?'block':'none');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(b){
+      b.classList.toggle('on', b.dataset.tab===tab);
+    });
+    /* ⚠ 这里必须用公开接口：explore.html 是访客也能打开的前台页，
+       api/hub.php 要号主登录（未登录回 404），访客点这个页签会白屏。 */
+    if(tab==='files' && !cache.files){ j('api/pub.php?type=libs').then(function(d){ cache.files=1; renderFiles(d); }); }
+    if(tab==='pages'){ cnt.textContent=''; }
+    try{ history.replaceState(null,'','explore.html'+(tab==='pages'?'':'?tab='+tab)); }catch(e){}
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(b){
+    b.addEventListener('click',function(){ show(b.dataset.tab); });
+  });
+  renderPages();
+  var init=(new URLSearchParams(location.search)).get('tab')||'pages';
+  show(init);
+})();
+</script>
+</main>
+</body>
+</html>

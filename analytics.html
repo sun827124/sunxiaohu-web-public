@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>访客足迹 · 我是一个社恐的人</title>
+<meta name="description" content="谁来看过这张名片：访客足迹世界地图、访问趋势、设备与来源分布。">
+<meta name="robots" content="noindex">
+<script src="js/helpers.js?v=58"></script>
+<script>
+(function(){try{var m=localStorage.getItem('card-theme')||'auto';
+var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.themeMode=m;}catch(e){}})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff'%3E图%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f4ef;--surface:#ffffff;--surface2:#faf9f5;--line:#e5e3da;--ink:#1a1a17;--muted:#8a877e;--brand:#12a150;--brand7:#0a7d3b;--brand50:#e9f7ef;--brand100:#d3eedd;--heat:#e2574c;--sea:#eef1ee}
+html[data-theme=dark]{--bg:#0e1012;--surface:#15181b;--surface2:#1a1e21;--line:#2a3035;--ink:#edeEEA;--muted:#98958a;--brand:#2fbf6a;--brand7:#7fe0a8;--brand50:#16251d;--brand100:#1f3428;--heat:#f0776b;--sea:#14181a}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 14px calc(28px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6}
+main{max-width:430px;margin:0 auto;background:var(--surface);border-radius:12px;padding:20px 16px 16px;
+box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05)}
+@media(min-width:760px){main{max-width:700px;padding:26px 24px 20px}}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.back{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);
+display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none;color:var(--ink)}
+.back svg{width:16px;height:16px;fill:currentColor}
+h1{font-size:21px;margin:0;font-weight:600;letter-spacing:-.01em;flex:1}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:420px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:var(--surface2)}
+.kpi b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{font-size:11px;color:var(--muted)}
+.sec{margin:16px 0 0}
+.sec h2{font-size:13px;margin:0 0 8px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink);flex-wrap:wrap}
+.sec h2 em{font-style:normal;font-weight:400;color:var(--muted);font-size:11.5px;margin-left:auto}
+.mapbox{border:1px solid var(--line);border-radius:12px;background:var(--sea);padding:4px;position:relative;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.country{stroke:var(--sea);stroke-width:.35;cursor:pointer}
+.country:hover{stroke:var(--ink);stroke-width:.7}
+.prov{stroke:var(--surface);stroke-width:.5;cursor:pointer}
+.dot{fill:var(--heat);opacity:.9;pointer-events:none}
+.dot.ring{fill:none;stroke:var(--heat);stroke-width:.7;opacity:.4}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:11.5px;
+padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s;transform:translate(-50%,-135%);z-index:5}
+.legend{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-top:5px;padding:0 4px 2px}
+.legend i{display:block;height:7px;flex:1;border-radius:99px;background:linear-gradient(90deg,var(--brand100),var(--brand),var(--heat))}
+.chart{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:8px 6px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:12px;padding:3px 11px;border-radius:99px;border:1px solid var(--line);
+background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--brand50);border-color:var(--brand100);color:var(--brand7);font-weight:600}
+.bars{display:flex;flex-direction:column;gap:6px}
+.brow{display:grid;grid-template-columns:82px 1fr 46px;gap:8px;align-items:center;font-size:12px}
+.brow .nm{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .tr{height:7px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.brow .tr i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .5s}
+.brow .vv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--brand50);color:var(--brand7);border:1px solid var(--brand100)}
+.pill b{font-variant-numeric:tabular-nums;margin-left:4px;opacity:.75}
+.empty{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 0}
+footer{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);
+display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+footer a{color:var(--brand7);text-decoration:none}
+.sk{background:linear-gradient(90deg,var(--surface2) 25%,var(--line) 37%,var(--surface2) 63%);
+background-size:400% 100%;animation:sk 1.3s ease infinite;border-radius:8px}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}.brow .tr i{transition:none}}
+</style>
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+<script src="js/track.js?v=84" defer></script>
+</head>
+<body>
+<main>
+  <div class="hd">
+    <a class="back" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+    <h1>访客足迹</h1>
+  </div>
+  <p class="sub">谁来看过这张名片 —— 只统计聚合数字，不展示任何人的 IP 或身份。</p>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi sk" style="height:52px"></div><div class="kpi sk" style="height:52px"></div>
+    <div class="kpi sk" style="height:52px"></div><div class="kpi sk" style="height:52px"></div>
+  </div>
+
+  <div class="sec">
+    <h2>🌍 足迹地图
+      <span class="tabs" style="margin:0;margin-left:auto">
+        <button data-m="world" class="on">世界</button><button data-m="cn">中国</button>
+      </span>
+    </h2>
+    <div class="mapbox" id="mapbox"><div class="sk" style="height:200px"></div><div class="tip" id="tip"></div></div>
+    <div class="legend"><span>少</span><i></i><span>多</span><span id="mapMeta" style="margin-left:6px"></span></div>
+  </div>
+
+  <div class="sec">
+    <h2>📈 访问趋势 <em>独立访客 / 浏览次数</em></h2>
+    <div class="tabs" id="rangeTabs">
+      <button data-r="7">近 7 天</button><button data-r="30" class="on">近 30 天</button>
+    </div>
+    <div class="chart" id="trend"><div class="sk" style="height:130px"></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>🕐 一天中什么时候来看 <em>按服务器时间</em></h2>
+    <div class="chart" id="hours"><div class="sk" style="height:96px"></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>📱 设备与浏览器</h2>
+    <div class="tabs" id="dimTabs">
+      <button data-d="by_device" class="on">设备</button>
+      <button data-d="by_browser">浏览器</button>
+      <button data-d="by_os">系统</button>
+      <button data-d="by_isp">运营商</button>
+    </div>
+    <div class="bars" id="dim"><div class="empty">加载中…</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>🌐 国家与地区</h2>
+    <div class="bars" id="nations"><div class="empty">加载中…</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>🔗 他们从哪来</h2>
+    <div class="bars" id="refs"><div class="empty">加载中…</div></div>
+  </div>
+
+  <div class="sec">
+    <h2>📄 看了哪些页面</h2>
+    <div class="pills" id="pages"></div>
+  </div>
+
+  <div class="sec">
+    <h2>📍 中国省份排行 <em id="provMeta"></em></h2>
+    <div class="bars" id="provs"><div class="empty">加载中…</div></div>
+  </div>
+
+  <footer>
+    <span id="foot">数据每 10 分钟刷新一次</span>
+    <span><a href="index.html">← 名片</a> · <a href="message.html">留言板</a> · <a href="games.html">游戏</a></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+/* esc → js/helpers.js */
+var DATA=null, WORLD=null, CHINA=null, MODE='world', RANGE=30;
+
+/* ---------- 投影 ---------- */
+var WP=[360,150], WBOX=[-180,84,180,-66];      /* 世界：等距圆柱，裁掉南极 */
+var CP=[300,188], CBOX=[73,54,135,18];         /* 中国 */
+function mkProj(box,vw,vh){
+  return function(x,y){
+    return [ (x-box[0])/(box[2]-box[0])*vw, (box[1]-y)/(box[1]-box[3])*vh ];
+  };
+}
+function ringPath(ring,P){
+  var s='';
+  for(var i=0;i<ring.length;i++){var p=P(ring[i][0],ring[i][1]);s+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}
+  return s+'Z';
+}
+function geomPath(g,P){
+  var s='';if(!g)return s;
+  if(g.type==='Polygon'){g.coordinates.forEach(function(r){s+=ringPath(r,P);});}
+  else if(g.type==='MultiPolygon'){g.coordinates.forEach(function(poly){poly.forEach(function(r){s+=ringPath(r,P);});});}
+  return s;
+}
+function normName(s){return String(s||'').replace(/(省|市|自治区|特别行政区|壮族|回族|维吾尔)/g,'').trim();}
+function mix(a,b,t){return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')';}
+function heat(t){
+  var a=[211,238,221],b=[18,161,80],c=[226,87,76],m;
+  if(t<=0.5){m=t/0.5;return mix(a,b,m);} m=(t-0.5)/0.5; return mix(b,c,m);
+}
+
+/* ---------- 地图 ---------- */
+function drawMap(){
+  var box=$('#mapbox'); if(!box||!DATA) return;
+  var geo = MODE==='world'?WORLD:CHINA;
+  if(!geo){return;}
+  var P, VW, VH, counts={}, max=0;
+
+  if(MODE==='world'){
+    P=mkProj(WBOX,WP[0],WP[1]); VW=WP[0]; VH=WP[1];
+    (DATA.by_nation||[]).forEach(function(p){
+      var k=String(p.k||'');
+      counts[k]=(counts[k]||0)+p.c; if(counts[k]>max)max=counts[k];
+    });
+  }else{
+    P=mkProj([CBOX[0],CBOX[1],CBOX[2],CBOX[3]],CP[0],CP[1]); VW=CP[0]; VH=CP[1];
+    (DATA.by_province||[]).forEach(function(p){
+      var k=normName(p.k); counts[k]=(counts[k]||0)+p.c; if(counts[k]>max)max=counts[k];
+    });
+  }
+
+  var svg='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="访客足迹地图">';
+  geo.features.forEach(function(f){
+    var pr=f.properties||{};
+    var key = MODE==='world' ? (pr.cn||pr.name) : normName(pr.name);
+    var label = MODE==='world' ? (pr.cn||pr.name) : pr.name;
+    var c=counts[key]||0;
+    var t=max?Math.pow(c/max,0.5):0;
+    var fill=c?heat(t):(MODE==='world'?'var(--surface2)':'var(--surface)');
+    svg+='<path class="'+(MODE==='world'?'country':'prov')+'" d="'+geomPath(f.geometry,P)
+       +'" fill="'+fill+'" data-n="'+esc(label)+'" data-c="'+c+'"><title>'+esc(label)+'：'+c+'</title></path>';
+  });
+
+  /* 城市打点：优先用记录里的经纬度 */
+  var seen={};
+  (DATA.points||[]).forEach(function(p){
+    if(p.lat==null||p.lon==null) return;
+    var k=p.city||p.region||(p.country+':'+p.lat.toFixed(1));
+    if(seen[k])return; seen[k]=1;
+    var q=P(p.lon,p.lat);
+    if(q[0]<-2||q[0]>VW+2||q[1]<-2||q[1]>VH+2)return;
+    var r=Math.min(MODE==='world'?3.4:4.2, 1.4+Math.sqrt(p.u)*(MODE==='world'?0.55:0.85));
+    svg+='<circle class="dot ring" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(r+2).toFixed(1)+'"/>';
+    svg+='<circle class="dot" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+r.toFixed(1)
+       +'"><title>'+esc(p.city||p.region||p.country)+'：'+p.u+' 位访客</title></circle>';
+  });
+  svg+='</svg><div class="tip" id="tip2"></div>';
+  box.innerHTML=svg;
+
+  var tip=$('#tip');
+  box.addEventListener('mousemove',function(e){
+    var t=e.target;
+    if(t&&t.getAttribute&&t.getAttribute('data-n')!=null){
+      var br=box.getBoundingClientRect();
+      tip.textContent=t.getAttribute('data-n')+' · '+(t.getAttribute('data-c')||0)+' 次';
+      tip.style.left=(e.clientX-br.left)+'px'; tip.style.top=(e.clientY-br.top)+'px'; tip.style.opacity='1';
+    }else if(tip){tip.style.opacity='0';}
+  });
+  box.addEventListener('mouseleave',function(){if(tip)tip.style.opacity='0';});
+
+  var n=Object.keys(counts).length;
+  $('#mapMeta').textContent = MODE==='world'
+    ? (n+' 个国家/地区有访客')
+    : (n+' 个省份 · 海外 '+(DATA.by_country||[]).length+' 国');
+}
+
+/* ---------- 趋势 ---------- */
+function drawTrend(){
+  var el=$('#trend'); if(!el||!DATA)return;
+  var arr=(DATA.by_day||[]).slice(-RANGE);
+  if(!arr.length){el.innerHTML='<div class="empty">暂无数据</div>';return;}
+  var W=320,H=132,PL=26,PR=6,PT=10,PB=18,mx=0;
+  arr.forEach(function(d){mx=Math.max(mx,d.pv,d.uv);}); mx=Math.max(mx,4);
+  var n=arr.length, iw=(W-PL-PR)/Math.max(n-1,1);
+  function X(i){return PL+iw*i;} function Y(v){return PT+(H-PT-PB)*(1-v/mx);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'">';
+  [0,0.5,1].forEach(function(t){var v=Math.round(mx*t),y=Y(v);
+    s+='<line x1="'+PL+'" y1="'+y.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width=".6"/>'
+     +'<text x="'+(PL-4)+'" y="'+(y+3).toFixed(1)+'" font-size="8" fill="var(--muted)" text-anchor="end">'+v+'</text>';});
+  var al='';arr.forEach(function(d,i){al+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(d.pv).toFixed(1);});
+  s+='<path d="'+al+'L'+X(n-1).toFixed(1)+' '+(H-PB)+'L'+X(0).toFixed(1)+' '+(H-PB)+'Z" fill="var(--brand)" opacity=".10"/>';
+  s+='<path d="'+al+'" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linejoin="round"/>';
+  var ul='';arr.forEach(function(d,i){ul+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(d.uv).toFixed(1);});
+  s+='<path d="'+ul+'" fill="none" stroke="var(--heat)" stroke-width="1.3" stroke-dasharray="3 2" opacity=".85"/>';
+  var step=Math.ceil(n/6);
+  arr.forEach(function(d,i){ if(i%step===0||i===n-1)
+    s+='<text x="'+X(i).toFixed(1)+'" y="'+(H-5)+'" font-size="7.5" fill="var(--muted)" text-anchor="middle">'+esc(d.day.slice(5))+'</text>';});
+  arr.forEach(function(d,i){ s+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(d.pv).toFixed(1)+'" r="1.9" fill="var(--brand)"><title>'+esc(d.day)+'：'+d.pv+' 次 / '+d.uv+' 人</title></circle>';});
+  s+='<g transform="translate('+(W-112)+',6)" font-size="8" fill="var(--muted)">'
+   +'<line x1="0" y1="4" x2="12" y2="4" stroke="var(--brand)" stroke-width="1.6"/><text x="15" y="7">浏览次数</text>'
+   +'<line x1="62" y1="4" x2="74" y2="4" stroke="var(--heat)" stroke-width="1.3" stroke-dasharray="3 2"/><text x="77" y="7">独立访客</text></g>';
+  el.innerHTML=s+'</svg>';
+}
+
+/* ---------- 小时 ---------- */
+function drawHours(){
+  var el=$('#hours'); if(!el||!DATA)return;
+  var arr=DATA.by_hour||[]; if(!arr.length){el.innerHTML='<div class="empty">暂无数据</div>';return;}
+  var W=320,H=96,PL=22,PR=6,PT=8,PB=16;
+  var mx=Math.max.apply(null,arr.map(function(d){return d.c;}))||1, bw=(W-PL-PR)/24;
+  var s='<svg viewBox="0 0 '+W+' '+H+'">';
+  [0,0.5,1].forEach(function(t){var y=PT+(H-PT-PB)*(1-t);
+    s+='<line x1="'+PL+'" y1="'+y.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width=".6"/>'
+     +'<text x="'+(PL-4)+'" y="'+(y+3).toFixed(1)+'" font-size="8" fill="var(--muted)" text-anchor="end">'+Math.round(mx*t)+'</text>';});
+  arr.forEach(function(d,i){
+    var h=(H-PT-PB)*(d.c/mx), x=PL+i*bw+1, hot=(d.c===mx&&mx>0);
+    s+='<rect x="'+x.toFixed(1)+'" y="'+(H-PB-h).toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+Math.max(d.c?1.5:0,h).toFixed(1)+'" rx="1" fill="'+(hot?'var(--heat)':'var(--brand)')+'" opacity=".88"><title>'+esc(d.k)+'：'+d.c+' 次</title></rect>';
+    if(i%6===0)s+='<text x="'+(PL+i*bw+bw/2).toFixed(1)+'" y="'+(H-4)+'" font-size="7.5" fill="var(--muted)" text-anchor="middle">'+d.k+'</text>';
+  });
+  el.innerHTML=s+'</svg>';
+}
+
+/* ---------- 条形 ---------- */
+function bars(el,list){
+  if(!el)return;
+  if(!list||!list.length){el.innerHTML='<div class="empty">暂无数据</div>';return;}
+  var mx=list[0].c;
+  el.innerHTML=list.slice(0,10).map(function(d){
+    return '<div class="brow"><span class="nm" title="'+esc(d.k)+'">'+esc(d.k)+'</span>'
+      +'<span class="tr"><i style="width:'+(mx?Math.max(2,Math.round(d.c/mx*100)):0)+'%"></i></span>'
+      +'<span class="vv">'+d.c+'</span></div>';
+  }).join('');
+}
+function drawDim(){
+  var on=$('#dimTabs .on'), key=on?on.getAttribute('data-d'):'by_device';
+  bars($('#dim'),(DATA&&DATA[key])||[]);
+}
+
+/* ---------- 主渲染 ---------- */
+function renderAll(){
+  if(!DATA)return;
+  $('#kpis').innerHTML=[
+    ['独立访客',DATA.uv_total,'人'],['浏览次数',DATA.pv_total,'次'],
+    ['今日访客',DATA.today,'人'],['国家/地区',(DATA.by_nation||[]).length,'个']
+  ].map(function(x){return '<div class="kpi"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';}).join('');
+  drawMap(); drawTrend(); drawHours(); drawDim();
+  bars($('#nations'),DATA.by_nation||[]);
+  bars($('#refs'),DATA.ref_top||[]);
+  bars($('#provs'),DATA.by_province||[]);
+  $('#provMeta').textContent='共 '+((DATA.by_province||[]).length)+' 个省份有访客';
+  $('#pages').innerHTML=(DATA.pages||[]).map(function(p){
+    return '<span class="pill">'+esc(p.k)+'<b>'+p.c+'</b></span>';}).join('')||'<div class="empty">暂无数据</div>';
+  $('#foot').textContent='更新于 '+(DATA.updated||'')+' · 只含聚合数字，不含 IP';
+}
+
+/* ---------- 加载 ---------- */
+function loadAnalytics(){
+  fetch('api/analytics.php?_='+Date.now(),{cache:'no-store'})
+   .then(function(r){return r.ok?r.json():null;})
+   .then(function(j){ if(j&&j.ok){DATA=j;renderAll();} else {var b=$('#mapbox');if(b)b.innerHTML='<div class="empty">数据读取失败</div>';} })
+   .catch(function(){});
+}
+function loadWorld(){
+  if(WORLD){drawMap();return;}
+  fetch('data/world.json').then(function(r){return r.ok?r.json():null;})
+   .then(function(g){if(g&&g.features){WORLD=g;if(MODE==='world')drawMap();}}).catch(function(){});
+}
+function loadChina(){
+  if(CHINA){drawMap();return;}
+  fetch('data/china.json').then(function(r){return r.ok?r.json():null;})
+   .then(function(g){if(g&&g.features){CHINA=g;if(MODE==='cn')drawMap();}}).catch(function(){});
+}
+
+document.querySelector('.sec h2 .tabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-m]'); if(!b)return;
+  MODE=b.getAttribute('data-m');
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+  $('#mapbox').innerHTML='<div class="sk" style="height:200px"></div>';
+  if(MODE==='world'){loadWorld();}else{loadChina();}
+  setTimeout(function(){drawMap();},60);
+});
+$('#rangeTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-r]'); if(!b)return;
+  RANGE=parseInt(b.getAttribute('data-r'),10)||30;
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+  drawTrend();
+});
+$('#dimTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-d]'); if(!b)return;
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+  drawDim();
+});
+
+loadWorld(); loadAnalytics();
+/* RT-FE-POLL 实时：看板数据从 10 分钟改为 60 秒一刷，切回页面立刻刷一次 */
+setInterval(function(){ if (!document.hidden) loadAnalytics(); }, 60*1000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) loadAnalytics(); });
+})();
+</script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<script src="js/miniplayer.js?v=58" defer></script>
+</body>
+</html>

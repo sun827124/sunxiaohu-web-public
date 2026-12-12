@@ -1,0 +1,47 @@
+/* 站点公共组件（2026-11-05 重构：从 13 个页面的内联样式抽出）
+   加载顺序必须在 app.css 之后，才能覆盖 Tailwind 工具类。 */
+
+.sn-card{border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+html[data-theme="dark"] .sn-card{border-color:rgba(255,255,255,.10)}
+
+.sn-muted{opacity:.6;font-size:12.5px}
+.sn-empty{opacity:.55;font-size:13px;text-align:center;padding:24px 0}
+
+.sn-btn2{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:9px;
+  background:#07C160;color:#fff;border:0;font-size:13.5px;cursor:pointer;text-decoration:none}
+.sn-btn2:active{transform:scale(.97)}
+
+.sn-btn3{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:9px;
+  background:rgba(0,0,0,.05);color:inherit;border:0;font-size:12.5px;cursor:pointer;text-decoration:none}
+html[data-theme="dark"] .sn-btn3{background:rgba(255,255,255,.09)}
+.sn-btn3.on{background:#07C160;color:#fff}
+
+.sn-tag{display:inline-block;padding:0 8px;border-radius:99px;font-size:11px;
+  background:rgba(7,193,96,.10);color:#0a7d3b;border:1px solid rgba(7,193,96,.25);
+  margin:0 4px 4px 0;text-decoration:none}
+html[data-theme="dark"] .sn-tag{color:#5ee39a}
+
+/* 骨架屏 */
+.sk{background:linear-gradient(90deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.09) 37%,rgba(0,0,0,.05) 63%);
+  background-size:400% 100%;animation:skm 1.3s ease infinite;border-radius:8px}
+html[data-theme="dark"] .sk{background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,
+  rgba(255,255,255,.12) 37%,rgba(255,255,255,.06) 63%);background-size:400% 100%}
+@keyframes skm{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.sk-line{height:14px;margin:8px 0}
+
+/* 分页 / 渐进加载 */
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px;font-size:13px}
+.blurup{background:rgba(0,0,0,.06);filter:blur(0);transition:filter .25s}
+
+/* 文章页专用（多页共用的阅读组件） */
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:#07C160;z-index:9200;transition:width .12s linear}
+.toc{font-size:13px;line-height:1.9}
+.toc a{color:inherit;text-decoration:none;opacity:.75}
+.toc a:hover{opacity:1;color:#07C160}
+.toc .lv3{padding-left:14px;opacity:.62}
+#share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* 表单控件（多页复用） */
+.sn-in{font:inherit;font-size:13.5px;padding:8px 11px;border:1px solid rgba(0,0,0,.12);
+  border-radius:9px;background:transparent;color:inherit;width:100%}
+html[data-theme="dark"] .sn-in{border-color:rgba(255,255,255,.16)}

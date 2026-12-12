@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>站点驾驶舱 · 我是一个社恐的人</title>
+<meta name="description" content="访问日志 / 备份验证 / 短链 / 待办 / 设备遥测">
+<meta name="robots" content="noindex,nofollow">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=88':'css/app.legacy.css?v=83')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=88"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=88">
+<link rel="stylesheet" href="css/ui2.css?v=88">
+<link rel="manifest" href="manifest.webmanifest?v=88">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{--dc-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.dc-main{max-width:620px}
+.dc-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dc-head h1{font-size:21px;margin:0;flex:1}
+.dc-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.dc-tab{font:inherit;font-size:12px;padding:6px 13px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--tw-line);background:transparent;color:inherit;transition:all .14s}
+.dc-tab.on{background:var(--tw-accent);color:#fff;border-color:transparent}
+.dc-tab:active{transform:scale(.97)}
+.dc-pane{display:none}.dc-pane.on{display:block}
+.dc-card{border:1px solid var(--tw-line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.dc-card h2{font-size:12.5px;margin:0 0 9px;opacity:.7;font-weight:600;letter-spacing:.03em}
+.dc-kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0}
+.dc-kv span:first-child{opacity:.6}
+.dc-kv span:last-child{font-variant-numeric:tabular-nums;font-family:var(--dc-mono);font-size:11.5px}
+.dc-bar{height:4px;border-radius:2px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:4px}
+html[data-theme="dark"] .dc-bar{background:rgba(255,255,255,.12)}
+.dc-bar i{display:block;height:100%;background:var(--tw-accent)}
+.dc-bar i.warn{background:#e8a33d}.dc-bar i.bad{background:#c0392b}
+.dc-btn{font:inherit;font-size:11.5px;padding:5px 11px;border-radius:7px;border:0;cursor:pointer;
+  background:rgba(0,0,0,.05);color:inherit}
+html[data-theme="dark"] .dc-btn{background:rgba(255,255,255,.09)}
+.dc-btn.pri{background:var(--tw-accent);color:#fff}
+.dc-btn.danger{color:#c0392b}
+.dc-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.dc-in{font:inherit;font-size:12.5px;padding:6px 9px;border:1px solid var(--tw-line);
+  border-radius:8px;background:transparent;color:inherit}
+.dc-in.mono{font-family:var(--dc-mono)}
+.dc-list{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.dc-item{display:flex;gap:8px;align-items:center;font-size:12px;padding:5px 8px;border-radius:7px;
+  background:rgba(0,0,0,.03)}
+html[data-theme="dark"] .dc-item{background:rgba(255,255,255,.05)}
+.dc-item .g{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc-mono{font-family:var(--dc-mono);font-size:11px}
+.dc-log{font-family:var(--dc-mono);font-size:10.5px;line-height:1.5;background:rgba(0,0,0,.04);
+  border-radius:8px;padding:8px 9px;max-height:340px;overflow:auto;white-space:pre;
+  word-break:break-all;margin-top:7px}
+html[data-theme="dark"] .dc-log{background:rgba(255,255,255,.06)}
+.dc-empty{text-align:center;padding:22px;font-size:12.5px;opacity:.5}
+.dc-lock{text-align:center;padding:26px 10px}
+.dc-toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(8px);background:rgba(20,20,22,.93);color:#fff;
+  font-size:12.5px;padding:8px 15px;border-radius:99px;opacity:0;pointer-events:none;
+  transition:.2s;z-index:9500;max-width:86vw;text-align:center}
+.dc-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.dc-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin-top:8px}
+.dc-stat{text-align:center;padding:8px 4px;border-radius:9px;background:rgba(0,0,0,.035)}
+html[data-theme="dark"] .dc-stat{background:rgba(255,255,255,.06)}
+.dc-stat b{display:block;font-size:16px;font-variant-numeric:tabular-nums;line-height:1.3}
+.dc-stat small{font-size:10px;opacity:.55}
+.dc-tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:99px;
+  background:rgba(14,154,78,.10);color:var(--tw-accent-ink)}
+html[data-theme="dark"] .dc-tag{background:rgba(67,207,130,.12);color:var(--tw-accent)}
+</style>
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-3 pt-[max(14px,env(safe-area-inset-top))] pb-[max(14px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=88"></script>
+<script src="js/common.js?v=88"></script>
+<script src="js/track.js?v=88" defer></script>
+<script src="js/helpers.js?v=88"></script>
+<script src="js/sitenav.js?v=88" defer></script>
+<script src="js/palette.js?v=88" defer></script>
+
+<main class="dc-main w-full bg-surface rounded-[12px] px-4 pt-5 pb-4">
+  <div class="dc-head">
+    <a class="back-btn" href="index.html" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+    <h1>驾驶舱</h1>
+    <span class="sn-muted" id="hint" style="font-size:11px"></span>
+  </div>
+
+  <div id="lock" class="dc-lock" style="display:none">
+    <div style="font-size:28px;opacity:.5;margin-bottom:6px">🔒</div>
+    <div class="sn-muted" style="margin-bottom:10px">这些全是自己的数据，先过门</div>
+    <div class="dc-row" style="justify-content:center">
+      <input class="dc-in" type="password" id="pw" placeholder="后台密码" style="width:150px">
+      <button class="dc-btn pri" id="pwGo">进入</button>
+    </div>
+    <div class="sn-muted" id="pwMsg" style="margin-top:8px;font-size:11.5px"></div>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="dc-tabs" id="tabs">
+      <button class="dc-tab on" data-k="pages">页面访问</button>
+      <button class="dc-tab" data-k="logs">原始日志</button>
+      <button class="dc-tab" data-k="backup">备份验证</button>
+      <button class="dc-tab" data-k="go">短链</button>
+      <button class="dc-tab" data-k="todo">待办</button>
+      <button class="dc-tab" data-k="dev">设备遥测</button>
+      <button class="dc-tab" data-k="self">自检</button>
+    </div>
+    <div class="dc-pane on" id="pane-pages"></div>
+    <div class="dc-pane" id="pane-logs"></div>
+    <div class="dc-pane" id="pane-backup"></div>
+    <div class="dc-pane" id="pane-go"></div>
+    <div class="dc-pane" id="pane-todo"></div>
+    <div class="dc-pane" id="pane-dev"></div>
+    <div class="dc-pane" id="pane-self"></div>
+  </div>
+</main>
+
+<div class="dc-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t.__t);t.__t=setTimeout(function(){t.classList.remove('on')},2200)}
+function hs(n){n=+n||0;var u=['B','KB','MB','GB','TB'],i=0;
+  while(n>=1024&&i<4){n/=1024;i++}return (i?n.toFixed(1):n)+' '+u[i]}
+function api(path){ return fetch(path,{cache:'no-store',credentials:'same-origin'})
+  .then(function(r){
+    var ct=r.headers.get('content-type')||'';
+    if(ct.indexOf('json')<0) return {__nojson:true,status:r.status};
+    return r.json();
+  }); }
+
+/* ============ 登录门 ============ */
+function boot(){
+  fetch('api/admin_login.php',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.authed){ openApp(); } else { $('#lock').style.display='block'; }
+  }).catch(function(){ $('#lock').style.display='block'; });
+}
+$('#pwGo').addEventListener('click',function(){
+  var v=$('#pw').value; if(!v)return;
+  $('#pwMsg').textContent='验证中…';
+  fetch('api/admin_login.php',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({secret:v}),credentials:'same-origin'})
+  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+  .then(function(o){
+    if(o.j&&o.j.ok){ openApp(); }
+    else { $('#pwMsg').textContent=(o.j&&o.j.error)||'密码不对'; $('#pw').value=''; }
+  }).catch(function(){ $('#pwMsg').textContent='请求失败'; });
+});
+$('#pw').addEventListener('keydown',function(e){ if(e.key==='Enter') $('#pwGo').click(); });
+function openApp(){ $('#lock').style.display='none'; $('#app').style.display='block'; go(cur); }
+function relock(){ $('#app').style.display='none'; $('#lock').style.display='block';
+  $('#pwMsg').textContent='登录已过期，重新输一次'; }
+
+/* ============ 页签 ============ */
+var cur='pages';   /* 默认落在「页面访问」——这是号主最常看的 */
+var LOADED={};
+$('#tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.dc-tab'); if(!b)return;
+  cur=b.getAttribute('data-k');
+  [].forEach.call(document.querySelectorAll('.dc-tab'),function(x){
+    x.classList.toggle('on', x===b); });
+  [].forEach.call(document.querySelectorAll('.dc-pane'),function(x){
+    x.classList.toggle('on', x.id==='pane-'+cur); });
+  go(cur);
+});
+function go(k){
+  try{ history.replaceState(null,'',location.pathname+'?t='+k); }catch(e){}
+  if(k==='pages') loadPages();
+  else if(k==='logs') loadLogs();
+  else if(k==='backup') loadBackup();
+  else if(k==='go') loadGo();
+  else if(k==='todo') loadTodo();
+  else if(k==='dev') loadDev();
+  else if(k==='self') loadSelf();
+}
+
+/* ============ 页面访问（每个页面的详细记录） ============ */
+var PV_DAYS = 7;
+var PV_ALL = 0;
+var PV_PAGE = '';       /* 当前钻取的页面，空=总览 */
+
+function loadPages(){
+  var box=$('#pane-pages');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">统计中…（逐行解析访问日志）</div></div>';
+
+  if(PV_PAGE){
+    api('api/pageviews.php?a=detail&days='+PV_DAYS+'&limit=120&page='+encodeURIComponent(PV_PAGE)+(PV_ALL?'&all=1':''))
+    .then(function(d){
+      if(d&&d.__nojson){ relock(); return; }
+      if(!d||!d.ok){ box.innerHTML='<div class="dc-card"><div class="dc-empty">'+esc((d&&d.error)||'读取失败')+'</div></div>'; return; }
+      var h='<div class="dc-card"><h2>'+esc(PV_PAGE)+' · 最近访问</h2>'
+        +'<div class="dc-row"><button class="dc-btn" id="pvBack">← 返回总览</button>'
+        +'<span class="sn-muted" style="font-size:11px">共 '+d.count+' 条</span></div>';
+      if(!d.list.length){ h+='<div class="dc-empty">这个页面还没有记录</div>'; }
+      else {
+        h+='<div class="dc-list">'+d.list.map(function(x){
+          var kd={'mobile':'📱','tablet':'📲','desktop':'💻','bot':'🤖'}[x.kd]||'❓';
+          return '<div class="dc-item" style="align-items:flex-start">'
+            +'<span style="flex:none;opacity:.6">'+kd+'</span>'
+            +'<span class="g" style="white-space:normal">'
+              +'<b class="dc-mono">'+esc(x.at)+'</b> <span class="dc-mono" style="opacity:.55">'+esc(x.ip)+'</span><br>'
+              +'<span style="font-size:11px;opacity:.7">停 '+x.dur+'s · 滚 '+x.sy+'% · 点击 '+x.ck
+              +(x.lg?(' · '+esc(x.lg)):'')+(x.sc?(' · '+esc(x.sc)):'')+'</span>'
+              +(x.r?('<br><span class="dc-mono" style="font-size:10px;opacity:.45">来源 '+esc(x.r.slice(0,70))+'</span>'):'')
+            +'</span></div>';
+        }).join('')+'</div>';
+      }
+      h+='</div>';
+      box.innerHTML=h;
+      $('#pvBack').addEventListener('click',function(){ PV_PAGE=''; loadPages(); });
+    }).catch(function(e){
+      box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+    });
+    return;
+  }
+
+  Promise.all([
+    api('api/pageviews.php?a=overview&days='+PV_DAYS+(PV_ALL?'&all=1':'')),
+    api('api/pageviews.php?a=hourly&days='+PV_DAYS+(PV_ALL?'&all=1':''))
+  ]).then(function(a){
+    var d=a[0], hr=a[1];
+    if(d&&d.__nojson){ relock(); return; }
+    if(!d||!d.ok){ box.innerHTML='<div class="dc-card"><div class="dc-empty">'+esc((d&&d.error)||'读取失败')+'</div></div>'; return; }
+
+    var pages=d.pages||[];
+    var pvSum=0, durSum=0, durN=0, readSum=0, bounceSum=0;
+    pages.forEach(function(x){
+      pvSum+=x.pv; durSum+=x.avg*x.pv; durN+=x.pv;
+      readSum+=x.read*x.pv; bounceSum+=x.bounce*x.pv;
+    });
+    var avgAll = durN>0 ? Math.round(durSum/durN*10)/10 : 0;
+    var readAll = pvSum>0 ? Math.round(readSum/pvSum) : 0;
+    var bounceAll = pvSum>0 ? Math.round(bounceSum/pvSum) : 0;
+
+    var h='<div class="dc-card"><h2>近 '+PV_DAYS+' 天 · 页面访问</h2>'
+      +'<div class="dc-mini">'
+      +'<div class="dc-stat"><b>'+pvSum+'</b><small>总 PV</small></div>'
+      +'<div class="dc-stat"><b>'+d.uv_total+'</b><small>独立 IP</small></div>'
+      +'<div class="dc-stat"><b>'+avgAll+'s</b><small>平均停留</small></div>'
+      +'<div class="dc-stat"><b>'+readAll+'%</b><small>读完率</small></div>'
+      +'<div class="dc-stat"><b>'+bounceAll+'%</b><small>跳出率</small></div>'
+      +'</div>'
+      +'<div class="dc-row">'
+      +[1,3,7,30].map(function(n){
+          return '<button class="dc-btn'+(n==PV_DAYS?' pri':'')+'" data-pvd="'+n+'">'+n+' 天</button>';
+        }).join('')
+      +'<button class="dc-btn'+(PV_ALL?' pri':'')+'" id="pvAll">'+(PV_ALL?'含站主':'排除站主')+'</button>'
+      +'</div></div>';
+
+    h+='<div class="dc-card"><h2>每个页面 <span class="sn-muted" style="font-weight:400">点一行看明细</span></h2>';
+    if(!pages.length){
+      h+='<div class="dc-empty">还没有记录<br><span style="font-size:11px">（访客打开页面才会产生；站主自己的默认排除，可点「含站主」）</span></div>';
+    } else {
+      h+='<div class="dc-list">';
+      pages.forEach(function(x){
+        h+='<div class="dc-item" data-pvpage="'+esc(x.p)+'" style="cursor:pointer;align-items:flex-start">'
+          +'<span class="g" style="white-space:normal">'
+            +'<b style="font-size:12.5px">'+esc(x.title || x.p)+'</b><br>'
+            +'<span class="dc-mono" style="font-size:10.5px;opacity:.55">'+esc(x.p)+'</span>'
+          +'</span>'
+          +'<span style="flex:none;text-align:right;font-size:10.5px;line-height:1.6;font-variant-numeric:tabular-nums">'
+            +'<b>'+x.pv+'</b> PV<br>'
+            +x.uv+' UV<br>'
+            +x.avg+'s · 读'+x.read+'%'
+          +'</span></div>';
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+
+    if(hr&&hr.ok&&hr.by_hour){
+      var mx=Math.max.apply(null,hr.by_hour)||1;
+      h+='<div class="dc-card"><h2>时段分布</h2><div style="display:flex;gap:2px;align-items:flex-end;height:64px;margin-top:6px">';
+      hr.by_hour.forEach(function(n,i){
+        var pct=Math.max(2,Math.round(n/mx*100));
+        h+='<div title="'+i+':00 · '+n+' 次" style="flex:1;background:var(--tw-accent);opacity:'+(0.3+0.7*pct/100).toFixed(2)+';height:'+pct+'%;border-radius:2px 2px 0 0"></div>';
+      });
+      h+='</div><div class="sn-muted" style="display:flex;justify-content:space-between;font-size:10px;margin-top:3px">'
+        +'<span>0 点</span><span>12 点</span><span>23 点</span></div></div>';
+    }
+
+    if(d.referrers && Object.keys(d.referrers).length){
+      var mx2=Math.max.apply(null,Object.keys(d.referrers).map(function(k){return d.referrers[k]}));
+      h+='<div class="dc-card"><h2>来源</h2>'
+        +Object.keys(d.referrers).map(function(k){
+            var pct=Math.round(d.referrers[k]/mx2*100);
+            return '<div class="dc-kv"><span>'+esc(k)+'</span><span>'+d.referrers[k]+'</span></div>'
+              +'<div class="dc-bar"><i style="width:'+pct+'%"></i></div>';
+          }).join('')+'</div>';
+    }
+
+    if(d.flow && Object.keys(d.flow).length){
+      var mx3=Math.max.apply(null,Object.keys(d.flow).map(function(k){return d.flow[k]}));
+      h+='<div class="dc-card"><h2>站内流转 <span class="sn-muted" style="font-weight:400">从哪页点到哪页</span></h2>'
+        +Object.keys(d.flow).map(function(k){
+            var pct=Math.round(d.flow[k]/mx3*100);
+            return '<div class="dc-kv"><span style="max-width:74%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+              +esc(k)+'</span><span>'+d.flow[k]+'</span></div>'
+              +'<div class="dc-bar"><i style="width:'+pct+'%"></i></div>';
+          }).join('')+'</div>';
+    }
+
+    box.innerHTML=h;
+
+    box.addEventListener('click',function(e){
+      var bd=e.target.closest('[data-pvd]');
+      if(bd){ PV_DAYS=+bd.getAttribute('data-pvd'); loadPages(); return; }
+      if(e.target.id==='pvAll'){ PV_ALL=PV_ALL?0:1; loadPages(); return; }
+      var pg=e.target.closest('[data-pvpage]');
+      if(pg){ PV_PAGE=pg.getAttribute('data-pvpage'); loadPages(); return; }
+    });
+  }).catch(function(e){
+    box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+  });
+}
+
+/* ============ 原始日志 ============ */
+function loadLogs(days){
+  days = days || 7;
+  var box=$('#pane-logs');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">扫描日志中…（7 万多行，约 1 秒）</div></div>';
+  api('api/logs.php?a=summary&days='+days).then(function(d){
+    if(d&&d.__nojson){ relock(); return; }
+    if(!d||!d.ok){ box.innerHTML='<div class="dc-card"><div class="dc-empty">'+esc((d&&d.error)||'读取失败')+'</div></div>'; return; }
+    var h='';
+    /* 概览四格 */
+    var codes=d.status||{}, c2=0,c3=0,c4=0,c5=0;
+    Object.keys(codes).forEach(function(k){
+      var n=codes[k];
+      if(k[0]==='2') c2+=n; else if(k[0]==='3') c3+=n;
+      else if(k[0]==='4') c4+=n; else if(k[0]==='5') c5+=n;
+    });
+    h+='<div class="dc-card"><h2>近 '+days+' 天概览</h2>'
+      +'<div class="dc-mini">'
+      +'<div class="dc-stat"><b>'+d.total+'</b><small>请求</small></div>'
+      +'<div class="dc-stat"><b>'+hs(d.bytes)+'</b><small>流量</small></div>'
+      +'<div class="dc-stat"><b style="color:#c0392b">'+c4+'</b><small>4xx</small></div>'
+      +'<div class="dc-stat"><b style="color:#e8a33d">'+d.scan_count+'</b><small>扫描</small></div>'
+      +'</div>'
+      +'<div class="dc-row"><span class="sn-muted" style="font-size:11px">天数</span>'
+      +[1,3,7,30].map(function(n){
+          return '<button class="dc-btn'+(n==days?' pri':'')+'" data-lg="'+n+'">'+n+' 天</button>';
+        }).join('')
+      +'</div></div>';
+
+    /* Top 表 */
+    function table(title, obj, note){
+      var keys=Object.keys(obj||{});
+      if(!keys.length) return '';
+      var max=Math.max.apply(null, keys.map(function(k){return obj[k]}));
+      return '<div class="dc-card"><h2>'+title+(note?(' <span class="sn-muted" style="font-weight:400">'+note+'</span>'):'')+'</h2>'
+        + keys.map(function(k){
+            var pct=Math.round(obj[k]/max*100);
+            return '<div class="dc-kv"><span style="max-width:64%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+              +esc(k)+'</span><span>'+obj[k]+'</span></div>'
+              +'<div class="dc-bar"><i style="width:'+pct+'%"></i></div>';
+          }).join('') + '</div>';
+    }
+    h+=table('Top IP', d.top_ips);
+    h+=table('Top 路径', d.top_paths);
+    h+=table('404 / 403 最多的路径', d.top_404, '这些多半是扫描');
+    h+=table('扫描来源 IP', d.scan_ips, '共 '+d.scan_count+' 次可疑请求');
+    h+=table('User-Agent', d.top_ua);
+
+    /* 原始日志 */
+    h+='<div class="dc-card"><h2>原始日志（最近 80 行）</h2>'
+      +'<div class="dc-row"><input class="dc-in mono" id="lgQ" placeholder="过滤：IP / 路径 / 状态码" style="flex:1;min-width:120px">'
+      +'<button class="dc-btn" id="lgGo">查</button></div>'
+      +'<div class="dc-log" id="lgOut"><span style="opacity:.5">点「查」加载</span></div></div>';
+
+    box.innerHTML=h;
+
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('[data-lg]');
+      if(b){ loadLogs(+b.getAttribute('data-lg')); return; }
+      if(e.target.id==='lgGo'){ tail(); }
+    });
+  }).catch(function(e){
+    box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+  });
+}
+function tail(){
+  var q=($('#lgQ')||{}).value||'';
+  var out=$('#lgOut'); if(!out)return;
+  out.textContent='读取中…';
+  api('api/logs.php?a=tail&n=80&q='+encodeURIComponent(q)).then(function(d){
+    if(!d||!d.ok){ out.textContent=(d&&d.error)||'读取失败'; return; }
+    out.textContent = d.lines.length ? d.lines.join('\n') : '（没有匹配的行）';
+  }).catch(function(e){ out.textContent='失败：'+e; });
+}
+
+/* ============ 备份验证 ============ */
+function loadBackup(){
+  var box=$('#pane-backup');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">读取备份状态…</div></div>';
+  /* 备份验证是 CLI 脚本，这里读它写下的日志 + 定时任务状态 */
+  Promise.all([
+    api('api/logs.php?a=tail&n=1'),   /* 只为确认会话有效 */
+    Promise.resolve(null)
+  ]).then(function(){
+    var h='<div class="dc-card"><h2>备份文件（/root/backup/latest）</h2>'
+      +'<div class="sn-muted" style="font-size:11.5px;line-height:1.8">'
+      +'每天 04:30 自动全量打包到 <code>site.tar.gz</code> / <code>db.sql.gz</code> / <code>nginx.tar.gz</code> / <code>cowrie.tar.gz</code> / <code>ops.tar.gz</code>。<br>'
+      +'每周一 05:10 跑一次<b>完整还原验证</b>（把 db.sql.gz 真灌进临时表前缀再删掉），失败会发邮件。<br>'
+      +'验证输出在服务器 <code>/opt/realsite/backup_verify.log</code>。'
+      +'</div></div>'
+      +'<div class="dc-card"><h2>最近一次验证结果</h2>'
+      +'<div class="dc-log" id="bvOut"><span style="opacity:.5">点下面按钮读取</span></div>'
+      +'<div class="dc-row"><button class="dc-btn pri" id="bvGo">读取验证日志</button></div>'
+      +'<div class="sn-muted" style="font-size:11px;margin-top:7px">注：浏览器直跑不了 CLI 校验（要 root），'
+      +'这里读的是服务端已有日志。要现在重跑，登录服务器执行 <code>python3 /opt/realsite/backup_verify.py --full</code>。</div></div>';
+    box.innerHTML=h;
+    $('#bvGo').addEventListener('click',function(){
+      var o=$('#bvOut'); o.textContent='读取中…';
+      api('api/logs.php?a=tail&n=1').then(function(){ 
+        /* 用 logs 接口拿不到 /opt 目录，改成提示 —— 见下方 note */
+        o.textContent='（该日志位于 /opt/realsite/，不在 web 可读范围）\n请在服务器上查看：\n  tail -40 /opt/realsite/backup_verify.log';
+      });
+    });
+  });
+}
+
+/* ============ 短链 ============ */
+function loadGo(){
+  var box=$('#pane-go');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">读取中…</div></div>';
+  api('api/go.php?a=list').then(function(d){
+    if(d&&d.__nojson){ relock(); return; }
+    if(!d||!d.ok){ box.innerHTML='<div class="dc-card"><div class="dc-empty">'+esc((d&&d.error)||'读取失败')+'</div></div>'; return; }
+    var h='<div class="dc-card"><h2>新建短链</h2>'
+      +'<div class="dc-row">'
+      +'<span class="dc-mono" style="opacity:.6">/go/</span>'
+      +'<input class="dc-in mono" id="goName" placeholder="名字" style="width:110px">'
+      +'<input class="dc-in" id="goUrl" placeholder="https://…" style="flex:1;min-width:140px">'
+      +'<button class="dc-btn pri" id="goAdd">建</button></div>'
+      +'<div class="dc-row"><input class="dc-in" id="goTitle" placeholder="备注（选填）" style="flex:1"></div>'
+      +'<div class="sn-muted" style="font-size:11px;margin-top:6px">'
+      +'名字 2~32 位小写字母数字连字符；只接受 http/https。</div></div>';
+
+    h+='<div class="dc-card"><h2>已有短链 <span class="sn-muted" style="font-weight:400">'+d.count+' 条</span></h2>';
+    if(!d.list.length){ h+='<div class="dc-empty">还没建过短链</div>'; }
+    else {
+      h+='<div class="dc-list">'+d.list.map(function(x){
+        return '<div class="dc-item">'
+          +'<span class="g"><b class="dc-mono">/go/'+esc(x.name)+'</b>'
+          +(x.title?(' <span style="opacity:.6">'+esc(x.title)+'</span>'):'')
+          +'<br><span class="dc-mono" style="opacity:.5;font-size:10px">'+esc(x.url.slice(0,60))+'</span></span>'
+          +'<span class="dc-tag">'+x.hits+' 次</span>'
+          +'<button class="dc-btn" data-gocopy="'+esc(x.name)+'">复制</button>'
+          +'<button class="dc-btn danger" data-godel="'+esc(x.name)+'">删</button>'
+          +'</div>';
+      }).join('')+'</div>';
+    }
+    h+='</div>';
+    box.innerHTML=h;
+
+    $('#goAdd').addEventListener('click',function(){
+      var n=$('#goName').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'').replace(/^-+|-+$/g,'');
+      var u=$('#goUrl').value.trim();
+      if(!n||!u){ toast('名字和网址都要填'); return; }
+      var fd=new FormData(); fd.append('a','set'); fd.append('name',n); fd.append('url',u);
+      fd.append('title',$('#goTitle').value.trim());
+      fetch('api/go.php',{method:'POST',body:fd,credentials:'same-origin'})
+      .then(function(r){return r.json()}).then(function(j){
+        toast(j.ok?('已建 /go/'+j.name+' ✓'):(j.error||'失败'));
+        if(j.ok) loadGo();
+      }).catch(function(){ toast('失败'); });
+    });
+    box.addEventListener('click',function(e){
+      var c=e.target.closest('[data-gocopy]');
+      if(c){ copyText(location.origin+'/go/'+c.getAttribute('data-gocopy')).then(function(ok){
+        toast(ok?'短链已复制 ✓':'复制失败'); }); return; }
+      var dl=e.target.closest('[data-godel]');
+      if(dl){
+        var nm=dl.getAttribute('data-godel');
+        if(!confirm('删除 /go/'+nm+' ？')) return;
+        var fd=new FormData(); fd.append('a','del'); fd.append('name',nm);
+        fetch('api/go.php',{method:'POST',body:fd,credentials:'same-origin'})
+        .then(function(r){return r.json()}).then(function(j){
+          toast(j.ok?'已删除':'失败'); if(j.ok) loadGo();
+        });
+      }
+    });
+  }).catch(function(e){
+    box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+  });
+}
+
+/* ============ 待办 ============ */
+function loadTodo(filter){
+  filter = filter||'all';
+  var box=$('#pane-todo');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">读取中…</div></div>';
+  api('api/todo.php?a=list&done='+filter).then(function(d){
+    if(d&&d.__nojson){ relock(); return; }
+    if(!d||!d.ok){ box.innerHTML='<div class="dc-card"><div class="dc-empty">'+esc((d&&d.error)||'读取失败')+'</div></div>'; return; }
+    var h='<div class="dc-card"><h2>新增待办</h2>'
+      +'<div class="dc-row"><input class="dc-in" id="tdTitle" placeholder="要做什么" style="flex:1;min-width:130px">'
+      +'<label style="font-size:11.5px;opacity:.7;display:flex;gap:4px;align-items:center">'
+      +'<input type="checkbox" id="tdPin"> 重要</label>'
+      +'<button class="dc-btn pri" id="tdAdd">加</button></div></div>';
+
+    h+='<div class="dc-card"><h2>待办 <span class="sn-muted" style="font-weight:400">未完成 '+d.open+' · 已完成 '+d.closed+'</span></h2>'
+      +'<div class="dc-row">'
+      +[['0','未完成'],['1','已完成'],['all','全部']].map(function(x){
+          return '<button class="dc-btn'+(filter===x[0]?' pri':'')+'" data-tdf="'+x[0]+'">'+x[1]+'</button>';
+        }).join('')+'</div>';
+
+    if(!d.list.length){ h+='<div class="dc-empty">没有待办</div>'; }
+    else {
+      h+='<div class="dc-list">'+d.list.map(function(x){
+        return '<div class="dc-item">'
+          +'<input type="checkbox" '+(x.done?'checked':'')+' data-tdone="'+x.id+'" '
+            +'style="width:15px;height:15px;flex:none;cursor:pointer">'
+          +'<span class="g"'+(x.done?' style="opacity:.45;text-decoration:line-through"':'')+'>'
+            +(x.pinned?'<span class="dc-tag" style="margin-right:4px">重要</span>':'')
+            +esc(x.title)
+            +(x.body?('<br><span style="opacity:.5;font-size:11px">'+esc(x.body.slice(0,80))+'</span>'):'')
+          +'</span>'
+          +'<button class="dc-btn danger" data-tdel="'+x.id+'">删</button>'
+          +'</div>';
+      }).join('')+'</div>';
+    }
+    h+='</div>';
+    box.innerHTML=h;
+
+    $('#tdAdd').addEventListener('click',function(){
+      var t=$('#tdTitle').value.trim();
+      if(!t){ toast('写点什么'); return; }
+      var fd=new FormData(); fd.append('a','add'); fd.append('title',t);
+      if($('#tdPin').checked) fd.append('pinned','1');
+      fetch('api/todo.php',{method:'POST',body:fd,credentials:'same-origin'})
+      .then(function(r){return r.json()}).then(function(j){
+        toast(j.ok?'已添加 ✓':(j.error||'失败')); if(j.ok) loadTodo(filter);
+      });
+    });
+    box.addEventListener('click',function(e){
+      var f=e.target.closest('[data-tdf]');
+      if(f){ loadTodo(f.getAttribute('data-tdf')); return; }
+      var dl=e.target.closest('[data-tdel]');
+      if(dl){
+        var fd=new FormData(); fd.append('a','del'); fd.append('id',dl.getAttribute('data-tdel'));
+        fetch('api/todo.php',{method:'POST',body:fd,credentials:'same-origin'})
+        .then(function(r){return r.json()}).then(function(j){
+          toast(j.ok?'已删除':'失败'); if(j.ok) loadTodo(filter);
+        });
+      }
+    });
+    box.addEventListener('change',function(e){
+      var c=e.target.closest('[data-tdone]');
+      if(!c) return;
+      var fd=new FormData(); fd.append('a','done'); fd.append('id',c.getAttribute('data-tdone'));
+      fd.append('on', c.checked?'1':'0');
+      fetch('api/todo.php',{method:'POST',body:fd,credentials:'same-origin'})
+      .then(function(r){return r.json()}).then(function(j){
+        if(j.ok){ loadTodo(filter); } else { toast('失败'); }
+      });
+    });
+  }).catch(function(e){
+    box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+  });
+}
+
+/* ============ 设备遥测 ============ */
+function loadDev(hours){
+  hours = hours||24;
+  var box=$('#pane-dev');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">读取中…</div></div>';
+  Promise.all([
+    api('api/game_insight.php?a=summary&hours='+hours),
+    api('api/game_insight.php?a=scenes&hours='+hours)
+  ]).then(function(a){
+    var d=a[0], sc=a[1];
+    if(d&&d.__nojson){ relock(); return; }
+    if(!d||!d.ok){ box.innerHTML='<div class="dc-card"><div class="dc-empty">'+esc((d&&d.error)||'读取失败')+'</div></div>'; return; }
+    var dv=d.device||{}, mt=d.metrics||{}, w=d.window||{}, c=d.counts||{};
+    var h='<div class="dc-card"><h2>设备最新状态</h2>'
+      +'<div class="sn-muted" style="font-size:11px;margin-bottom:7px">上报时间 '+esc(dv.ts||'—')+'</div>'
+      + kv('电量', (dv.level!==null&&dv.level!==undefined)?(dv.level+'%'+(dv.charging=='1'?' ⚡充电':'')):'—', dv.level)
+      + kv('温度', dv.temp?dv.temp+' °C':'—', dv.temp?Math.min(100,dv.temp*3):0)
+      + kv('电压', dv.voltage?dv.voltage+' V':'—')
+      + kv('网络', (dv.ssid||'—')+'  '+(dv.rssi?dv.rssi+' dBm':''), dv.rssi?Math.max(0,Math.min(100,(dv.rssi+100)*2)):0)
+      + kv('存储', dv.storage_pct?dv.storage_pct+'%':'—', dv.storage_pct)
+      +'</div>';
+
+    h+='<div class="dc-card"><h2>近 '+hours+' 小时 · 帧率</h2>'
+      +'<div class="dc-mini">'
+      +'<div class="dc-stat"><b>'+esc(w.afps||'—')+'</b><small>平均 FPS</small></div>'
+      +'<div class="dc-stat"><b>'+esc(w.mfps||'—')+'</b><small>最高 FPS</small></div>'
+      +'<div class="dc-stat"><b>'+esc(w.astep||'—')+'</b><small>步耗时 ms</small></div>'
+      +'<div class="dc-stat"><b>'+esc(w.n||0)+'</b><small>采样点</small></div>'
+      +'</div>'
+      +'<div class="sn-muted" style="font-size:11px;margin-top:8px">最新一帧：'
+      +esc(mt.ts||'—')+' · '+esc(mt.fps||'—')+' fps · 场景 '+esc(mt.scene||'—')+'</div>'
+      +'<div class="dc-row">'+[6,24,72,168].map(function(n){
+          return '<button class="dc-btn'+(n==hours?' pri':'')+'" data-dh="'+n+'">'+n+'h</button>';
+        }).join('')+'</div></div>';
+
+    if(sc&&sc.ok){
+      var scenes=sc.scenes||[];
+      if(scenes.length){
+        var max=Math.max.apply(null,scenes.map(function(x){return +x.n}));
+        h+='<div class="dc-card"><h2>场景分布</h2>'
+          + scenes.map(function(x){
+              return '<div class="dc-kv"><span>'+esc(x.scene)+'</span><span>'+x.n+' · '+esc(x.fps||'—')+'fps</span></div>'
+                +'<div class="dc-bar"><i style="width:'+Math.round(x.n/max*100)+'%"></i></div>';
+            }).join('')+'</div>';
+      }
+      var acts=sc.actions||[];
+      if(acts.length){
+        var max2=Math.max.apply(null,acts.map(function(x){return +x.n}));
+        h+='<div class="dc-card"><h2>动作分布</h2>'
+          + acts.slice(0,10).map(function(x){
+              return '<div class="dc-kv"><span>'+esc(x.action)+'</span><span>'+x.n+'</span></div>'
+                +'<div class="dc-bar"><i style="width:'+Math.round(x.n/max2*100)+'%"></i></div>';
+            }).join('')+'</div>';
+      }
+    }
+
+    h+='<div class="dc-card"><h2>数据量</h2>'
+      + kv('设备遥测', (c.device||0)+' 条')
+      + kv('帧率指标', (c.metrics||0)+' 条')
+      + kv('对局记录', (c.episodes||0)+' 条')
+      + kv('事件', (c.events||0)+' 条')
+      +'</div>';
+
+    box.innerHTML=h;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('[data-dh]');
+      if(b) loadDev(+b.getAttribute('data-dh'));
+    });
+  }).catch(function(e){
+    box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+  });
+}
+/* ============ 自检（14 个坑的自动断言） ============ */
+function loadSelf(){
+  var box=$('#pane-self');
+  box.innerHTML='<div class="dc-card"><div class="sn-muted">读取中…</div></div>';
+  api('api/selfcheck.php?a=status').then(function(d){
+    if(d&&d.__nojson){ relock(); return; }
+    if(!d){ box.innerHTML='<div class="dc-card"><div class="dc-empty">读取失败</div></div>'; return; }
+
+    var items=d.items||[];
+    var passed=d.passed||0, total=d.total||0;
+    var allOk = (total>0 && passed===total);
+
+    var h='<div class="dc-card"><h2>健康检查 <span class="sn-muted" style="font-weight:400">'
+      + (d.at?('上次运行 '+esc(d.at)):'') +'</span></h2>'
+      +'<div class="dc-mini">'
+      +'<div class="dc-stat"><b style="color:'+(allOk?'var(--tw-accent)':'#c0392b')+'">'+passed+'/'+total+'</b><small>通过</small></div>'
+      +'<div class="dc-stat"><b>'+(total-passed)+'</b><small>失败</small></div>'
+      +'</div>';
+
+    if(d.error){ h+='<div class="dc-empty">'+esc(d.error)+'</div>'; }
+    if(d.stale){ h+='<div class="sn-muted" style="font-size:11px;color:#e8a33d;margin-top:7px">⚠ 日志超过 36 小时没更新，定时任务可能没跑</div>'; }
+
+    h+='<div class="sn-muted" style="font-size:11px;margin-top:8px;line-height:1.8">'
+      + '这些断言对应 2026-12-09 那轮踩过的 14 个坑。改完相关代码跑一次 '
+      + '<code>python3 /opt/realsite/healthcheck.py</code>，全绿才算没回退。'
+      + '每天 06:00 自动跑，失败发邮件。</div></div>';
+
+    if(items.length){
+      h+='<div class="dc-card"><h2>逐项结果</h2><div class="dc-list">'
+        + items.map(function(x){
+            return '<div class="dc-item" style="align-items:flex-start">'
+              +'<span style="flex:none">'+(x.ok?'✅':'❌')+'</span>'
+              +'<span class="g" style="white-space:normal">'
+                +'<span style="font-size:12.5px">'+esc(x.name)+'</span>'
+                +(x.detail?('<br><span class="dc-mono" style="font-size:10.5px;opacity:.55">'+esc(x.detail.slice(0,110))+'</span>'):'')
+                +(x.fix?('<br><span style="font-size:10.5px;color:#c0392b">↳ '+esc(x.fix.slice(0,140))+'</span>'):'')
+              +'</span></div>';
+          }).join('')+'</div></div>';
+    }
+    box.innerHTML=h;
+  }).catch(function(e){
+    box.innerHTML='<div class="dc-card"><div class="dc-empty">网络失败：'+esc(e)+'</div></div>';
+  });
+}
+
+function kv(k,v,pct){
+  var bar='';
+  if(pct!==undefined && pct!==null){
+    var n=Math.max(0,Math.min(100,+pct||0));
+    var cls=n>=85?'bad':(n>=70?'warn':'');
+    bar='<div class="dc-bar"><i class="'+cls+'" style="width:'+n+'%"></i></div>';
+  }
+  return '<div class="dc-kv"><span>'+esc(k)+'</span><span>'+esc(v)+'</span></div>'+bar;
+}
+
+/* 初始页签从 URL 读 */
+(function(){
+  var t=(new URLSearchParams(location.search)).get('t');
+  if(t && ['pages','logs','backup','go','todo','dev','self'].indexOf(t)>=0){
+    cur=t;
+    [].forEach.call(document.querySelectorAll('.dc-tab'),function(x){
+      x.classList.toggle('on', x.getAttribute('data-k')===t); });
+    [].forEach.call(document.querySelectorAll('.dc-pane'),function(x){
+      x.classList.toggle('on', x.id==='pane-'+t); });
+  }
+})();
+boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>随手记 · 我是一个社恐的人</title>
+<meta name="description" content="零散的记录与想法。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我是一个社恐的人">
+<meta property="og:title" content="随手记 · 我是一个社恐的人">
+<meta property="og:description" content="零散的记录与想法。">
+<meta property="og:url" content="https://sunxiaohu.top/notes.html">
+<meta property="og:image" content="https://sunxiaohu.top/share.jpg">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=58':'css/app.legacy.css?v=40')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=58"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=58">
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=58"></script>
+<script src="js/common.js?v=58"></script>
+<script src="js/track.js?v=58" defer></script>
+<script src="js/helpers.js?v=58"></script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+<div class="flex items-center gap-2.5 mb-4">
+  <a class="back-btn" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">随手记</h1>
+  <span class="sn-muted" id="cnt"></span>
+</div>
+
+<div id="list">
+  <div class="sn-card"><div class="sk sk-line" style="width:60%"></div><div class="sk sk-line"></div><div class="sk sk-line" style="width:80%"></div></div>
+  <div class="sn-card"><div class="sk sk-line" style="width:50%"></div><div class="sk sk-line"></div></div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('list'), cnt=document.getElementById('cnt');
+  /* esc → js/helpers.js */
+  fetch('api/notes.php?limit=100',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var list=(d&&d.list)||[];
+    if(!list.length){ el.innerHTML='<div class="sn-empty">还没有随手记'
+        +'<div style="font-size:12px;opacity:.65;margin-top:7px">在后台「📝 随手记」里写一条试试</div>'
+        +'</div>'; return; }
+    cnt.textContent=list.length+' 条';
+    el.innerHTML=list.map(function(it){
+      var tags=(it.tags||'').split(',').filter(Boolean).map(function(x){
+        return '<span class="sn-tag">'+esc(x.trim())+'</span>';}).join('');
+      var at=String(it.at||'').replace('T',' ').slice(0,16);
+      return '<div class="sn-card">'
+        + (it.title? '<div style="font-size:15px;font-weight:600;margin-bottom:5px">'+esc(it.title)+'</div>':'')
+        + '<div style="font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word">'+esc(it.text)+'</div>'
+        + (tags? '<div style="margin-top:7px">'+tags+'</div>':'')
+        + '<div class="sn-muted" style="margin-top:6px">'+esc(at)+'</div></div>';
+    }).join('');
+  }).catch(function(){ el.innerHTML='<div class="sn-empty">加载失败</div>'; });
+})();
+</script>
+
+</main>
+<script src="js/miniplayer.js?v=58" defer></script>
+</body>
+</html>

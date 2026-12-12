@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>站点状态 · 我是一个社恐的人</title>
+<meta name="description" content="游戏在线与各服务健康状况。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我是一个社恐的人">
+<meta property="og:title" content="随手记 · 我是一个社恐的人">
+<meta property="og:description" content="游戏在线与各服务健康状况。">
+<meta property="og:url" content="https://sunxiaohu.top/notes.html">
+<meta property="og:image" content="https://sunxiaohu.top/share.jpg">
+<script>
+(function(){try{
+  var m=localStorage.getItem('card-theme')||'auto';
+  var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=d?'dark':'light';
+  document.documentElement.dataset.themeMode=m;
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var ok=false;
+  try{ ok=(typeof CSSLayerBlockRule==='function')||(!!(window.CSS&&CSS.supports)&&CSS.supports('@layer a;')); }catch(e){ ok=false; }
+  document.write('<link rel="stylesheet" href="'+(ok?'css/app.css?v=58':'css/app.legacy.css?v=40')+'">');
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/app.legacy.css?v=58"></noscript>
+<link rel="stylesheet" href="css/sn.css?v=58">
+<link rel="manifest" href="manifest.webmanifest?v=58">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307C160'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%88%91%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="css/ui2.css?v=58">
+<link rel="alternate" type="application/rss+xml" title="我是一个社恐的人 · RSS 订阅" href="feed.php">
+</head>
+<body class="min-h-dvh bg-canvas font-sans text-ink flex items-start justify-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))]">
+<script src="js/store.js?v=58"></script>
+<script src="js/common.js?v=58"></script>
+<script src="js/track.js?v=58" defer></script>
+<script src="js/helpers.js?v=58"></script>
+<script src="js/sitenav.js?v=58" defer></script>
+<script src="js/palette.js?v=58" defer></script>
+<main class="w-full max-w-[400px] bg-surface rounded-[12px] px-5 pt-6 pb-5">
+<div class="flex items-center gap-2.5 mb-4">
+  <a class="back-btn" href="index.html" aria-label="返回主页"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></a>
+  <h1 class="text-[22px] font-semibold tracking-[-.01em] flex-1">站点状态</h1>
+  <span class="sn-muted" id="cnt"></span>
+</div>
+<div id="games"></div>
+<div id="data"></div>
+<div class="sn-muted" id="at" style="text-align:center;margin-top:10px"></div>
+<script>
+(function(){
+  /* esc → js/helpers.js */
+  fetch('api/pub.php?type=status',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var items=(d&&d.items)||[];
+    var games=items.filter(function(x){return x.kind==='game';});
+    var data=items.filter(function(x){return x.kind!=='game';});
+    var dataOK=data.filter(function(x){return x.ok;}).length;
+    document.getElementById('cnt').textContent=dataOK+' / '+data.length+' 正常';
+
+    games.sort(function(a,b){ return (b.ok?1:0)-(a.ok?1:0); });
+    var on=games.filter(function(x){return x.ok;});
+    var gh='<div class="sn-card"><div style="font-weight:600;font-size:13.5px;margin-bottom:4px">'
+      +'🎮 游戏在线 <span class="sn-muted">'+(on.length?'· '+on.length+' 个在线':'')+'</span></div>';
+    if(!games.length){ gh+='<div class="sn-empty">暂无心跳数据</div>'; }
+    else {
+      gh+=games.map(function(x){
+        return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(0,0,0,.05)">'
+          +'<span style="width:7px;height:7px;border-radius:50%;flex:none;background:'
+          +(x.ok?'#07C160':'rgba(128,128,128,.35)')+'"></span>'
+          +'<span style="flex:1;font-size:13px'+(x.ok?'':';opacity:.55')+'">'+esc(x.name)+'</span>'
+          +'<span class="sn-muted">'+esc(x.note||'')+'</span></div>';
+      }).join('');
+    }
+    gh+='</div>';
+    document.getElementById('games').innerHTML=gh;
+
+    var bad=data.filter(function(x){return !x.ok;});
+    var dh='<div class="sn-card"><div style="font-weight:600;font-size:13.5px;margin-bottom:4px">'
+      +'🛠 服务健康 '+(bad.length?'<span style="color:#dc2626;font-size:12px">· '+bad.length+' 项异常</span>'
+        :'<span style="color:#0a7d3b;font-size:12px">· 全部正常</span>')+'</div>';
+    dh+=data.map(function(x){
+      return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(0,0,0,.05)">'
+        +'<span style="width:7px;height:7px;border-radius:50%;flex:none;background:'
+        +(x.ok?'#07C160':'#dc2626')+'"></span>'
+        +'<span style="flex:1;font-size:13px">'+esc(x.name)+'</span>'
+        +'<span class="sn-muted">'+esc(x.note||'')+'</span></div>';
+    }).join('');
+    dh+='</div>';
+    document.getElementById('data').innerHTML=dh;
+    document.getElementById('at').textContent='更新于 '+(d.at||'');
+  }).catch(function(){ document.getElementById('games').innerHTML='<div class="sn-empty">加载失败</div>'; });
+})();
+</script>
+</main>
+</body>
+</html>

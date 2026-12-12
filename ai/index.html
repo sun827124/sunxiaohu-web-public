@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e13">
+<title>真机 AI · 实时看板</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#141a22; --panel2:#1b2330; --line:#28313d;
+    --txt:#e6edf3; --dim:#8d97a6; --acc:#58a6ff; --ok:#3fb950;
+    --warn:#d29922; --bad:#f85149; --purple:#bc8cff; --cyan:#39d0d8;
+
+    /* 字号阶梯：最小 12px，正文 13px，避免手机上糊成一片 */
+    --fs-xs:12px; --fs-sm:13px; --fs-body:14px; --fs-h1:20px; --fs-h2:14.5px; --fs-kpi:22px;
+    /* 点按目标：鼠标 36px，触摸 44px */
+    --tap:36px;
+    --pad:clamp(12px,2.2vw,18px);
+    --gap:clamp(10px,1.6vw,14px);
+    --radius:12px;
+  }
+  @media (hover:none),(pointer:coarse){ :root{ --tap:44px; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);font-size:var(--fs-body);line-height:1.55;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    padding:var(--pad);padding-bottom:calc(var(--pad) + 64px);
+    padding-left:max(var(--pad),env(safe-area-inset-left));
+    padding-right:max(var(--pad),env(safe-area-inset-right))}
+  .head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--gap);margin-bottom:var(--gap)}
+  h1{font-size:var(--fs-h1);font-weight:650;line-height:1.3}
+  .sub{font-size:var(--fs-sm);color:var(--dim);margin-top:5px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .live{background:var(--ok);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  button,.btnlink{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:9px;padding:0 16px;min-height:var(--tap);font-size:var(--fs-sm);
+    cursor:pointer;font-family:inherit;font-weight:500;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  button:hover:not(:disabled),.btnlink:hover{background:#243040;border-color:var(--acc)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .danger{border-color:#5a2a2a;color:#ff9a9a}
+  .good{border-color:#265a33;color:#8ee6a0}
+  .grid{display:grid;gap:var(--gap);grid-template-columns:1.5fr 1fr;align-items:start}
+  @media(max-width:1050px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:var(--pad);overflow:hidden;margin-bottom:var(--gap)}
+  .card:last-child{margin-bottom:0}
+  .card h2{font-size:var(--fs-h2);font-weight:600;margin-bottom:10px;
+    display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h2 span{font-size:var(--fs-xs);color:var(--dim);font-weight:400}
+  #screen{display:block;width:100%;max-height:52vh;min-height:120px;object-fit:contain;
+    background:#05070a;border-radius:9px}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+  @media(max-width:560px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi .k{font-size:var(--fs-xs);color:var(--dim);margin-bottom:4px}
+  .kpi .v{font-size:var(--fs-kpi);font-weight:660;font-variant-numeric:tabular-nums;line-height:1.25}
+  .c-ok{color:var(--ok)} .c-bad{color:var(--bad)} .c-acc{color:var(--acc)}
+  .c-warn{color:var(--warn)} .c-purple{color:var(--purple)} .c-dim{color:var(--dim)}
+  .log{font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-xs);color:var(--dim);
+    height:clamp(180px,26vh,260px);overflow-y:auto;background:#080b10;border-radius:8px;
+    padding:10px;line-height:1.7;-webkit-overflow-scrolling:touch}
+  .log .new{color:var(--txt)}
+  .note{font-size:var(--fs-xs);color:var(--dim);line-height:1.7;margin-top:10px;
+    padding-top:10px;border-top:1px solid var(--line)}
+  .note b{color:var(--warn)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:var(--fs-sm);padding:8px 0;border-bottom:1px solid #1e2530}
+  .row:last-child{border-bottom:none}
+  .row .lb{color:var(--dim);flex:0 0 auto}
+  .row .vl{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;
+    overflow-wrap:anywhere;min-width:0}
+  .bar{height:8px;background:#0a0f16;border-radius:5px;overflow:hidden;margin:2px 0 8px}
+  .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+  h2 button.mini{margin-left:auto;font-size:var(--fs-xs);padding:0 12px;min-height:var(--tap);
+    border-radius:8px;border:1px solid #2a3644;background:#16202c;color:var(--acc);cursor:pointer}
+  h2 button.mini:hover{border-color:var(--acc)}
+  h2 button.mini:disabled{opacity:.5;cursor:default}
+  h2{display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>真机 AI · 实时看板</h1>
+    <div class="sub" id="statusLine"><span class="dot live"></span>连接中…</div>
+  </div>
+  <div class="btns">
+    <a class="btnlink" href="remote">🎮 网页操控</a>
+    <button class="good" id="btnStart">▶ 启动自动对局</button>
+    <button class="danger" id="btnStop" disabled>■ 停止</button>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>手机实时画面 <span id="fpsTag">—</span></h2>
+    <img id="screen" alt="等待画面…">
+    <div class="note">
+      这是从真机 <b>Redmi Note 9</b> 通过 h264 流实时抓取的画面。
+      带宽只有 290KB/s，所以分辨率受限——这是物理约束，不是实现问题。
+      <br>需要全屏、缩放、点击/滑动操控，请点右上角 <b>🎮 网页操控</b>。
+      <br>当前自动流程：P0 菜单全流程 + P1 局内规则（移动/普攻/技能/回城）。
+      <b>不是训练出来的模型</b>；击杀/死亡/补兵需要 OCR，暂未实现。
+    </div>
+  </div>
+
+  <div>
+<div class="card">
+      <h2>手机状态 <span id="devTag">—</span><button class="mini" id="btnDevNow">⟳ 立即获取</button></h2>
+      <div class="row"><span class="lb">电量</span><span class="vl" id="dLevel">—</span></div>
+      <div class="bar"><i id="dBar"></i></div>
+      <div class="row"><span class="lb">充电</span><span class="vl" id="dCharge">—</span></div>
+      <div class="row"><span class="lb">温度 / 电压</span><span class="vl" id="dTemp">—</span></div>
+      <div class="row"><span class="lb">充电电流</span><span class="vl" id="dCur">—</span></div>
+      <div class="row"><span class="lb">屏幕</span><span class="vl" id="dAwake">—</span></div>
+      <div class="row"><span class="lb">前台</span><span class="vl" id="dPkg">—</span></div>
+      <div class="row"><span class="lb">WiFi</span><span class="vl" id="dWifi">—</span></div>
+      <div class="row"><span class="lb">存储</span><span class="vl" id="dStore">—</span></div>
+      <div class="row"><span class="lb">已开机</span><span class="vl" id="dUp">—</span></div>
+    </div>
+
+        <div class="card">
+      <h2>AI 状态 <span id="modeTag">待机</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="k">识别界面</div><div class="v c-acc" id="kScene">—</div></div>
+        <div class="kpi"><div class="k">当前动作</div><div class="v c-ok" id="kAction">—</div></div>
+      </div>
+      <div class="row"><span class="lb">识别置信度</span><span class="vl" id="kConf">—</span></div>
+      <div class="row"><span class="lb">识别细节</span><span class="vl" id="kNote">—</span></div>
+      <div class="row"><span class="lb">决策耗时</span><span class="vl" id="kMs">—</span></div>
+      <div class="row"><span class="lb">点击坐标</span><span class="vl" id="kTap">—</span></div>
+      <div class="row"><span class="lb">已执行步数</span><span class="vl" id="kStep">0</span></div>
+      <div class="row"><span class="lb">成功 / 失败</span><span class="vl" id="kOk">0 / 0</span></div>
+      <div class="row"><span class="lb">普攻 / 技能 / 移动</span><span class="vl" id="kOps">0 / 0 / 0</span></div>
+      <div class="row"><span class="lb">击杀 / 死亡</span><span class="vl c-dim" id="kKd">需 OCR，暂未实现</span></div>
+      <div class="row"><span class="lb">运行时长</span><span class="vl" id="kElapsed">0s</span></div>
+    </div>
+
+    <div class="card">
+      <h2>动作日志 <span>最近 40 条</span></h2>
+      <div class="log" id="logBox">等待启动…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let running = false, lastFrameAt = 0, frameFails = 0, staleFrame = false;
+// 连续请求失败次数：一次失败不代表断开，公网偶发超时很常见。
+let stateFails = 0;
+
+async function jget(u){
+  const ctl = new AbortController();
+  const tid = setTimeout(()=>ctl.abort(), 6000);
+  try{
+    const r = await fetch(u, {cache:'no-store', signal: ctl.signal});
+    if(!r.ok) throw new Error(r.status);
+    return r;
+  } finally { clearTimeout(tid); }
+}
+
+// 画面：用 blob URL 避免 base64 开销
+let frameBusy = false;
+async function tickFrame(){
+  if(frameBusy) return;
+  frameBusy = true;
+  try{
+    const ctl = new AbortController();
+    const tid = setTimeout(()=>ctl.abort(), 2000);
+    let r;
+    try{ r = await fetch('api/frame?t=' + Date.now(), {cache:'no-store', signal: ctl.signal}); }
+    finally{ clearTimeout(tid); }
+    if(!r.ok) throw new Error(r.status);
+    if(r.status === 204){ $('#screen').alt = '等待手机画面…'; return; }
+    // nginx 在隧道断开时会用 cache/latest.jpg 兜底，并带 X-Stale: 1
+    staleFrame = r.headers.get('X-Stale') === '1';
+    const blob = await r.blob();
+    if(blob.size < 100) return;
+    const url = URL.createObjectURL(blob);
+    const img = $('#screen');
+    const old = img.dataset.url;
+    img.onload = () => { if(old) URL.revokeObjectURL(old); };
+    img.dataset.url = url;
+    img.src = url;
+    lastFrameAt = Date.now();
+    frameFails = 0;
+  }catch(e){
+    frameFails++;
+  } finally {
+    frameBusy = false;
+  }
+}
+
+async function tickState(){
+  let offline = false;
+  try{
+    const d = await (await jget('api/state')).json();
+    stateFails = 0;                     // 成功一次就清零
+    if(d && d.offline){ offline = true; }
+    running = !!d.running;
+    $('#btnStart').disabled = running || offline;
+    $('#btnStop').disabled = !running || offline;
+
+    // 【判据必须区分三种情况，不能只看"多久没新帧"】
+    //   h264 只在画面变化时出帧。手机停在菜单不动时几十秒没有新帧，
+    //   但流完全正常 —— 原来这里直接报"画面中断（检查设备连接）"，
+    //   号主就以为掉线了。现在按服务端的 stream_alive 分开显示：
+    //     · 流活着 + 有新帧  → 正常
+    //     · 流活着 + 没新帧  → 画面静止（正常，不是故障）
+    //     · 流死了           → 才是真的中断
+    const alive = (Date.now() - lastFrameAt) < 2500;
+    const streamOk = (d.stream_alive !== false);
+    if(offline){
+      // 隧道断了：nginx 返回 {"ok":false,"offline":true}，画面是服务器上的最后一帧
+      $('#statusLine').innerHTML =
+        `<span class="dot" style="background:var(--warn)"></span>` +
+        `离线快照 · 本机推送/隧道已断，显示最后一帧` +
+        (staleFrame ? '（静止）' : '');
+    } else if (alive){
+      $('#statusLine').innerHTML =
+        `<span class="dot live"></span>手机在线 · ${running ? '自动操作中' : '待机'} · 帧率 ${d.fps || 0} fps`;
+    } else if (streamOk){
+      // 流是通的，只是画面没变化 —— 这是 h264 的正常特性，不是故障
+      const age = (d.last_frame_age != null) ? ` ${Math.round(d.last_frame_age)}s` : '';
+      $('#statusLine').innerHTML =
+        `<span class="dot" style="background:var(--cyan)"></span>` +
+        `画面静止（画面无变化${age}，流正常 · 帧率 ${d.fps || 0} fps）`;
+    } else {
+      $('#statusLine').innerHTML =
+        `<span class="dot" style="background:var(--bad)"></span>画面中断（检查设备连接）`;
+    }
+    if(offline){
+      $('#kScene').textContent = '—'; $('#kAction').textContent = '—';
+      $('#modeTag').textContent = '离线';
+      return;
+    }
+
+    $('#kScene').textContent = d.scene || '—';
+    $('#kAction').textContent = d.action || '—';
+    $('#kConf').textContent = d.confidence != null ? d.confidence.toFixed(2) : '—';
+    $('#kNote').textContent = d.note || '—';
+    $('#modeTag').textContent = d.mode === 'ingame' ? '对局中' : (d.running ? '菜单流程' : '待机');
+    $('#kMs').textContent = d.step_ms ? d.step_ms.toFixed(1) + ' ms' : '—';
+    $('#kTap').textContent = d.tap ? `(${d.tap[0]}, ${d.tap[1]})` : '—';
+    $('#kStep').textContent = d.step ?? 0;
+    $('#kOk').textContent = `${d.ok ?? 0} / ${d.fail ?? 0}`;
+    $('#kOps').textContent = `${d.attacks ?? 0} / ${d.skills ?? 0} / ${d.moves ?? 0}`;
+    $('#kElapsed').textContent = (d.elapsed ?? 0) + 's';
+    $('#fpsTag').textContent = `${d.fps || 0} fps`;
+    if(d.last_err) $('#logBox').dataset.err = d.last_err;
+  }catch(e){
+    // 【网络抖动不该直接判"服务未连接"】
+    //   公网 RTT 实测中位数 538ms、偶尔 1s+；前端 6 秒超时 + 浏览器排队，
+    //   偶发一次失败就被写成"服务未连接"，下一轮又恢复 —— 就是号主说的
+    //   "一会儿这个一会儿那个"。这里给两次容忍：连续 2 次失败才降级显示，
+    //   并且文案改成"连接抖动（正在重试）"，与真正断开区分开。
+    stateFails++;
+    if(stateFails >= 2){
+      $('#statusLine').innerHTML =
+        `<span class="dot" style="background:var(--warn)"></span>` +
+        `连接抖动 · 第 ${stateFails} 次重试中…`;
+    }
+  }
+}
+
+function renderDevice(d){
+  if(!d || !d.ok){
+    $('#devTag').textContent = (d && d.err) ? ('离线 · ' + d.err) : '离线';
+    return;
+  }
+  $('#devTag').textContent = d.ts || '—';
+  const lv = d.level != null ? d.level : 0;
+  $('#dLevel').textContent = lv + '%';
+  $('#dBar').style.width = lv + '%';
+  $('#dBar').style.background = lv < 20 ? 'var(--bad)' : lv < 35 ? 'var(--warn)' : 'var(--ok)';
+  $('#dCharge').textContent = d.charging ? ('充电中' + (d.ac ? '（AC）' : '')) : '未充电';
+  $('#dCharge').className = 'vl ' + (d.charging ? 'c-ok' : 'c-dim');
+  $('#dTemp').textContent = (d.temp != null ? d.temp : '—') + '℃ / ' + (d.voltage != null ? d.voltage : '—') + 'V';
+  $('#dCur').textContent = (d.cur_ma != null && d.cur_ma >= 0)
+    ? (d.cur_ma + 'mA' + (d.chg_mah != null ? ' · 电量计 ' + d.chg_mah + 'mAh' : '')
+       + (d.cur_ma < 400 ? ' ⚠供电不足' : ''))
+    : '—';
+  $('#dAwake').textContent = d.awake || '—';
+  $('#dPkg').textContent = (d.pkg || '—').replace('com.tencent.tmgp.sgame', '王者荣耀');
+  const w = d.wifi;
+  $('#dWifi').textContent = (w && w.ssid) ? (w.ssid + ' · ' + (w.freq > 4000 ? '5G' : '2.4G') + ' · ' + w.link + 'Mbps · ' + w.rssi + 'dBm') : '—';
+  const st = d.storage;
+  $('#dStore').textContent = st ? (st.use_pct + '（' + st.used + '/' + st.total + '）') : '—';
+  $('#dUp').textContent = (d.uptime_h != null ? d.uptime_h : '—') + ' h';
+}
+
+async function tickDevice(){
+  try{ renderDevice(await (await jget('api/device')).json()); }
+  catch(e){ $('#devTag').textContent = '接口异常'; }
+}
+
+$('#btnDevNow').onclick = async () => {
+  const b = $('#btnDevNow');
+  if(b.disabled) return;
+  b.disabled = true; b.textContent = '读取中…';
+  try{
+    const d = await (await jget('api/device?now=1&t=' + Date.now())).json();
+    renderDevice(d);
+  }catch(e){
+    $('#devTag').textContent = '读取失败';
+  }finally{
+    b.disabled = false; b.textContent = '⟳ 立即获取';
+  }
+};
+
+async function tickLog(){
+  try{
+    const rows = await (await jget('api/log')).json();
+    const box = $('#logBox');
+    if(!rows.length){ box.textContent = '等待启动…'; return; }
+    box.innerHTML = rows.slice(-40).map((r,i,a)=>{
+      const cls = i === a.length-1 ? 'new' : '';
+      return `<div class="${cls}">${r.t} · ${r.scene} · ${r.action} · ${r.ms}ms</div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }catch(e){}
+}
+
+$('#btnStart').onclick = async () => {
+  $('#btnStart').disabled = true;
+  const r = await fetch('api/start', {method:'POST'});
+  const d = await r.json();
+  $('#statusLine').innerHTML = `<span class="dot live"></span>${d.msg}`;
+};
+$('#btnStop').onclick = async () => {
+  $('#btnStop').disabled = true;
+  const r = await fetch('api/stop', {method:'POST'});
+  const d = await r.json();
+  $('#statusLine').innerHTML = `<span class="dot" style="background:var(--warn)"></span>${d.msg}`;
+};
+
+// 启动
+tickFrame(); tickState(); tickLog(); tickDevice();
+setInterval(tickFrame, 110);   // 画面 ~9fps 拉取（够顺滑，且省带宽）
+setInterval(tickState, 900);
+setInterval(tickLog, 1500);
+setInterval(tickDevice, 3000);
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
